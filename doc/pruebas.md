@@ -1,5 +1,5 @@
 # Plan de pruebas
-Todas pendientes: no existe aplicación ni API instalada. Registrar resultados observados, no inferidos.
+Las pruebas de API y CRUD siguen pendientes. La interfaz de fase 2 ya tiene comprobaciones observadas en navegador y servidor local.
 
 | ID | Prueba | Precondiciones | Pasos | Esperado | Obtenido | Estado |
 |---|---|---|---|---|---|---|
@@ -28,3 +28,17 @@ Todas pendientes: no existe aplicación ni API instalada. Registrar resultados o
 | P23 | Logout | Sesión iniciada | Cerrar y volver atrás | Token eliminado; interfaz vuelve a inicio público | No ejecutada | Pendiente |
 | P24 | Responsive | Interfaz disponible | Probar 375/768/1440 px | Menú y contenido utilizables | No ejecutada | Pendiente |
 | P25 | Dashboard | Datos conocidos | Añadir, editar y borrar; probar sin datos | Totales y barras correctos sin división por cero | No ejecutada | Pendiente |
+
+## Comprobaciones de fase 2
+
+| ID | Prueba | Resultado observado | Estado |
+|---|---|---|---|
+| P26 | Responsive móvil | 320, 375, 390, 414 y 768 px mantienen navegación inferior y no producen desbordamiento | Superada |
+| P27 | Responsive escritorio | 1024 y 1440 px muestran menú lateral y no producen desbordamiento | Superada |
+| P28 | Workspace | Inicio, Movimientos, Listados, Más y Categorías cargan por jQuery `.load()` | Superada |
+| P29 | Modal móvil | En 320 px ocupa 320 x 900 px y usa `modal-fullscreen-sm-down` | Superada |
+| P30 | Acceso desde Más | Categorías es accesible y Cerrar sesión aparece deshabilitado hasta fase 8 | Superada |
+| P31 | Sintaxis JavaScript | `app.js` y `karteraApp.mjs` pasan `node --check` | Superada |
+| P32 | Servidor local | `index.html` y `paginas/inicio.html` responden 200 en el servidor local | Superada |
+
+La comprobación visual se realizó en navegador con 390 px y 1440 px. No se afirma compatibilidad con otros navegadores ni pruebas de accesibilidad completas.

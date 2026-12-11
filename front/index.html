@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111C17">
+    <title>Kartera</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/estilos.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="barra-lateral d-none d-lg-flex">
+            <a class="barra-lateral__logo" href="#inicio" data-pagina="inicio" aria-label="Ir al inicio">
+                <img src="img/logo.svg" alt="Kartera">
+            </a>
+
+            <nav class="barra-lateral__nav" aria-label="Navegación principal">
+                <a class="barra-lateral__enlace activo" href="#inicio" data-pagina="inicio" aria-current="page">
+                    Inicio
+                </a>
+                <a class="barra-lateral__enlace" href="#movimientos" data-pagina="movimientos">
+                    Movimientos
+                </a>
+                <a class="barra-lateral__enlace" href="#listados" data-pagina="listados">
+                    Listados
+                </a>
+                <a class="barra-lateral__enlace" href="#categorias" data-pagina="categorias">
+                    Categorías
+                </a>
+            </nav>
+
+            <button class="btn btn-kartera barra-lateral__alta" type="button"
+                    data-bs-toggle="modal" data-bs-target="#modalMovimiento">
+                Añadir movimiento
+            </button>
+
+            <div class="barra-lateral__usuario">
+                <span class="barra-lateral__avatar" aria-hidden="true">V</span>
+                <span>
+                    <strong>Vicente</strong>
+                    <small>Cuenta de demostración</small>
+                </span>
+            </div>
+        </aside>
+
+        <header class="cabecera-movil d-lg-none">
+            <a href="#inicio" data-pagina="inicio" aria-label="Ir al inicio">
+                <img src="img/logo.svg" alt="Kartera">
+            </a>
+            <span class="cabecera-movil__avatar" aria-hidden="true">V</span>
+        </header>
+
+        <div class="contenido-principal">
+            <header class="cabecera-desktop d-none d-lg-flex">
+                <div>
+                    <span class="cabecera-desktop__eyebrow">Kartera</span>
+                    <h1 id="titulo-seccion" class="cabecera-desktop__titulo">Inicio</h1>
+                </div>
+                <button class="btn btn-kartera" type="button"
+                        data-bs-toggle="modal" data-bs-target="#modalMovimiento">
+                    Añadir movimiento
+                </button>
+            </header>
+
+            <div id="workspace" class="workspace" aria-live="polite" aria-busy="false"></div>
+        </div>
+
+        <nav class="nav-inferior d-lg-none" aria-label="Navegación principal">
+            <a class="nav-inferior__enlace activo" href="#inicio" data-pagina="inicio" aria-current="page">
+                <span aria-hidden="true">⌂</span>
+                <small>Inicio</small>
+            </a>
+            <a class="nav-inferior__enlace" href="#movimientos" data-pagina="movimientos">
+                <span aria-hidden="true">↔</span>
+                <small>Movimientos</small>
+            </a>
+            <button class="nav-inferior__alta" type="button" aria-label="Añadir movimiento"
+                    data-bs-toggle="modal" data-bs-target="#modalMovimiento">
+                +
+            </button>
+            <a class="nav-inferior__enlace" href="#listados" data-pagina="listados">
+                <span aria-hidden="true">▦</span>
+                <small>Listados</small>
+            </a>
+            <a class="nav-inferior__enlace" href="#mas" data-pagina="mas">
+                <span aria-hidden="true">···</span>
+                <small>Más</small>
+            </a>
+        </nav>
+    </div>
+
+    <div class="modal fade" id="modalMovimiento" tabindex="-1"
+         aria-labelledby="tituloModalMovimiento" aria-hidden="true">
+        <div class="modal-dialog modal-fullscreen-sm-down modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <span class="texto-secundario">Nuevo registro</span>
+                        <h2 id="tituloModalMovimiento" class="modal-title">Añadir movimiento</h2>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Cerrar"></button>
+                </div>
+                <form id="formMovimiento" class="modal-body">
+                    <div class="mb-3">
+                        <label for="concepto" class="form-label">Concepto</label>
+                        <input id="concepto" name="concepto" class="form-control" type="text"
+                               placeholder="Ej. Compra semanal" required>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-12 col-sm-6">
+                            <label for="importe" class="form-label">Importe</label>
+                            <div class="input-group">
+                                <span class="input-group-text">€</span>
+                                <input id="importe" name="importe" class="form-control" type="number"
+                                       min="0.01" step="0.01" placeholder="0,00" required>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <label for="tipo" class="form-label">Tipo</label>
+                            <select id="tipo" name="tipo" class="form-select" required>
+                                <option value="">Selecciona</option>
+                                <option value="gasto">Gasto</option>
+                                <option value="ingreso">Ingreso</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row g-3 mt-1">
+                        <div class="col-12 col-sm-6">
+                            <label for="fecha" class="form-label">Fecha</label>
+                            <input id="fecha" name="fecha" class="form-control" type="date" required>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <label for="categoria" class="form-label">Categoría</label>
+                            <select id="categoria" name="categoria" class="form-select" required>
+                                <option value="">Selecciona</option>
+                                <option value="alimentacion">Alimentación</option>
+                                <option value="transporte">Transporte</option>
+                                <option value="nomina">Nómina</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="mensajeVistaPrevia" class="alert alert-success mt-3 d-none" role="status">
+                        Vista previa completada. La persistencia se añadirá en la fase 4.
+                    </div>
+                </form>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
+                    <button type="submit" form="formMovimiento" class="btn btn-kartera">
+                        Guardar movimiento
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="js/karteraApp.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<section class="pagina">
+    <header class="cabecera-pagina">
+        <div>
+            <span class="cabecera-pagina__eyebrow">Tu actividad</span>
+            <h2 class="cabecera-pagina__titulo">Movimientos</h2>
+            <p class="cabecera-pagina__subtitulo">Consulta tus ingresos y gastos.</p>
+        </div>
+        <button class="btn btn-kartera d-lg-none" type="button"
+                data-bs-toggle="modal" data-bs-target="#modalMovimiento">
+            + Añadir
+        </button>
+    </header>
+
+    <div class="buscador">
+        <label class="visually-hidden" for="buscarMovimiento">Buscar movimiento</label>
+        <input id="buscarMovimiento" class="form-control" type="search"
+               placeholder="Buscar por concepto">
+    </div>
+    <div class="filtros mb-3" aria-label="Filtros de movimientos">
+        <button class="filtro activo" type="button">Todos</button>
+        <button class="filtro" type="button">Ingresos</button>
+        <button class="filtro" type="button">Gastos</button>
+        <button class="filtro" type="button">Este mes</button>
+    </div>
+
+    <article class="tarjeta d-lg-none">
+        <div class="movimiento">
+            <span class="movimiento__icono">A</span>
+            <span>
+                <span class="movimiento__nombre">Compra semanal</span>
+                <span class="movimiento__meta">Alimentación · 11/12</span>
+            </span>
+            <strong class="movimiento__importe">-68,40 €</strong>
+        </div>
+        <div class="movimiento">
+            <span class="movimiento__icono movimiento__icono--gasto">T</span>
+            <span>
+                <span class="movimiento__nombre">Tarjeta transporte</span>
+                <span class="movimiento__meta">Transporte · 10/12</span>
+            </span>
+            <strong class="movimiento__importe">-22,00 €</strong>
+        </div>
+        <div class="movimiento">
+            <span class="movimiento__icono">N</span>
+            <span>
+                <span class="movimiento__nombre">Nómina</span>
+                <span class="movimiento__meta">Ingresos · 01/12</span>
+            </span>
+            <strong class="movimiento__importe movimiento__importe--ingreso">+1.850 €</strong>
+        </div>
+        <div class="movimiento">
+            <span class="movimiento__icono movimiento__icono--gasto">O</span>
+            <span>
+                <span class="movimiento__nombre">Cine y cena</span>
+                <span class="movimiento__meta">Ocio · 28/11</span>
+            </span>
+            <strong class="movimiento__importe">-48,25 €</strong>
+        </div>
+    </article>
+
+    <article class="tarjeta d-none d-lg-block">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Concepto</th>
+                        <th>Tipo</th>
+                        <th>Categoría</th>
+                        <th>Fecha</th>
+                        <th class="text-end">Importe</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Compra semanal</td><td>Gasto</td><td>Alimentación</td><td>11/12/2026</td><td class="text-end">-68,40 €</td></tr>
+                    <tr><td>Tarjeta transporte</td><td>Gasto</td><td>Transporte</td><td>10/12/2026</td><td class="text-end">-22,00 €</td></tr>
+                    <tr><td>Nómina</td><td>Ingreso</td><td>Ingresos</td><td>01/12/2026</td><td class="text-end text-success">+1.850 €</td></tr>
+                    <tr><td>Cine y cena</td><td>Gasto</td><td>Ocio</td><td>28/11/2026</td><td class="text-end">-48,25 €</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </article>
+</section>

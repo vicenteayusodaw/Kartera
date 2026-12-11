@@ -24,3 +24,4 @@ El Agents.md docente indica no modificar routes.json ni scripts del backend. El 
 | D13 | Ejecución local y entrega mediante Git, sin despliegue | Confirmada por alumno |
 | D14 | Ramas main/dev | Propuesta pendiente de confirmación |
 | D15 | Diseño fintech moderno, paleta oscura y lima | Propuesta visual pendiente de validar |
+| D16 | Mobile First prioritario, barra inferior móvil y sidebar de escritorio | Confirmada por alumno |
