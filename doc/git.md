@@ -2,7 +2,7 @@
 Entrega mediante Git, ejecución local, sin despliegue. Plataforma y URL remota pendientes de confirmar. Propuesta: main estable y dev para desarrollo; no es requisito docente confirmado.
 
 ## Estado actual
-El repositorio local está inicializado en la rama `main`. No existe remoto configurado ni se ha creado una rama `dev`. El commit inicial de documentación se crea con el estado actual del proyecto.
+El repositorio local está inicializado en la rama `main`. Se ha creado la rama `dev` para la fase 2 Mobile First. No existe remoto configurado.
 
 Antes de inicializar, comprobar `git status` y que la carpeta no pertenezca a otro repositorio. Si es nueva y el alumno aprueba: `git init -b main`, `git add .`, `git commit -m "docs: preparar documentación inicial"`. Si se aprueba usar dev: `git switch -c dev`. No ejecutar si existen cambios ajenos o un repositorio ya configurado sin revisar primero.
 

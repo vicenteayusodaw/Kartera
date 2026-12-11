@@ -1,0 +1,177 @@
+<section class="pagina pagina-inicio">
+    <header class="cabecera-pagina">
+        <div>
+            <span class="cabecera-pagina__eyebrow">Buenos días, Vicente</span>
+            <h2 class="cabecera-pagina__titulo">Tu resumen</h2>
+            <p class="cabecera-pagina__subtitulo">Un vistazo claro a tus cuentas.</p>
+        </div>
+        <button class="btn btn-kartera d-lg-none" type="button"
+                data-bs-toggle="modal" data-bs-target="#modalMovimiento">
+            + Añadir
+        </button>
+    </header>
+
+    <div class="row g-3">
+        <div class="col-12 col-lg-7">
+            <article class="tarjeta tarjeta-saldo h-100">
+                <div class="tarjeta-saldo__cabecera">
+                    <span>Saldo actual</span>
+                    <span class="tarjeta-saldo__badge">Este mes</span>
+                </div>
+                <strong class="tarjeta-saldo__cantidad">1.284,50 €</strong>
+                <div class="tarjeta-saldo__pie">
+                    <span class="tarjeta-saldo__detalle">Disponible para este mes</span>
+                    <span>+12,4%</span>
+                </div>
+            </article>
+        </div>
+        <div class="col-6 col-lg-2">
+            <article class="tarjeta indicador h-100">
+                <span class="indicador__icono" aria-hidden="true">↗</span>
+                <span>
+                    <span class="indicador__etiqueta">Ingresos</span>
+                    <strong class="indicador__cantidad">2.860 €</strong>
+                </span>
+            </article>
+        </div>
+        <div class="col-6 col-lg-3">
+            <article class="tarjeta indicador h-100">
+                <span class="indicador__icono indicador__icono--gasto" aria-hidden="true">↘</span>
+                <span>
+                    <span class="indicador__etiqueta">Gastos</span>
+                    <strong class="indicador__cantidad">1.575 €</strong>
+                </span>
+            </article>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-0 mt-lg-1">
+        <div class="col-12 col-lg-7">
+            <article class="tarjeta h-100">
+                <h3 class="tarjeta__titulo">Ingresos frente a gastos</h3>
+                <p class="tarjeta__subtitulo">Últimos seis meses</p>
+                <div class="grafica-barras" role="img"
+                     aria-label="Gráfica de ingresos y gastos de los últimos seis meses">
+                    <div class="grafica-barras__grupo">
+                        <span class="grafica-barras__barra grafica-barras__barra--ingreso grafica-barras__barra--55"></span>
+                        <span class="grafica-barras__barra grafica-barras__barra--gasto grafica-barras__barra--40"></span>
+                    </div>
+                    <div class="grafica-barras__grupo">
+                        <span class="grafica-barras__barra grafica-barras__barra--ingreso grafica-barras__barra--65"></span>
+                        <span class="grafica-barras__barra grafica-barras__barra--gasto grafica-barras__barra--55"></span>
+                    </div>
+                    <div class="grafica-barras__grupo">
+                        <span class="grafica-barras__barra grafica-barras__barra--ingreso grafica-barras__barra--75"></span>
+                        <span class="grafica-barras__barra grafica-barras__barra--gasto grafica-barras__barra--65"></span>
+                    </div>
+                    <div class="grafica-barras__grupo">
+                        <span class="grafica-barras__barra grafica-barras__barra--ingreso grafica-barras__barra--85"></span>
+                        <span class="grafica-barras__barra grafica-barras__barra--gasto grafica-barras__barra--75"></span>
+                    </div>
+                    <div class="grafica-barras__grupo">
+                        <span class="grafica-barras__barra grafica-barras__barra--ingreso grafica-barras__barra--95"></span>
+                        <span class="grafica-barras__barra grafica-barras__barra--gasto grafica-barras__barra--65"></span>
+                    </div>
+                    <div class="grafica-barras__grupo">
+                        <span class="grafica-barras__barra grafica-barras__barra--ingreso grafica-barras__barra--85"></span>
+                        <span class="grafica-barras__barra grafica-barras__barra--gasto grafica-barras__barra--55"></span>
+                    </div>
+                </div>
+                <div class="grafica-barras__etiquetas" aria-hidden="true">
+                    <span>Jul</span><span>Ago</span><span>Sep</span>
+                    <span>Oct</span><span>Nov</span><span>Dic</span>
+                </div>
+                <div class="leyenda">
+                    <span class="leyenda__item">Ingresos</span>
+                    <span class="leyenda__item leyenda__item--gasto">Gastos</span>
+                </div>
+            </article>
+        </div>
+        <div class="col-12 col-lg-5">
+            <article class="tarjeta h-100">
+                <h3 class="tarjeta__titulo">Por categoría</h3>
+                <p class="tarjeta__subtitulo">Distribución de este mes</p>
+                <div class="categoria-fila">
+                    <span class="categoria-fila__nombre">
+                        <span class="categoria-fila__punto"></span> Alimentación
+                    </span>
+                    <strong>45%</strong>
+                    <span class="categoria-fila__barra">
+                        <span class="categoria-fila__progreso categoria-fila__progreso--45"></span>
+                    </span>
+                </div>
+                <div class="categoria-fila">
+                    <span class="categoria-fila__nombre">
+                        <span class="categoria-fila__punto categoria-fila__punto--verde"></span> Transporte
+                    </span>
+                    <strong>30%</strong>
+                    <span class="categoria-fila__barra">
+                        <span class="categoria-fila__progreso categoria-fila__progreso--verde categoria-fila__progreso--30"></span>
+                    </span>
+                </div>
+                <div class="categoria-fila">
+                    <span class="categoria-fila__nombre">
+                        <span class="categoria-fila__punto categoria-fila__punto--oscuro"></span> Ocio
+                    </span>
+                    <strong>20%</strong>
+                    <span class="categoria-fila__barra">
+                        <span class="categoria-fila__progreso categoria-fila__progreso--oscuro categoria-fila__progreso--20"></span>
+                    </span>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <article class="tarjeta mt-3">
+        <div class="d-flex align-items-center justify-content-between gap-3">
+            <div>
+                <h3 class="tarjeta__titulo">Últimos movimientos</h3>
+                <p class="tarjeta__subtitulo mb-0">Actividad reciente</p>
+            </div>
+            <a href="#movimientos" class="btn btn-link" data-pagina="movimientos">Ver todos</a>
+        </div>
+        <div class="d-lg-none">
+            <div class="movimiento">
+                <span class="movimiento__icono">A</span>
+                <span>
+                    <span class="movimiento__nombre">Compra semanal</span>
+                    <span class="movimiento__meta">Alimentación · Hoy</span>
+                </span>
+                <strong class="movimiento__importe">-68,40 €</strong>
+            </div>
+            <div class="movimiento">
+                <span class="movimiento__icono movimiento__icono--gasto">T</span>
+                <span>
+                    <span class="movimiento__nombre">Tarjeta transporte</span>
+                    <span class="movimiento__meta">Transporte · Ayer</span>
+                </span>
+                <strong class="movimiento__importe">-22,00 €</strong>
+            </div>
+            <div class="movimiento">
+                <span class="movimiento__icono">N</span>
+                <span>
+                    <span class="movimiento__nombre">Nómina</span>
+                    <span class="movimiento__meta">Ingresos · 01 dic</span>
+                </span>
+                <strong class="movimiento__importe movimiento__importe--ingreso">+1.850 €</strong>
+            </div>
+        </div>
+        <div class="table-responsive d-none d-lg-block">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Concepto</th>
+                        <th>Categoría</th>
+                        <th>Fecha</th>
+                        <th class="text-end">Importe</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Compra semanal</td><td>Alimentación</td><td>11/12/2026</td><td class="text-end">-68,40 €</td></tr>
+                    <tr><td>Tarjeta transporte</td><td>Transporte</td><td>10/12/2026</td><td class="text-end">-22,00 €</td></tr>
+                    <tr><td>Nómina</td><td>Ingresos</td><td>01/12/2026</td><td class="text-end text-success">+1.850 €</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </article>
+</section>

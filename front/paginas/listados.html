@@ -1,0 +1,64 @@
+<section class="pagina">
+    <header class="cabecera-pagina">
+        <div>
+            <span class="cabecera-pagina__eyebrow">Análisis</span>
+            <h2 class="cabecera-pagina__titulo">Listados</h2>
+            <p class="cabecera-pagina__subtitulo">Revisa tus movimientos por fecha o categoría.</p>
+        </div>
+    </header>
+
+    <div class="resumen-listado">
+        <article class="tarjeta">
+            <h3 class="tarjeta__titulo">Por fechas</h3>
+            <p class="tarjeta__subtitulo">Selecciona el periodo que quieres consultar.</p>
+            <div class="row g-2">
+                <div class="col-6">
+                    <label for="fechaDesde" class="form-label">Desde</label>
+                    <input id="fechaDesde" class="form-control" type="date" value="2026-12-01">
+                </div>
+                <div class="col-6">
+                    <label for="fechaHasta" class="form-label">Hasta</label>
+                    <input id="fechaHasta" class="form-control" type="date" value="2026-12-11">
+                </div>
+            </div>
+            <span class="resumen-listado__numero">8 movimientos</span>
+            <span class="texto-secundario">Total del periodo: 1.126,40 €</span>
+        </article>
+
+        <article class="tarjeta">
+            <h3 class="tarjeta__titulo">Por categorías</h3>
+            <p class="tarjeta__subtitulo">Consulta el reparto de tus movimientos.</p>
+            <label for="categoriaListado" class="form-label">Categoría</label>
+            <select id="categoriaListado" class="form-select">
+                <option>Alimentación</option>
+                <option>Transporte</option>
+                <option>Ocio</option>
+            </select>
+            <span class="resumen-listado__numero">3 movimientos</span>
+            <span class="texto-secundario">Total de la categoría: 184,35 €</span>
+        </article>
+    </div>
+
+    <article class="tarjeta mt-3">
+        <h3 class="tarjeta__titulo">Resumen del periodo</h3>
+        <p class="tarjeta__subtitulo">Datos de demostración para la fase de diseño.</p>
+        <div class="row g-3">
+            <div class="col-6 col-lg-3">
+                <span class="texto-secundario">Ingresos</span>
+                <strong class="d-block fs-4">2.860 €</strong>
+            </div>
+            <div class="col-6 col-lg-3">
+                <span class="texto-secundario">Gastos</span>
+                <strong class="d-block fs-4">1.575 €</strong>
+            </div>
+            <div class="col-6 col-lg-3">
+                <span class="texto-secundario">Saldo</span>
+                <strong class="d-block fs-4">1.284,50 €</strong>
+            </div>
+            <div class="col-6 col-lg-3">
+                <span class="texto-secundario">Movimientos</span>
+                <strong class="d-block fs-4">8</strong>
+            </div>
+        </div>
+    </article>
+</section>

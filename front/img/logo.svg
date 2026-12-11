@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 56" role="img">
+    <title>Logo de Kartera</title>
+    <rect x="2" y="2" width="52" height="52" rx="16" fill="#111C17"/>
+    <path d="M16 38V18h7v7l9-7h9L29 27l13 11h-10l-9-8v8z" fill="#C6F578"/>
+    <text x="66" y="38" fill="#111C17" font-family="system-ui, sans-serif"
+          font-size="31" font-weight="750" letter-spacing="-1">Kartera</text>
+</svg>

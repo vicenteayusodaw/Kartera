@@ -1,9 +1,9 @@
 # Estado a 10/12/2026
-Realizado: definición de idea, decisiones del alumno, revisión del ZIP docente y documentación inicial.
+Realizado: definición de idea, decisiones del alumno, revisión del ZIP docente, documentación inicial e interfaz Mobile First de fase 2.
 
-Pendiente: plantilla adicional y guía de defensa, autorización para adaptar rutas JWT, elección de agente, confirmación de detalles técnicos propuestos, mockups definitivos, logo, código, instalación npm, datos de prueba, pruebas reales, presentación final.
+Pendiente: plantilla adicional y guía de defensa, autorización para adaptar rutas JWT, elección de agente, confirmación de detalles técnicos propuestos, instalación npm, datos de prueba, pruebas de API, presentación final y confirmación del remoto.
 
-No hay funcionalidades implementadas. No hay pruebas ejecutadas. No se han instalado dependencias. El repositorio local está inicializado en `main`; el commit inicial se crea con esta actualización. La fase 1 está en revisión, no cerrada.
+La interfaz estática está creada. No hay API, CRUD, persistencia ni autenticación. No se han instalado dependencias. El repositorio local está inicializado en `main` y la fase 2 se desarrolla en `dev`.
 
 ## Actualización 11/12/2026
-Preparado ZIP de arranque con documentación, .gitignore y prompt inicial; nuevo diseño propuesto y entrega Git sin despliegue. Repositorio local inicializado en `main` con commit inicial de documentación; no hay remoto, dependencias, código ni pruebas de aplicación. Pendiente aprobar bocetos definitivos, confirmar remoto y ramas, revisar materiales adicionales del profesor y configuración JWT.
+Preparado ZIP de arranque con documentación, .gitignore y prompt inicial; nueva interfaz Mobile First creada en la rama `dev`; entrega Git sin despliegue. Repositorio local inicializado en `main`, sin remoto. Pendiente confirmar remoto y ramas, revisar materiales adicionales del profesor y configuración JWT. No se han implementado API, CRUD, persistencia ni autenticación.

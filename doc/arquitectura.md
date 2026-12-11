@@ -3,8 +3,14 @@ Aplicación cliente con API REST de demostración, sin backend propio.
 
 `HTML/Bootstrap → módulo de página (DOM/eventos/validación) → servicio → http.mjs (Fetch) → JSON Server → db.json`.
 
-- `index.html` será la entrada. `app.js` gestionará la navegación; `karteraApp.mjs` iniciará la aplicación; `environment.js` centralizará URL y tamaño de página.
-- `appCargar(nombre)` cargará fragmentos en `#workspace` con `.load()`. Propuesta: inicializar el módulo de página tras completar la carga y evitar eventos duplicados al volver. El mecanismo exacto se comprobará al implementar.
+- `index.html` es la entrada. `app.js` gestiona la navegación y `karteraApp.mjs` inicia la aplicación. `environment.js` se añadirá al implementar API y centralizará URL y tamaño de página.
+- `appCargar(nombre)` carga fragmentos en `#workspace` con `.load()`. La navegación se delega en `document` para evitar eventos duplicados.
+- La fase 2 usa datos de demostración en HTML. No hay Fetch, servicios, API, persistencia, CRUD ni autenticación.
+- El shell de `index.html` contiene la navegación inferior móvil y el menú lateral de escritorio. Las páginas se cargan en el workspace sin duplicar lógica.
+- En móvil, el botón central abre el modal de alta a pantalla completa. En escritorio, el modal se muestra centrado.
 - Los servicios construyen URLs y llaman a la librería HTTP. Las páginas no hacen Fetch directamente. Los componentes reutilizan servicios cuando necesitan datos.
 - La sesión será JWT. La interfaz controla navegación; el servidor debe exigir token para los recursos. El cierre local no revoca un JWT ya emitido.
 - Los importes se almacenan positivos; sumar céntimos enteros y dividir entre 100 para presentar resultados evita errores de coma flotante. Usar formato EUR con dos decimales.
+
+## Evolución de la interfaz
+La estructura Mobile First se conserva al incorporar API y CRUD. Los mismos fragmentos y eventos se reutilizan en móvil y escritorio; solo cambia la presentación.

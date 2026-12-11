@@ -1,59 +1,69 @@
-# Reglas de diseño — nueva propuesta fintech
-El profesor ha solicitado modernizar el diseño anterior. Esta dirección visual es una propuesta para validar con un mockup antes de programar.
+# Reglas de diseño — Mobile First fintech
+El profesor ha recomendado priorizar el uso desde teléfonos móviles. Mobile First tiene prioridad sobre los bocetos anteriores de escritorio.
 
 ## Identidad visual
 - Fondo #F5F6F4, tarjetas #FFFFFF, texto principal #111C17, acento lima #C6F578, texto secundario #65736B. Usar texto oscuro sobre lima.
-- Menú lateral blanco con iconos sencillos y estado activo visible. Tarjeta de saldo verde casi negro. Tipografía de sistema, importes destacados, espacios generosos y bordes suaves. Evitar degradados, sombras intensas y decoración excesiva.
-- Logo propio de Kartera en SVG, pendiente de crear. Eslogan: Tu dinero, tus cuentas, tu control.
+- En móvil: barra inferior fija, tarjeta de saldo verde casi negro, indicadores y movimientos compactos. En escritorio: menú lateral blanco, tarjetas y tablas en varias columnas.
+- Tipografía de sistema, importes destacados, espacios generosos y bordes suaves. Evitar degradados, sombras intensas y decoración excesiva.
+- Logo propio de Kartera en SVG creado para la fase 2. Eslogan: Tu dinero, tus cuentas, tu control.
 
-## Pantallas
-- Dashboard: saldo, ingresos, gastos, número de movimientos, acceso rápido al alta, gráfica de ingresos frente a gastos, distribución por categoría y últimos movimientos. En la versión funcional todo procede de la API.
-- Movimientos: búsqueda, orden, tabla clara, acciones, paginador y modales de alta/edición/consulta.
-- Categorías: tabla y modales; listado por fechas y por categorías con filtros y totales. Login sencillo y coherente con la marca.
+## Pantallas Mobile First
+- Inicio: saldo, ingresos, gastos, gráfica de ingresos frente a gastos, distribución por categoría y últimos movimientos.
+- Movimientos: tarjetas compactas en móvil; tabla clara en escritorio. Búsqueda, orden, acciones y paginador se añadirán en fases posteriores.
+- Listados: filtros por fechas y categorías con totales.
+- Más: acceso a Categorías y Cerrar sesión. La autenticación real se implementará en fase 8.
+- Categorías: tarjetas en móvil y tabla en escritorio.
+- El botón central de la barra inferior abre el modal de alta. En fase 2 solo muestra la interfaz; no guarda datos.
 - Gráficas HTML/CSS con porcentajes calculados en JavaScript; etiquetas y cantidades visibles, estado vacío si no hay datos. No usar Chart.js.
 
 ## Responsive y accesibilidad
-Bootstrap 5.3, mobile-first: grid, offcanvas, table-responsive, modales y formularios. En móvil apilar tarjetas, mantener acciones accesibles y evitar desbordamiento de la página. Probar 375, 768 y 1440 px, teclado, contraste y etiquetas. No depender solo del color para distinguir ingresos y gastos.
-No se ha creado ni probado todavía ningún diseño. Presentar bocetos de ordenador y móvil y solicitar aprobación antes de implementarlo.
+Bootstrap 5.3 y CSS Mobile First: escribir primero estilos de teléfono y adaptar después con clases responsive y media queries.
+- Móvil: barra inferior fija, tarjetas apiladas, botones táctiles, formularios cómodos y modales a pantalla completa.
+- Tablet: mantener navegación inferior y ampliar tarjetas sin introducir una versión administrativa.
+- Escritorio: menú lateral, varias columnas, tablas y modales centrados.
+- Añadir espacio inferior para que la barra fija no tape contenido.
+- No usar desplazamiento horizontal.
+- Probar 320, 375, 390, 414, 768, 1024 y 1440 px.
+- Comprobar teclado, contraste, etiquetas y que los ingresos/gastos no dependan solo del color.
 
-## Bocetos documentales para aprobación
-Los bocetos siguientes muestran la estructura, no el código final. Se deben validar antes de crear HTML o CSS.
+## Bocetos documentales Mobile First
+Los bocetos muestran la estructura de la interfaz de fase 2.
 
-### Escritorio
+### Teléfono
+```text
++----------------------------------+
+| Kartera                    Avatar |
++----------------------------------+
+| Buenos días                      |
+| Tu resumen             [ + Añadir ]|
+| [ Saldo actual ]                 |
+| [ Ingresos ] [ Gastos ]          |
+| [ Gráfica ingreso/gasto ]        |
+| [ Distribución por categoría ]  |
+| [ Últimos movimientos ]          |
++----------------------------------+
+| Inicio  Mov.  [ + ]  Listados Más |
++----------------------------------+
+```
+
+- Inicio: saldo principal, indicadores, gráficas y movimientos compactos.
+- Movimientos: tarjetas compactas, búsqueda y filtros.
+- Listados: tarjetas de filtros por fecha y categoría.
+- Más: Categorías y Cerrar sesión.
+- El modal de alta ocupa toda la pantalla en teléfono.
+
+### Tablet y ordenador
 ```text
 +------------------------------------------------------------------------------+
-| LOGO KARTERA  |  Encabezado de sección             Usuario / Cerrar sesión |
+| MENÚ LATERAL  |  Encabezado de sección             Añadir movimiento       |
 +---------------+--------------------------------------------------------------+
-| Dashboard     |                                                              |
-| Movimientos   |  [ Saldo actual ] [ Ingresos ] [ Gastos ] [ Movimientos ]   |
+| Inicio        |  [ Saldo ] [ Ingresos ] [ Gastos ]                       |
+| Movimientos   |  [ Gráfica ingreso/gasto ] [ Distribución ]             |
+| Listados      |  [ Últimos movimientos en tabla ]                        |
 | Categorías    |                                                              |
-| Por fechas    |  [ Gráfica ingreso/gasto ] [ Distribución por categoría ]   |
-| Por categorías|                                                              |
-|               |  [ Últimos movimientos ]                                     |
 +---------------+--------------------------------------------------------------+
 ```
 
-- Dashboard: tarjetas superiores, gráfica principal, distribución por categoría y últimos movimientos.
-- Movimientos: cabecera con búsqueda y alta; tabla con orden, acciones y paginador; alta, edición y consulta en modal.
-- Categorías: tabla de categorías, descripción, acciones y modal; impedir borrado si está en uso.
-- Login: tarjeta centrada con logo, correo, contraseña, acción principal y mensaje de error.
-
-### Móvil
-```text
-+----------------------------------+
-| Kartera        [ Abrir menú ]    |
-+----------------------------------+
-| Encabezado de sección            |
-| [ Saldo ]                        |
-| [ Ingresos ] [ Gastos ]         |
-| [ Gráfica ]                     |
-| [ Distribución ]                |
-| [ Últimos movimientos ]         |
-+----------------------------------+
-```
-
-- El menú lateral se convierte en offcanvas.
-- Las tarjetas se apilan y los importes siguen visibles.
-- Las tablas usan desplazamiento horizontal controlado o una presentación compacta.
-- Los botones principales ocupan el ancho disponible y las acciones mantienen espacio táctil.
-- Login ocupa el ancho disponible, con campos y mensajes apilados.
+- En tablet se mantiene la barra inferior y se amplían las tarjetas.
+- En ordenador se sustituye por menú lateral, se usan varias columnas y las tablas.
+- Los modales se muestran centrados en pantalla grande.
