@@ -1,0 +1,21 @@
+# Requisitos y evaluación
+Fuente: enunciado facilitado por el alumno en el chat. La puntuación de gestión (3 puntos) no coincide con la suma de sus subapartados (5); no se recalcula la nota sin aclaración docente.
+
+| Requisito | Solución prevista | Prioridad |
+|---|---|---|
+| Entidad con id, texto y número (0,5) | movimientos: id, concepto, importe | Docente |
+| Menú de aplicación (5, según encabezado) | lateral con acceso a secciones | Docente |
+| Consulta sin filtro, orden asc/desc, paginación (1,5) | fecha ascendente por defecto, 5 registros | Docente |
+| Creación en diálogo (2) | modal Bootstrap | Docente |
+| Modificación en diálogo (1) | modal Bootstrap reutilizado | Docente |
+| Borrado confirmado y misma página (0,5) | refrescar datos; retroceder si queda vacía | Docente |
+| Dos listados (2) | fechas y categorías | Docente |
+| Cerrar sesión (0,5) | eliminar token y volver a inicio público | Docente |
+| Componente visual reutilizable (1,5) | selector de categorías | Docente |
+| Validación JS | mensajes por campo | Docente |
+| Código ordenado y documentado (0,5) | módulos, comentarios y doc | Docente |
+| Defensa individual | explicación y modificación en directo | Docente |
+| CRUD categorías, búsqueda, dashboard, gráficas, logo, avisos | alcance funcional acordado por alumno | Complementario al enunciado |
+| JWT, responsive, documentación y pruebas | alcance acordado | Proyecto |
+
+Todos están planificados, ninguno implementado. La nota final y la guía específica de defensa quedan pendientes de confirmar.
