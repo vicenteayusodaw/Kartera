@@ -10,3 +10,6 @@ Actualización de diseño, reglas Git, prompt inicial y copia de referencia doce
 
 ## 11/12/2026 — 0.2.0
 Creada la fase 2 Mobile First en la rama `dev`: shell responsive, navegación por workspace, páginas de demostración, logo SVG, modal visual y estilos móvil/escritorio. Actualizadas arquitectura, estructura, diseño, planificación y pruebas. Validaciones realizadas en navegador para 320, 375, 390, 414, 768, 1024 y 1440 px. Sin API, CRUD, persistencia ni autenticación.
+
+## 15/12/2026 — 0.3.0
+Preparada la rama `dev` desde `main`. Creada la infraestructura de API en `back/` con JSON Server 0.17.4, JSON Server Auth 2.1.0, `db.json`, permisos JWT y datos ficticios. Añadidos `environment.js`, `http.mjs` y servicios Fetch separados sin conectar la interfaz. Probados login/register, permisos, CRUD, consultas, CORS y sintaxis. `npm audit` observa vulnerabilidades de jsonwebtoken sin corrección compatible para la versión exigida.

@@ -1,0 +1,73 @@
+{
+  "users": [
+    {
+      "email": "demo@kartera.local",
+      "password": "$2a$10$MdZGmrebtMeBT/vFp17k.ewDtSQ0KNuxudf2HtHTSpi55bJM80xYS",
+      "id": 1
+    }
+  ],
+  "categorias": [
+    {
+      "id": 1,
+      "nombre": "Alimentación",
+      "descripcion": "Compras y supermercados"
+    },
+    {
+      "id": 2,
+      "nombre": "Transporte",
+      "descripcion": "Billetes y desplazamientos"
+    },
+    {
+      "id": 3,
+      "nombre": "Ocio",
+      "descripcion": "Planes y entretenimiento"
+    },
+    {
+      "id": 4,
+      "nombre": "Ingresos",
+      "descripcion": "Nómina y otros ingresos"
+    }
+  ],
+  "movimientos": [
+    {
+      "id": 1,
+      "concepto": "Compra semanal",
+      "importe": 68.4,
+      "tipo": "gasto",
+      "fecha": "2026-12-11",
+      "categoriaId": 1
+    },
+    {
+      "id": 2,
+      "concepto": "Tarjeta transporte",
+      "importe": 22,
+      "tipo": "gasto",
+      "fecha": "2026-12-10",
+      "categoriaId": 2
+    },
+    {
+      "id": 3,
+      "concepto": "Nómina",
+      "importe": 1850,
+      "tipo": "ingreso",
+      "fecha": "2026-12-01",
+      "categoriaId": 4
+    },
+    {
+      "id": 4,
+      "concepto": "Cine y cena",
+      "importe": 48.25,
+      "tipo": "gasto",
+      "fecha": "2026-11-28",
+      "categoriaId": 3
+    },
+    {
+      "id": 5,
+      "concepto": "Café y desayuno",
+      "importe": 12.5,
+      "tipo": "gasto",
+      "fecha": "2026-12-09",
+      "categoriaId": 1
+    }
+  ]
+}

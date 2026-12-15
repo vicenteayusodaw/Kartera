@@ -3,7 +3,7 @@
 ## movimientos
 | Campo | Tipo | Regla |
 |---|---|---|
-| id | entero | generado por JSON Server 0.17, pendiente de verificar |
+| id | entero | generado por JSON Server 0.17 y comprobado |
 | concepto | texto | obligatorio tras trim |
 | importe | número | finito, mayor que cero, máximo dos decimales |
 | tipo | texto | ingreso o gasto |
@@ -20,10 +20,10 @@
 Relación 1:N: una categoría tiene cero o más movimientos; cada movimiento tiene una categoría. Impedir borrado desde cliente si existen movimientos asociados. JSON Server no garantiza integridad referencial como una BBDD relacional; no presentar esa comprobación como restricción de servidor.
 
 ## users (colección técnica necesaria para JWT)
-Una cuenta ficticia. `id`, `email`, `password` (hash generado por json-server-auth). No es una tercera entidad de negocio ni requiere CRUD en interfaz. Crear la cuenta mediante registro de la API, nunca guardar contraseña real en texto plano. No se añade userId a movimientos inicialmente; cualquier cambio requiere aprobación.
+Una cuenta ficticia. `id`, `email`, `password` (hash generado por json-server-auth). No es una tercera entidad de negocio ni requiere CRUD en interfaz. La cuenta de demostración se creó mediante `POST /register`; `db.json` conserva el hash, no la contraseña en texto plano. No se añade userId a movimientos inicialmente.
 
-## API prevista
-Base http://localhost:3000. Para cada recurso `/movimientos` y `/categorias`: GET colección, GET /:id, POST colección, PUT /:id, DELETE /:id. JSON en cuerpos. En edición PUT enviar todos los campos editables. Respuestas esperadas 200/201 según operación, comprobar códigos reales; errores no 2xx deben mostrarse.
+## API implementada
+Base http://localhost:3000. Para cada recurso `/movimientos` y `/categorias`: GET colección, GET /:id, POST colección, PUT /:id, DELETE /:id. JSON en cuerpos. En edición PUT enviar todos los campos editables. Los códigos reales comprobados fueron GET 200, POST 201, PUT 200 y DELETE 200; errores no 2xx deben mostrarse.
 
 | Consulta | Ejemplo |
 |---|---|
@@ -36,4 +36,13 @@ Base http://localhost:3000. Para cada recurso `/movimientos` y `/categorias`: GE
 
 Codificar parámetros de búsqueda; comprobar tratamiento de expresiones regulares en `_like`. Paginación: comprobar cabecera `X-Total-Count` y acceso CORS; conservar página al borrar salvo que quede vacía y exista anterior. Filtros de fechas inclusivos; rechazar inicio posterior al fin. Listado de categorías mostrará suma de importes positivos (ingresos + gastos), no confundir con balance; definición pendiente de confirmar.
 
-JWT: enviar `Authorization: Bearer <token>` en recursos protegidos. La guía docente indica expiración de una hora; comprobar en instalación real. Saldo = ingresos − gastos. Las gráficas se calculan sobre todos los movimientos, no solo una página. Todos los endpoints y respuestas están pendientes de pruebas reales.
+JWT: enviar `Authorization: Bearer <token>` en recursos protegidos. La instalación real emitió tokens con una hora de expiración. Saldo = ingresos − gastos. Las gráficas se calculan sobre todos los movimientos, no solo una página.
+
+## Estado de pruebas de fase 3
+
+- GET, POST, PUT y DELETE de movimientos y categorías: comprobados.
+- Login y registro: comprobados.
+- Acceso sin token: 401; token válido: 200; token inválido: 401.
+- Orden, paginación, filtro por categoría, rango de fechas y búsqueda: comprobados.
+- `X-Total-Count` y CORS para el origen de Live Server: comprobados.
+- Persistencia de datos y hash de usuario: comprobados en `db.json`.

@@ -1,17 +1,30 @@
-# Estructura de fase 2
+# Estructura de fase 3
 
 ```text
 kartera/
 ├── AGENTS.md
 ├── README.md
 ├── .gitignore
+├── .github/workflows/pages.yml
+├── back/
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── db.json
+│   ├── routes.json
+│   └── LEEME-JWT.md
 ├── front/
 │   ├── index.html
 │   ├── css/estilos.css
 │   ├── img/logo.svg
 │   ├── js/
 │   │   ├── app.js
-│   │   └── karteraApp.mjs
+│   │   ├── karteraApp.mjs
+│   │   ├── environment.js
+│   │   ├── lib/http.mjs
+│   │   └── servicios/
+│   │       ├── auth.mjs
+│   │       ├── categorias.mjs
+│   │       └── movimientos.mjs
 │   └── paginas/
 │       ├── inicio.html
 │       ├── movimientos.html
@@ -20,4 +33,4 @@ kartera/
 │       └── categorias.html
 └── doc/
 ```
-La fase 2 ha creado `front/` con interfaz estática. `back/` sigue pendiente. Las carpetas componentes, servicios/lib y `environment.js` se añadirán al implementar API. `package-lock.json` se generará con npm cuando se apruebe la instalación.
+La fase 2 creó `front/` con interfaz estática. La fase 3 añadió `back/`, el modelo de datos, permisos JWT y los módulos Fetch separados. No se conectó todavía el CRUD visual.

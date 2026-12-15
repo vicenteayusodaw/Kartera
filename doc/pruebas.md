@@ -41,4 +41,19 @@ Las pruebas de API y CRUD siguen pendientes. La interfaz de fase 2 ya tiene comp
 | P31 | Sintaxis JavaScript | `app.js` y `karteraApp.mjs` pasan `node --check` | Superada |
 | P32 | Servidor local | `index.html` y `paginas/inicio.html` responden 200 en el servidor local | Superada |
 
+## Comprobaciones de fase 3
+
+| ID | Prueba | Resultado observado | Estado |
+|---|---|---|---|
+| P33 | Permiso público | GET `/movimientos` sin token responde 401 con `Missing authorization header` | Superada |
+| P34 | Login | Cuenta ficticia válida responde 200 y devuelve accessToken | Superada |
+| P35 | CRUD movimientos | POST 201, PUT 200 y DELETE 200; el registro temporal queda eliminado | Superada |
+| P36 | CRUD categorías | POST 201, PUT 200 y DELETE 200; el registro temporal queda eliminado | Superada |
+| P37 | Consultas | Orden/paginación, categoría, rango de fechas y búsqueda responden 200; `X-Total-Count` es 5 | Superada |
+| P38 | CORS | GET con Origin `http://127.0.0.1:5500` devuelve el origen permitido y credenciales | Superada |
+| P39 | Token inválido | GET con `Bearer token-invalido` responde 401 con `jwt malformed` | Superada |
+| P40 | Librería HTTP | `http.mjs` obtiene 5 movimientos con token válido mediante Fetch | Superada |
+| P41 | Sintaxis JS | Los módulos nuevos pasan `node --check` | Superada |
+| P42 | Auditoría npm | `npm audit` informa 2 vulnerabilidades de jsonwebtoken mediante json-server-auth 2.1.0; no hay corrección compatible | Observada |
+
 La comprobación visual se realizó en navegador con 390 px y 1440 px. No se afirma compatibilidad con otros navegadores ni pruebas de accesibilidad completas.
