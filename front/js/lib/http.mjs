@@ -49,7 +49,9 @@ function solicitar(metodo, url, datos, token) {
                         return {};
                     })
                     .then(function(cuerpo) {
-                        const mensaje = cuerpo.message || `Error HTTP ${respuesta.status}`;
+                        const mensaje = typeof cuerpo === "string"
+                            ? cuerpo
+                            : cuerpo.message || `Error HTTP ${respuesta.status}`;
                         throw new Error(mensaje);
                     });
             }

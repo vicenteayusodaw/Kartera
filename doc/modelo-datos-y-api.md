@@ -46,3 +46,12 @@ JWT: enviar `Authorization: Bearer <token>` en recursos protegidos. La instalaci
 - Orden, paginación, filtro por categoría, rango de fechas y búsqueda: comprobados.
 - `X-Total-Count` y CORS para el origen de Live Server: comprobados.
 - Persistencia de datos y hash de usuario: comprobados en `db.json`.
+
+## Estado de CRUD de fase 4
+
+- La página de movimientos obtiene la colección con `_sort=fecha&_order=asc`.
+- El modal reutiliza el selector de categorías cargado desde `/categorias`.
+- POST crea movimientos, PUT reemplaza todos los campos editables y DELETE elimina el registro.
+- Tras crear, editar o borrar se recarga la colección desde la API.
+- El token se obtiene manualmente y se guarda en `sessionStorage` bajo `karteraToken`.
+- No se añadió `userId` ni se modificó el modelo de datos.

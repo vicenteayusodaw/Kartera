@@ -102,11 +102,14 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal"
                             aria-label="Cerrar"></button>
                 </div>
-                <form id="formMovimiento" class="modal-body">
+                <form id="formMovimiento" class="modal-body" novalidate>
+                    <input id="idMovimiento" name="idMovimiento" type="hidden">
                     <div class="mb-3">
                         <label for="concepto" class="form-label">Concepto</label>
                         <input id="concepto" name="concepto" class="form-control" type="text"
-                               placeholder="Ej. Compra semanal" required>
+                               placeholder="Ej. Compra semanal" required
+                               aria-describedby="errorConcepto">
+                        <div id="errorConcepto" class="invalid-feedback"></div>
                     </div>
                     <div class="row g-3">
                         <div class="col-12 col-sm-6">
@@ -114,42 +117,46 @@
                             <div class="input-group">
                                 <span class="input-group-text">€</span>
                                 <input id="importe" name="importe" class="form-control" type="number"
-                                       min="0.01" step="0.01" placeholder="0,00" required>
+                                       min="0.01" step="0.01" placeholder="0,00" required
+                                       aria-describedby="errorImporte">
                             </div>
+                            <div id="errorImporte" class="invalid-feedback"></div>
                         </div>
                         <div class="col-12 col-sm-6">
                             <label for="tipo" class="form-label">Tipo</label>
-                            <select id="tipo" name="tipo" class="form-select" required>
+                            <select id="tipo" name="tipo" class="form-select" required
+                                    aria-describedby="errorTipo">
                                 <option value="">Selecciona</option>
                                 <option value="gasto">Gasto</option>
                                 <option value="ingreso">Ingreso</option>
                             </select>
+                            <div id="errorTipo" class="invalid-feedback"></div>
                         </div>
                     </div>
                     <div class="row g-3 mt-1">
                         <div class="col-12 col-sm-6">
                             <label for="fecha" class="form-label">Fecha</label>
-                            <input id="fecha" name="fecha" class="form-control" type="date" required>
+                            <input id="fecha" name="fecha" class="form-control" type="date" required
+                                   aria-describedby="errorFecha">
+                            <div id="errorFecha" class="invalid-feedback"></div>
                         </div>
                         <div class="col-12 col-sm-6">
                             <label for="categoria" class="form-label">Categoría</label>
-                            <select id="categoria" name="categoria" class="form-select" required>
+                            <select id="categoria" name="categoriaId" class="form-select" required
+                                    disabled aria-describedby="errorCategoria">
                                 <option value="">Selecciona</option>
-                                <option value="alimentacion">Alimentación</option>
-                                <option value="transporte">Transporte</option>
-                                <option value="nomina">Nómina</option>
                             </select>
+                            <div id="errorCategoria" class="invalid-feedback"></div>
                         </div>
                     </div>
-                    <div id="mensajeVistaPrevia" class="alert alert-success mt-3 d-none" role="status">
-                        Vista previa completada. La persistencia se añadirá en la fase 4.
-                    </div>
+                    <div id="mensajeMovimiento" class="alert mt-3 d-none" role="alert"></div>
                 </form>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
                         Cancelar
                     </button>
-                    <button type="submit" form="formMovimiento" class="btn btn-kartera">
+                    <button id="guardarMovimiento" type="submit" form="formMovimiento"
+                            class="btn btn-kartera">
                         Guardar movimiento
                     </button>
                 </div>

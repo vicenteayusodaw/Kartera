@@ -18,4 +18,4 @@ Fuente: enunciado facilitado por el alumno en el chat. La puntuación de gestió
 | CRUD categorías, búsqueda, dashboard, gráficas, logo, avisos | alcance funcional acordado por alumno | Complementario al enunciado |
 | JWT, responsive, documentación y pruebas | alcance acordado | Proyecto |
 
-La fase 2 de interfaz está implementada. La fase 3 ha preparado la API, el modelo de datos, permisos JWT y servicios Fetch, pero el CRUD visual, el dashboard dinámico y la sesión siguen pendientes. La nota final y la guía específica de defensa quedan por confirmar.
+La fase 2 de interfaz está implementada. La fase 3 preparó la API, permisos JWT y servicios Fetch. La fase 4 implementó el CRUD visual de movimientos. El CRUD de categorías, dashboard, filtros avanzados y login visual siguen pendientes. La nota final y la guía específica de defensa quedan por confirmar.

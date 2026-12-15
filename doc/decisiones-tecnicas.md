@@ -10,7 +10,7 @@
 | D06 | JSON Server 0.17.4, auth 2.1.0 | Confirmada e instalada |
 | D07 | front/back/doc, módulos por responsabilidad | Propuesta de adaptación |
 | D08 | 5 registros, orden fecha ascendente | Propuesta según referencia |
-| D09 | Guardar token en sessionStorage y limpiar al cerrar o expirar | Propuesta pendiente |
+| D09 | Guardar token provisional en sessionStorage | Confirmada para fase 4; limpieza y login visual quedan para fase 8 |
 | D10 | Permisos JWT de movimientos/categorías y registro de cuenta | Confirmada: 660 para movimientos/categorías y 600 para users |
 | D11 | OpenCode o IA de VS Code | Pendiente del profesor |
 | D12 | Servir front con Live Server y API en 3000 | Confirmada en pruebas locales |

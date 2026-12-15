@@ -56,4 +56,19 @@ Las pruebas de API y CRUD siguen pendientes. La interfaz de fase 2 ya tiene comp
 | P41 | Sintaxis JS | Los módulos nuevos pasan `node --check` | Superada |
 | P42 | Auditoría npm | `npm audit` informa 2 vulnerabilidades de jsonwebtoken mediante json-server-auth 2.1.0; no hay corrección compatible | Observada |
 
+## Comprobaciones de fase 4
+
+| ID | Prueba | Resultado observado | Estado |
+|---|---|---|---|
+| P01 | Alta válida | POST 201; el movimiento aparece en móvil y tabla | Superada |
+| P02 | Alta inválida | Concepto vacío, importe cero, tipo/fecha/categoría vacíos muestran errores; no hay POST | Superada |
+| P03 | Edición | PUT 200; el concepto actualizado aparece en la lista | Superada |
+| P04 | Persistencia | Tras recargar, el movimiento creado sigue visible | Superada |
+| P05 | Borrado confirmado | DELETE 200; la lista vuelve a 5 movimientos | Superada |
+| P06 | Borrado cancelado | Cancelar el diálogo conserva el movimiento | Superada |
+| P18 | Red | API detenida muestra `No se pudo conectar con la API.` | Superada |
+| P19 | HTTP | Recurso inexistente responde 404; la respuesta se gestiona como error | Superada |
+| P21 | Permisos | Token inválido responde 401 y muestra `jwt malformed` | Superada |
+| P24 | Responsive | 390 px mantiene lista móvil y navegación inferior; 1440 px mantiene tabla y sidebar sin desbordamiento | Superada |
+
 La comprobación visual se realizó en navegador con 390 px y 1440 px. No se afirma compatibilidad con otros navegadores ni pruebas de accesibilidad completas.

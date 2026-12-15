@@ -21,6 +21,9 @@ kartera/
 │   │   ├── karteraApp.mjs
 │   │   ├── environment.js
 │   │   ├── lib/http.mjs
+│   │   ├── sesion.mjs
+│   │   ├── paginas/
+│   │   │   └── movimientos.mjs
 │   │   └── servicios/
 │   │       ├── auth.mjs
 │   │       ├── categorias.mjs
@@ -33,4 +36,4 @@ kartera/
 │       └── categorias.html
 └── doc/
 ```
-La fase 2 creó `front/` con interfaz estática. La fase 3 añadió `back/`, el modelo de datos, permisos JWT y los módulos Fetch separados. No se conectó todavía el CRUD visual.
+La fase 2 creó `front/` con interfaz estática. La fase 3 añadió `back/`, el modelo de datos, permisos JWT y los módulos Fetch separados. La fase 4 añadió el módulo de página de movimientos y la lectura provisional del token.

@@ -16,5 +16,5 @@ Cada fase requiere plan, aprobación, implementación, explicación, pruebas y a
 
 En fase 3 debe decidirse y comprobarse la configuración JWT antes de exponer datos; la interfaz de sesión se completa en fase 8. Si se usa API sin auth temporalmente, solo datos ficticios en local.
 
-## Estado de fase 3
-La rama `dev` está actualizada desde `main`. Se han creado `back/`, `db.json`, permisos JWT, package.json, package-lock y los servicios Fetch separados. Se comprobaron CRUD, login/register, permisos, consultas y CORS. No se conectó todavía el CRUD visual.
+## Estado de fase 4
+La rama `dev` contiene la API de fase 3 y el CRUD visual de movimientos. Se cargan movimientos y categorías reales, se valida el formulario y se realizan POST, PUT y DELETE. El token provisional se guarda manualmente en `sessionStorage`. No se implementaron CRUD de categorías, filtros avanzados, dashboard ni login visual.

@@ -11,7 +11,10 @@ Aplicación cliente con API REST de demostración, sin backend propio.
 - Los servicios construyen URLs y llaman a la librería HTTP. Las páginas no hacen Fetch directamente. Los componentes reutilizan servicios cuando necesitan datos.
 - `front/js/lib/http.mjs` gestiona métodos, JSON, token Bearer y errores HTTP/red.
 - `front/js/servicios/` separa auth, movimientos y categorías.
+- `front/js/paginas/movimientos.mjs` controla DOM, validación y operaciones de movimientos.
+- `front/js/sesion.mjs` lee únicamente el token provisional de `sessionStorage`.
 - La sesión será JWT. La interfaz controla navegación; el servidor debe exigir token para los recursos. El cierre local no revoca un JWT ya emitido.
+- En fase 4, el token se obtiene manualmente desde la consola y se guarda en `sessionStorage` bajo `karteraToken`. No hay credenciales ni tokens escritos en el código.
 - Los importes se almacenan positivos; sumar céntimos enteros y dividir entre 100 para presentar resultados evita errores de coma flotante. Usar formato EUR con dos decimales.
 
 ## Evolución de la interfaz

@@ -23,40 +23,10 @@
         <button class="filtro" type="button">Este mes</button>
     </div>
 
-    <article class="tarjeta d-lg-none">
-        <div class="movimiento">
-            <span class="movimiento__icono">A</span>
-            <span>
-                <span class="movimiento__nombre">Compra semanal</span>
-                <span class="movimiento__meta">Alimentación · 11/12</span>
-            </span>
-            <strong class="movimiento__importe">-68,40 €</strong>
-        </div>
-        <div class="movimiento">
-            <span class="movimiento__icono movimiento__icono--gasto">T</span>
-            <span>
-                <span class="movimiento__nombre">Tarjeta transporte</span>
-                <span class="movimiento__meta">Transporte · 10/12</span>
-            </span>
-            <strong class="movimiento__importe">-22,00 €</strong>
-        </div>
-        <div class="movimiento">
-            <span class="movimiento__icono">N</span>
-            <span>
-                <span class="movimiento__nombre">Nómina</span>
-                <span class="movimiento__meta">Ingresos · 01/12</span>
-            </span>
-            <strong class="movimiento__importe movimiento__importe--ingreso">+1.850 €</strong>
-        </div>
-        <div class="movimiento">
-            <span class="movimiento__icono movimiento__icono--gasto">O</span>
-            <span>
-                <span class="movimiento__nombre">Cine y cena</span>
-                <span class="movimiento__meta">Ocio · 28/11</span>
-            </span>
-            <strong class="movimiento__importe">-48,25 €</strong>
-        </div>
-    </article>
+    <div id="estadoMovimientos" class="estado-vacio d-none"
+         role="status" aria-live="polite" aria-busy="false"></div>
+
+    <article id="listaMovimientosMovil" class="tarjeta d-lg-none"></article>
 
     <article class="tarjeta d-none d-lg-block">
         <div class="table-responsive">
@@ -68,14 +38,10 @@
                         <th>Categoría</th>
                         <th>Fecha</th>
                         <th class="text-end">Importe</th>
+                        <th class="text-end">Acciones</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr><td>Compra semanal</td><td>Gasto</td><td>Alimentación</td><td>11/12/2026</td><td class="text-end">-68,40 €</td></tr>
-                    <tr><td>Tarjeta transporte</td><td>Gasto</td><td>Transporte</td><td>10/12/2026</td><td class="text-end">-22,00 €</td></tr>
-                    <tr><td>Nómina</td><td>Ingreso</td><td>Ingresos</td><td>01/12/2026</td><td class="text-end text-success">+1.850 €</td></tr>
-                    <tr><td>Cine y cena</td><td>Gasto</td><td>Ocio</td><td>28/11/2026</td><td class="text-end">-48,25 €</td></tr>
-                </tbody>
+                <tbody id="tablaMovimientosCuerpo"></tbody>
             </table>
         </div>
     </article>

@@ -29,6 +29,8 @@ export function appCargar(nombre) {
             $workspace.html(
                 '<div class="estado-vacio">No se pudo cargar esta sección.</div>'
             );
+        } else {
+            $(document).trigger("kartera:pagina-cargada", [pagina]);
         }
 
         actualizarNavegacion(pagina);
