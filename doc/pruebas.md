@@ -1,5 +1,5 @@
 # Plan de pruebas
-Las pruebas de API y CRUD siguen pendientes. La interfaz de fase 2 ya tiene comprobaciones observadas en navegador y servidor local.
+La interfaz, API local y CRUD tienen comprobaciones observadas en navegador y servidor local. La preparación JWT se ha probado localmente; la publicación y HTTPS real de Render siguen pendientes de autorización y de crear el servicio.
 
 | ID | Prueba | Precondiciones | Pasos | Esperado | Obtenido | Estado |
 |---|---|---|---|---|---|---|
@@ -70,5 +70,36 @@ Las pruebas de API y CRUD siguen pendientes. La interfaz de fase 2 ya tiene comp
 | P19 | HTTP | Recurso inexistente responde 404; la respuesta se gestiona como error | Superada |
 | P21 | Permisos | Token inválido responde 401 y muestra `jwt malformed` | Superada |
 | P24 | Responsive | 390 px mantiene lista móvil y navegación inferior; 1440 px mantiene tabla y sidebar sin desbordamiento | Superada |
+
+
+## Preparación de despliegue (16/12/2026)
+
+| ID | Prueba | Resultado observado | Estado |
+|---|---|---|---|
+| P52 | Aislamiento por cuenta | Usuario 2 no lista, lee, edita ni borra la categoría del usuario 1 | Superada en API local |
+| P53 | Propietario en altas | `userId` falsificado se reemplaza por el usuario del token | Superada en API local |
+| P54 | Relación entre cuentas | Se rechaza un movimiento asociado a la categoría de otro usuario | Superada en API local |
+| P55 | Exposición de datos | `GET /db` devuelve 404; `userId` no se acepta como filtro del cliente | Superada en API local |
+| P56 | CORS | Preflight permitido devuelve 204 y origen exacto; origen distinto recibe 403 | Superada en API local |
+| P57 | Puerto configurable | Servidor en `PORT=3117` respondió al preflight CORS | Superada en API local |
+| P58 | Bloqueo de producción anterior | `npm start` con `NODE_ENV=production` terminaba con código 1 por la clave JWT fija | Histórico; sustituido por P67/P68 |
+| P59 | Auditoría anterior | `jsonwebtoken` 8.5.1: tres avisos (uno alto y dos moderados); `fixAvailable: false` | Histórico; mitigado por override, ver P70 |
+| P60 | Expansión de recursos | `_expand` en colección y recurso individual responde 400 | Superada en API local |
+
+## Preparación segura de Render (16/12/2026)
+
+| ID | Prueba | Resultado observado | Estado |
+|---|---|---|---|
+| P61 | Instalación limpia y parche | `npm ci --include=dev` ejecuta `postinstall`; `patch-package` aplica el parche de `json-server-auth@2.1.0` | Superada |
+| P62 | Versiones | `json-server@0.17.4`, `json-server-auth@2.1.0`, `jsonwebtoken@9.0.3` (override) y `patch-package@8.0.1` verificados con `npm ls` | Superada |
+| P63 | Registro y login | Dos cuentas ficticias se registran; `/login` devuelve token verificable con la clave configurada | Superada con `npm test` |
+| P64 | JWT inválido | Un token firmado con la clave anterior, uno manipulado y uno caducado reciben 401 | Superada con `npm test` |
+| P65 | Aislamiento y CRUD | Pruebas entre dos usuarios cubren lectura, altas, ediciones y borrados de categorías/movimientos, propietario falsificado y categoría ajena | Superada con `npm test` |
+| P66 | CORS | Preflight con origen Pages simulado devuelve 204 y el origen exacto; otro origen recibe 403 | Superada en API local |
+| P67 | Producción sin clave o con formato inválido | `npm start` termina con código 1 y mensaje explícito en ambos casos | Superada |
+| P68 | Producción con clave válida | `npm start` arranca en puerto configurable; preflight devuelve 204 y origen exacto | Superada en API local; no es prueba de TLS público |
+| P69 | Comando local | `npm run api` inicia sin clave persistente; `PORT=32178` respondió 401 a una solicitud protegida sin token | Superada |
+| P70 | Auditoría | `npm audit` informa 0 vulnerabilidades (info, low, moderate, high y critical) | Superada |
+| P71 | HTTPS del servicio | Render no se ha creado; TLS, hostname y CORS en vivo desde Pages no se pueden comprobar todavía | Pendiente |
 
 La comprobación visual se realizó en navegador con 390 px y 1440 px. No se afirma compatibilidad con otros navegadores ni pruebas de accesibilidad completas.

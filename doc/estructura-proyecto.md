@@ -11,7 +11,12 @@ kartera/
 │   ├── package-lock.json
 │   ├── db.json
 │   ├── routes.json
-│   └── LEEME-JWT.md
+│   ├── LEEME-JWT.md
+│   ├── server.js
+│   ├── patches/
+│   │   └── json-server-auth+2.1.0.patch
+│   └── test/
+│       └── server.test.js
 ├── front/
 │   ├── index.html
 │   ├── css/estilos.css

@@ -4,10 +4,21 @@
     "private": true,
     "description": "API REST local de Kartera con JSON Server y JWT",
     "scripts": {
-        "api": "json-server-auth db.json -r routes.json --watch --port 3000"
+        "api": "node server.js",
+        "start": "node server.js",
+        "postinstall": "patch-package",
+        "test": "node --test"
     },
     "dependencies": {
         "json-server": "0.17.4",
         "json-server-auth": "2.1.0"
+    },
+    "devDependencies": {
+        "patch-package": "8.0.1"
+    },
+    "overrides": {
+        "json-server-auth": {
+            "jsonwebtoken": "9.0.3"
+        }
     }
 }

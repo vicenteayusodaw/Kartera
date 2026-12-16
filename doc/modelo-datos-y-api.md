@@ -9,6 +9,7 @@
 | tipo | texto | ingreso o gasto |
 | fecha | texto ISO YYYY-MM-DD | fecha de calendario válida |
 | categoriaId | entero | categoría existente |
+| userId | entero | propietario; asignado en servidor desde el JWT |
 
 ## categorias
 | Campo | Tipo | Regla |
@@ -16,14 +17,15 @@
 | id | entero | generado por servidor |
 | nombre | texto | obligatorio, único tras trim y comparación sin distinguir mayúsculas |
 | descripcion | texto | opcional (propuesta) |
+| userId | entero | propietario; asignado en servidor desde el JWT |
 
 Relación 1:N: una categoría tiene cero o más movimientos; cada movimiento tiene una categoría. Impedir borrado desde cliente si existen movimientos asociados. JSON Server no garantiza integridad referencial como una BBDD relacional; no presentar esa comprobación como restricción de servidor.
 
 ## users (colección técnica necesaria para JWT)
-Una cuenta ficticia. `id`, `email`, `password` (hash generado por json-server-auth). No es una tercera entidad de negocio ni requiere CRUD en interfaz. La cuenta de demostración se creó mediante `POST /register`; `db.json` conserva el hash, no la contraseña en texto plano. No se añade userId a movimientos inicialmente.
+Una cuenta ficticia. `id`, `email`, `password` (hash generado por json-server-auth). No es una tercera entidad de negocio ni requiere CRUD en interfaz. La cuenta de demostración se creó mediante `POST /register`; `db.json` conserva el hash, no la contraseña en texto plano.
 
 ## API implementada
-Base http://localhost:3000. Para cada recurso `/movimientos` y `/categorias`: GET colección, GET /:id, POST colección, PUT /:id, DELETE /:id. JSON en cuerpos. En edición PUT enviar todos los campos editables. Los códigos reales comprobados fueron GET 200, POST 201, PUT 200 y DELETE 200; errores no 2xx deben mostrarse.
+Base local `http://localhost:3000`; en Pages se usa el endpoint HTTPS de Render. Para cada recurso `/movimientos` y `/categorias`: GET colección, GET /:id, POST colección, PUT /:id, DELETE /:id. JSON en cuerpos. En edición PUT enviar todos los campos editables. Los códigos reales comprobados fueron GET 200, POST 201, PUT 200 y DELETE 200; errores no 2xx deben mostrarse.
 
 | Consulta | Ejemplo |
 |---|---|
@@ -36,7 +38,7 @@ Base http://localhost:3000. Para cada recurso `/movimientos` y `/categorias`: GE
 
 Codificar parámetros de búsqueda; comprobar tratamiento de expresiones regulares en `_like`. Paginación: comprobar cabecera `X-Total-Count` y acceso CORS; conservar página al borrar salvo que quede vacía y exista anterior. Filtros de fechas inclusivos; rechazar inicio posterior al fin. Listado de categorías mostrará suma de importes positivos (ingresos + gastos), no confundir con balance; definición pendiente de confirmar.
 
-JWT: enviar `Authorization: Bearer <token>` en recursos protegidos. La instalación real emitió tokens con una hora de expiración. Saldo = ingresos − gastos. Las gráficas se calculan sobre todos los movimientos, no solo una página.
+JWT: enviar `Authorization: Bearer <token>` en recursos protegidos. La instalación real emitió tokens con una hora de expiración. `server.js` confina cada consulta y operación al propietario; el servidor asigna el `userId` y valida que la categoría asociada sea del mismo usuario. Saldo = ingresos − gastos. Las gráficas se calculan sobre todos los movimientos, no solo una página.
 
 ## Estado de pruebas de fase 3
 

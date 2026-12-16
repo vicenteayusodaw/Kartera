@@ -13,6 +13,7 @@ Cada fase requiere plan, aprobación, implementación, explicación, pruebas y a
 | 8 Sesión | JWT, permisos de API, login/logout y expiración comprobados |
 | 9 Pruebas | matriz ejecutada, errores corregidos, responsive y documentación final |
 | 10 Defensa | presentación, demostración, preguntas y modificación de práctica |
+| 11 Despliegue | Pages + Render documentados; JWT corregido y probado, creación del servicio y validación HTTPS pendiente de autorización |
 
 En fase 3 debe decidirse y comprobarse la configuración JWT antes de exponer datos; la interfaz de sesión se completa en fase 8. Si se usa API sin auth temporalmente, solo datos ficticios en local.
 

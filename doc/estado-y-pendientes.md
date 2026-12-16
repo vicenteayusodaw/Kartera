@@ -18,7 +18,7 @@ La rama `main` contiene la fase 2 y el workflow de GitHub Pages. La rama `dev` e
 
 - Conectar el CRUD de categorías, los filtros avanzados, el dashboard dinámico y la interfaz de login.
 - Completar la fase 8 de sesión y logout.
-- Revisar la vulnerabilidad de `jsonwebtoken` informada por `npm audit`; json-server-auth 2.1.0 no ofrece una corrección compatible con la versión exigida.
+- Crear el servicio Render solo tras autorización del alumno; después, verificar el hostname real, HTTPS y CORS desde Pages. No cargar datos reales.
 - Preparar plantilla adicional y guía de defensa cuando estén disponibles.
 
 ## Fase 4 completada

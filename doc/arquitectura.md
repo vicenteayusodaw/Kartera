@@ -19,3 +19,6 @@ Aplicación cliente con API REST de demostración, sin backend propio.
 
 ## Evolución de la interfaz
 La estructura Mobile First se conserva al incorporar API y CRUD. Los mismos fragmentos y eventos se reutilizan en móvil y escritorio; solo cambia la presentación.
+- `back/server.js` compone CORS restringido, JSON Server, reescritura de rutas y JSON Server Auth. Añade el `userId` del token validado, limita consultas y operaciones a sus propios recursos, y bloquea rutas que expondrían la base completa.
+- `front/js/environment.js` elige el backend local en localhost y la URL HTTPS de Render fuera de localhost.
+- JSON Server Auth lee la clave de `JWT_SECRET` mediante un parche versionado; `jsonwebtoken` 9.0.3 se fija con override. En producción, el servidor solo arranca con una clave configurada que cumpla el formato requerido.

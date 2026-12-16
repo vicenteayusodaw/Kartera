@@ -16,3 +16,9 @@ Preparada la rama `dev` desde `main`. Creada la infraestructura de API en `back/
 
 ## 15/12/2026 — 0.4.0
 Implementado el CRUD visual de movimientos en `dev`. La página carga movimientos y categorías reales, reutiliza el modal, valida campos, confirma borrados y actualiza la lista. Se añadió una autenticación provisional mediante `sessionStorage` sin credenciales ni tokens en el código. Probados alta, edición, borrado, cancelación, persistencia, validación, 401, 404, error de red y responsive.
+
+## 16/12/2026 — Preparación de despliegue (sin publicar)
+Se conserva GitHub Pages y se prepara el servidor JSON para `PORT`, CORS restringido y separación de datos por usuario. `environment.js` diferencia localhost del endpoint HTTPS previsto de Render. Añadidas pruebas de propiedad, rutas de datos, CORS y puerto. `npm test`, sintaxis y prueba local de `PORT=3117` superadas; el arranque en producción falla intencionadamente por la clave JWT fija. `npm audit` lista tres avisos (uno alto y dos moderados) sin arreglo compatible. No se cambian las dependencias, no se crea servicio Render, no hay commit ni push.
+
+## 16/12/2026 — Corrección JWT para Render (sin publicar)
+Se mantiene JSON Server 0.17.4 y JSON Server Auth 2.1.0. Se fijó `jsonwebtoken` 9.0.3 con override y se añadió `patch-package` 8.0.1, aplicado automáticamente por `postinstall`, para que la clave proceda de `JWT_SECRET`. El servidor genera una clave efímera en local y rechaza en producción secretos ausentes o con formato hexadecimal inválido. `npm ci --include=dev`, `npm test`, `npm audit` (0 vulnerabilidades), aislamiento, CRUD, CORS y arranques de producción válidos/inválidos comprobados. Se actualizaron los valores documentados para Render. El servicio sigue sin crearse; HTTPS público no probado. No se modificó el workflow de Pages.

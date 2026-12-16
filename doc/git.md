@@ -1,5 +1,5 @@
 # Control de versiones
-Entrega mediante Git, ejecución local, sin despliegue. Plataforma y URL remota pendientes de confirmar. Propuesta: main estable y dev para desarrollo; no es requisito docente confirmado.
+El trabajo actual se realiza en `dev`. Se conserva Pages desde `main`; la API está preparada para Render con una clave JWT privada, pero el servicio no se ha creado. No hacer commits ni push sin autorización.
 
 ## Estado actual
 El repositorio está inicializado con `main` y `dev`. Origin apunta a `https://github.com/vicenteayusodaw/Kartera.git`. `main` contiene la fase 2 y el workflow de GitHub Pages; `dev` se actualizó desde `main` para iniciar la fase 3.

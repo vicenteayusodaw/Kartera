@@ -10,6 +10,9 @@ La rama `dev` contiene la interfaz Mobile First, la API REST y el CRUD visual de
 
 El repositorio tiene origin configurado en GitHub. GitHub Pages publica `front/` desde `main`.
 
+## Preparación de despliegue
+Se conserva GitHub Pages y la API queda preparada para Render Free con `JWT_SECRET`, un parche reproducible de `json-server-auth` 2.1.0 y `jsonwebtoken` 9.0.3. La instalación limpia, las pruebas de seguridad y `npm audit` pasan. El servicio aún no se ha creado ni publicado; consulta [doc/despliegue.md](doc/despliegue.md) para los valores de Render.
+
 ## Tecnologías acordadas
 HTML, CSS, Bootstrap 5.3, jQuery 3.7.1, JavaScript ES modules, Fetch, JSON Server 0.17.4 y JSON Server Auth 2.1.0 como referencia de clase. Gráficas HTML/CSS. JWT con un usuario de demostración. Navegación mediante workspace.
 

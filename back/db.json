@@ -10,22 +10,26 @@
     {
       "id": 1,
       "nombre": "Alimentación",
-      "descripcion": "Compras y supermercados"
+      "descripcion": "Compras y supermercados",
+      "userId": 1
     },
     {
       "id": 2,
       "nombre": "Transporte",
-      "descripcion": "Billetes y desplazamientos"
+      "descripcion": "Billetes y desplazamientos",
+      "userId": 1
     },
     {
       "id": 3,
       "nombre": "Ocio",
-      "descripcion": "Planes y entretenimiento"
+      "descripcion": "Planes y entretenimiento",
+      "userId": 1
     },
     {
       "id": 4,
       "nombre": "Ingresos",
-      "descripcion": "Nómina y otros ingresos"
+      "descripcion": "Nómina y otros ingresos",
+      "userId": 1
     }
   ],
   "movimientos": [
@@ -35,7 +39,8 @@
       "importe": 68.4,
       "tipo": "gasto",
       "fecha": "2026-12-11",
-      "categoriaId": 1
+      "categoriaId": 1,
+      "userId": 1
     },
     {
       "id": 2,
@@ -43,7 +48,8 @@
       "importe": 22,
       "tipo": "gasto",
       "fecha": "2026-12-10",
-      "categoriaId": 2
+      "categoriaId": 2,
+      "userId": 1
     },
     {
       "id": 3,
@@ -51,7 +57,8 @@
       "importe": 1850,
       "tipo": "ingreso",
       "fecha": "2026-12-01",
-      "categoriaId": 4
+      "categoriaId": 4,
+      "userId": 1
     },
     {
       "id": 4,
@@ -59,7 +66,8 @@
       "importe": 48.25,
       "tipo": "gasto",
       "fecha": "2026-11-28",
-      "categoriaId": 3
+      "categoriaId": 3,
+      "userId": 1
     },
     {
       "id": 5,
@@ -67,7 +75,8 @@
       "importe": 12.5,
       "tipo": "gasto",
       "fecha": "2026-12-09",
-      "categoriaId": 1
+      "categoriaId": 1,
+      "userId": 1
     }
   ]
 }

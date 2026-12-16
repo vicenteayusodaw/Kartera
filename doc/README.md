@@ -20,4 +20,5 @@
 Documentación provisional basada en el enunciado transcrito en el chat y los archivos originales de Quejicapp. La plantilla específica y la guía de defensa adicionales no están disponibles; se contrastarán cuando se reciban.
 
 - [Control de versiones](git.md)
+- [Preparación de despliegue Pages y Render](despliegue.md)
 - [Instrucciones originales del profesor (referencia)](referencia-profesor/Agents-original.md)
