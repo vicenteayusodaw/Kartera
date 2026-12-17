@@ -37,7 +37,7 @@ La fase 5 se volvió a comprobar en navegador local y contra la API activa de Re
 | P27 | Responsive escritorio | 1024 y 1440 px muestran menú lateral y no producen desbordamiento | Superada |
 | P28 | Workspace | Inicio, Movimientos, Listados, Más y Categorías cargan por jQuery `.load()` | Superada |
 | P29 | Modal móvil | En 320 px ocupa 320 x 900 px y usa `modal-fullscreen-sm-down` | Superada |
-| P30 | Acceso desde Más | Categorías es accesible y Cerrar sesión aparece deshabilitado hasta fase 8 | Superada |
+| P30 | Acceso desde Más (fase 2) | Categorías es accesible; el cierre de sesión queda temporalmente deshabilitado hasta implementar la autenticación visual | Superada en fase 2 |
 | P31 | Sintaxis JavaScript | `app.js` y `karteraApp.mjs` pasan `node --check` | Superada |
 | P32 | Servidor local | `index.html` y `paginas/inicio.html` responden 200 en el servidor local | Superada |
 
@@ -133,3 +133,24 @@ La fase 5 se volvió a comprobar en navegador local y contra la API activa de Re
 | P71 | HTTPS del servicio | Al 16/12 Render aún no estaba creado; se revalidó el 17/12, véanse P79 y P80 | Histórico |
 
 La revalidación visual se ejecutó en navegador con viewport CSS de 320, 390 y 1440 px. No se afirma compatibilidad con otros navegadores ni pruebas de accesibilidad completas.
+
+## Comprobaciones de fase 8 adelantada (17/12/2026)
+
+La nueva interfaz se probó en local contra la API local. Render se comprobó directamente y mediante peticiones Fetch desde el origen publicado de Pages; la interfaz de fase 8 no está publicada porque no se ha autorizado su push.
+
+| ID | Prueba | Resultado observado | Estado |
+|---|---|---|---|
+| P84 | Validación de formularios | Login vacío muestra errores por campo; registro rechaza contraseñas distintas | Superada en navegador local |
+| P85 | Registro y login | Registro ficticio crea la sesión automáticamente; login válido abre la aplicación; login inválido y email duplicado muestran mensajes en español | Superada en navegador local |
+| P86 | Persistencia e identidad | `karteraToken` y email/ID se guardan en `sessionStorage`; no se guarda la contraseña. Tras recargar, el perfil se valida en API y el email se muestra en el shell y en Más | Superada en navegador local |
+| P87 | Logout y rutas privadas | Logout elimina token e identidad, vacía el workspace privado y devuelve a login; la carga directa de una ruta privada se bloquea. Logout disponible desde Más móvil y lateral de escritorio | Superada en navegador local |
+| P88 | Token inválido/caducado | Token manipulado y JWT firmado con expiración pasada reciben 401; la sesión se elimina y se muestra login | Superada en API local con clave de prueba temporal |
+| P89 | Aislamiento local | Cuenta A creó una categoría y un movimiento; B no vio ninguno; A volvió a ver sus propios datos. Registros y cuentas temporales eliminados (DELETE 200) | Superada en navegador local |
+| P90 | Auth y aislamiento en Render | Registro A/B 201, login 200, perfil 200, categoría y movimiento A 201; A vio sus registros y B obtuvo colecciones vacías. Ambas cuentas temporales eliminadas (200) | Superada |
+| P91 | CORS desde Pages | Desde el origen Pages: dos registros 201, login 200, perfil 200, categoría 201; usuario B vio cero categorías. Cuentas temporales eliminadas (200) | Superada |
+| P92 | Responsive de autenticación | Viewports CSS 320, 390, 768 y 1440 px sin desbordamiento; tarjeta de 288, 358, 480 y 480 px | Superada en navegador |
+| P93 | Regresión y formato | `npm test`: 2/2; `node --check` de los módulos modificados y `git diff --check` sin errores | Superada |
+| P94 | Publicación fase 5 | Workflow Pages #3 del commit `da1e622` terminó correctamente; CRUD probado desde Pages con usuario temporal y limpieza confirmada | Superada en vivo |
+| P95 | Error de conexión en autenticación | Fetch de login interrumpido muestra `No se pudo conectar con la API.` sin guardar sesión | Superada en navegador local |
+
+Las respuestas 400 de credenciales/registro duplicado y 401 de tokens inválidos/caducados son rechazos esperados de la API; la interfaz muestra mensajes comprensibles. No se probó el nuevo frontend en Pages porque aún no se ha publicado.

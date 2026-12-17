@@ -120,7 +120,7 @@ function cargarCategorias(token) {
 
     if (!token) {
         mostrarEstadoCategorias(
-            "Falta el token provisional. Obténlo desde la consola del navegador.",
+            "Tu sesión no está disponible. Inicia sesión para gestionar categorías.",
             "error"
         );
         return Promise.resolve();
@@ -257,7 +257,7 @@ function guardarCategoria(token) {
 
     if (!token) {
         mostrarEstadoFormulario(
-            "Falta el token provisional. Obténlo desde la consola del navegador.",
+            "Tu sesión no está disponible. Inicia sesión para gestionar categorías.",
             "danger"
         );
         return;
@@ -360,7 +360,7 @@ function eliminarCategoriaConfirmado(id, token) {
 
     if (!token) {
         mostrarEstadoCategorias(
-            "Falta el token provisional. Obténlo desde la consola del navegador.",
+            "Tu sesión no está disponible. Inicia sesión para gestionar categorías.",
             "error"
         );
         return;

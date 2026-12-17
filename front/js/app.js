@@ -1,4 +1,4 @@
-const paginasPermitidas = new Set([
+const paginasPrivadas = new Set([
     "inicio",
     "movimientos",
     "listados",
@@ -6,20 +6,58 @@ const paginasPermitidas = new Set([
     "categorias"
 ]);
 
+const paginasPublicas = new Set(["login", "registro"]);
+
 const titulosPaginas = {
     inicio: "Inicio",
     movimientos: "Movimientos",
     listados: "Listados",
     mas: "Más",
-    categorias: "Categorías"
+    categorias: "Categorías",
+    login: "Iniciar sesión",
+    registro: "Crear cuenta"
 };
+
+let sesionActiva = false;
+
+//-------------------------------------------
+// Indicar si la aplicación tiene una sesión validada
+//-------------------------------------------
+export function establecerSesionActiva(activa) {
+    sesionActiva = activa;
+}
 
 //-------------------------------------------
 // Cargar una página en el workspace
 //-------------------------------------------
 export function appCargar(nombre) {
-    const pagina = paginasPermitidas.has(nombre) ? nombre : "inicio";
-    const $workspace = $("#workspace");
+    let pagina;
+
+    if (paginasPrivadas.has(nombre) || paginasPublicas.has(nombre)) {
+        pagina = nombre;
+    } else {
+        pagina = sesionActiva ? "inicio" : "login";
+    }
+
+    if (paginasPrivadas.has(pagina) && !sesionActiva) {
+        pagina = "login";
+    } else if (paginasPublicas.has(pagina) && sesionActiva) {
+        pagina = "inicio";
+    }
+
+    const esPublica = paginasPublicas.has(pagina);
+    const $workspace = esPublica
+        ? $("#workspace-autenticacion")
+        : $("#workspace");
+
+    if (esPublica) {
+        $("#workspace").empty();
+        $("#auth-shell").removeClass("d-none");
+        $("#app-shell").addClass("d-none");
+    } else {
+        $("#auth-shell").addClass("d-none");
+        $("#app-shell").removeClass("d-none");
+    }
 
     $workspace.attr("aria-busy", "true").addClass("estado-cargando");
     $workspace.load(`paginas/${pagina}.html`, function(_respuesta, estado) {
@@ -33,8 +71,13 @@ export function appCargar(nombre) {
             $(document).trigger("kartera:pagina-cargada", [pagina]);
         }
 
-        actualizarNavegacion(pagina);
-        actualizarTitulo(pagina);
+        if (esPublica) {
+            document.title = `Kartera · ${titulosPaginas[pagina]}`;
+        } else {
+            actualizarNavegacion(pagina);
+            actualizarTitulo(pagina);
+        }
+
         window.scrollTo({ top: 0, behavior: "auto" });
     });
 }

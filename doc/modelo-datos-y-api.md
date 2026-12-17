@@ -22,7 +22,7 @@
 Relación 1:N: una categoría tiene cero o más movimientos; cada movimiento tiene una categoría. El cliente impide borrar una categoría si existen movimientos asociados. JSON Server no garantiza integridad referencial como una BBDD relacional; esta comprobación no es una restricción del servidor. De forma similar, la detección de nombres duplicados se realiza en el formulario y no es una restricción única de la API.
 
 ## users (colección técnica necesaria para JWT)
-Una cuenta ficticia. `id`, `email`, `password` (hash generado por json-server-auth). No es una tercera entidad de negocio ni requiere CRUD en interfaz. La cuenta de demostración se creó mediante `POST /register`; `db.json` conserva el hash, no la contraseña en texto plano.
+Colección de cuentas de usuario, con `id`, `email` y `password` (hash generado por json-server-auth). No es una tercera entidad de negocio ni requiere CRUD en interfaz. El registro público crea una cuenta mediante `POST /register`; `db.json` conserva el hash, no la contraseña en texto plano.
 
 ## API implementada
 Base local `http://localhost:3000`; en Pages se usa el endpoint HTTPS de Render. Para cada recurso `/movimientos` y `/categorias`: GET colección, GET /:id, POST colección, PUT /:id, DELETE /:id. JSON en cuerpos. En edición PUT enviar todos los campos editables. Los códigos reales comprobados fueron GET 200, POST 201, PUT 200 y DELETE 200; errores no 2xx deben mostrarse.
@@ -34,7 +34,8 @@ Base local `http://localhost:3000`; en Pages se usa el endpoint HTTPS de Render.
 | Categoría | `/movimientos?categoriaId=1` |
 | Fechas | `/movimientos?fecha_gte=2026-12-01&fecha_lte=2026-12-31` |
 | Login | `POST /login` con email y password |
-| Alta técnica de cuenta | `POST /register` con email y password |
+| Registro | `POST /register` con email y password |
+| Perfil autenticado | `GET /users/:id` con JWT del usuario |
 
 Codificar parámetros de búsqueda; comprobar tratamiento de expresiones regulares en `_like`. Paginación: comprobar cabecera `X-Total-Count` y acceso CORS; conservar página al borrar salvo que quede vacía y exista anterior. Filtros de fechas inclusivos; rechazar inicio posterior al fin. Listado de categorías mostrará suma de importes positivos (ingresos + gastos), no confundir con balance; definición pendiente de confirmar.
 
@@ -55,7 +56,8 @@ JWT: enviar `Authorization: Bearer <token>` en recursos protegidos. La instalaci
 - El modal reutiliza el selector de categorías cargado desde `/categorias`.
 - POST crea movimientos, PUT reemplaza todos los campos editables y DELETE elimina el registro.
 - Tras crear, editar o borrar se recarga la colección desde la API.
-- El token provisional se obtiene manualmente y se guarda en `sessionStorage`; no hay credenciales ni tokens escritos en el código.
+- En fase 8, login y registro guardan automáticamente el JWT bajo `karteraToken` en `sessionStorage`; se guarda además el ID/email para volver a consultar el perfil al recargar. La contraseña nunca se guarda en el navegador.
+- El cliente valida el perfil mediante `GET /users/:id` y bloquea sus vistas privadas si no hay sesión válida. La API mantiene la autoridad de autorización y aislamiento.
 
 ## Preparación de aislamiento y despliegue
 

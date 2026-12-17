@@ -52,7 +52,14 @@ function solicitar(metodo, url, datos, token) {
                         const mensaje = typeof cuerpo === "string"
                             ? cuerpo
                             : cuerpo.message || `Error HTTP ${respuesta.status}`;
-                        throw new Error(mensaje);
+                        const errorHttp = new Error(mensaje);
+                        errorHttp.status = respuesta.status;
+
+                        if (respuesta.status === 401 && token) {
+                            $(document).trigger("kartera:sesion-expirada");
+                        }
+
+                        throw errorHttp;
                     });
             }
 

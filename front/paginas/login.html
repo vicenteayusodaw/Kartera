@@ -1,0 +1,32 @@
+<section class="auth-card" aria-labelledby="tituloLogin">
+    <header class="auth-card__cabecera">
+        <span class="cabecera-pagina__eyebrow">Tu dinero, tus cuentas, tu control</span>
+        <h1 id="tituloLogin" class="auth-card__titulo">Inicia sesión</h1>
+        <p class="auth-card__texto">Accede a tu espacio personal de Kartera.</p>
+    </header>
+
+    <form id="formLogin" novalidate>
+        <div class="mb-3">
+            <label for="correoLogin" class="form-label">Correo electrónico</label>
+            <input id="correoLogin" name="email" class="form-control" type="email"
+                   autocomplete="username" required aria-describedby="errorCorreoLogin">
+            <div id="errorCorreoLogin" class="invalid-feedback"></div>
+        </div>
+        <div class="mb-3">
+            <label for="contrasenaLogin" class="form-label">Contraseña</label>
+            <input id="contrasenaLogin" name="password" class="form-control"
+                   type="password" autocomplete="current-password" required
+                   aria-describedby="errorContrasenaLogin">
+            <div id="errorContrasenaLogin" class="invalid-feedback"></div>
+        </div>
+        <div id="mensajeAutenticacion" class="alert d-none" role="alert" aria-live="assertive"></div>
+        <button id="guardarLogin" class="btn btn-kartera auth-card__boton" type="submit">
+            Iniciar sesión
+        </button>
+    </form>
+
+    <p class="auth-card__pie">
+        ¿Todavía no tienes cuenta?
+        <a href="#registro" data-pagina="registro">Crear una cuenta</a>
+    </p>
+</section>

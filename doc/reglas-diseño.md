@@ -11,7 +11,7 @@ El profesor ha recomendado priorizar el uso desde teléfonos móviles. Mobile Fi
 - Inicio: saldo, ingresos, gastos, gráfica de ingresos frente a gastos, distribución por categoría y últimos movimientos.
 - Movimientos: tarjetas compactas en móvil; tabla clara en escritorio. Búsqueda, orden, acciones y paginador se añadirán en fases posteriores.
 - Listados: filtros por fechas y categorías con totales.
-- Más: acceso a Categorías y Cerrar sesión. La autenticación real se implementará en fase 8.
+- Más: acceso a Categorías y Cerrar sesión. La sesión visual se adelantó a fase 8.
 - Categorías: tarjetas en móvil y tabla en escritorio.
 - El botón central de la barra inferior abre el modal de alta. En fase 2 solo muestra la interfaz; no guarda datos.
 - Gráficas HTML/CSS con porcentajes calculados en JavaScript; etiquetas y cantidades visibles, estado vacío si no hay datos. No usar Chart.js.
@@ -67,3 +67,5 @@ Los bocetos muestran la estructura de la interfaz de fase 2.
 - En tablet se mantiene la barra inferior y se amplían las tarjetas.
 - En ordenador se sustituye por menú lateral, se usan varias columnas y las tablas.
 - Los modales se muestran centrados en pantalla grande.
+- Login y registro usan una tarjeta centrada, formularios táctiles y mensajes por campo; conservan la paleta y el ancho limitado en pantallas grandes.
+- Sin sesión validada solo se muestran las páginas públicas de autenticación. Tras entrar, se conserva la navegación actual y el logout está disponible desde Más tanto en móvil como en el menú lateral de escritorio.

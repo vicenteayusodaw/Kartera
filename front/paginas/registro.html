@@ -1,0 +1,39 @@
+<section class="auth-card" aria-labelledby="tituloRegistro">
+    <header class="auth-card__cabecera">
+        <span class="cabecera-pagina__eyebrow">Empieza a organizarte</span>
+        <h1 id="tituloRegistro" class="auth-card__titulo">Crear cuenta</h1>
+        <p class="auth-card__texto">Registra una cuenta para usar Kartera.</p>
+    </header>
+
+    <form id="formRegistro" novalidate>
+        <div class="mb-3">
+            <label for="correoRegistro" class="form-label">Correo electrónico</label>
+            <input id="correoRegistro" name="email" class="form-control" type="email"
+                   autocomplete="email" required aria-describedby="errorCorreoRegistro">
+            <div id="errorCorreoRegistro" class="invalid-feedback"></div>
+        </div>
+        <div class="mb-3">
+            <label for="contrasenaRegistro" class="form-label">Contraseña</label>
+            <input id="contrasenaRegistro" name="password" class="form-control"
+                   type="password" autocomplete="new-password" required
+                   aria-describedby="errorContrasenaRegistro">
+            <div id="errorContrasenaRegistro" class="invalid-feedback"></div>
+        </div>
+        <div class="mb-3">
+            <label for="confirmarContrasena" class="form-label">Repetir contraseña</label>
+            <input id="confirmarContrasena" name="confirmarPassword" class="form-control"
+                   type="password" autocomplete="new-password" required
+                   aria-describedby="errorConfirmarContrasena">
+            <div id="errorConfirmarContrasena" class="invalid-feedback"></div>
+        </div>
+        <div id="mensajeAutenticacion" class="alert d-none" role="alert" aria-live="assertive"></div>
+        <button id="guardarRegistro" class="btn btn-kartera auth-card__boton" type="submit">
+            Crear cuenta
+        </button>
+    </form>
+
+    <p class="auth-card__pie">
+        ¿Ya tienes cuenta?
+        <a href="#login" data-pagina="login">Iniciar sesión</a>
+    </p>
+</section>

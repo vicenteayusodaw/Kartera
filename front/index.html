@@ -9,7 +9,16 @@
     <link href="css/estilos.css" rel="stylesheet">
 </head>
 <body>
-    <div class="app-shell">
+    <main id="auth-shell" class="auth-shell">
+        <a class="auth-shell__logo" href="#login" data-pagina="login" aria-label="Ir al inicio de sesión">
+            <img src="img/logo.svg" alt="Kartera">
+        </a>
+        <div id="workspace-autenticacion" class="auth-workspace" aria-live="polite" aria-busy="false">
+            <div class="auth-cargando" role="status">Comprobando la sesión...</div>
+        </div>
+    </main>
+
+    <div id="app-shell" class="app-shell d-none">
         <aside class="barra-lateral d-none d-lg-flex">
             <a class="barra-lateral__logo" href="#inicio" data-pagina="inicio" aria-label="Ir al inicio">
                 <img src="img/logo.svg" alt="Kartera">
@@ -28,6 +37,9 @@
                 <a class="barra-lateral__enlace" href="#categorias" data-pagina="categorias">
                     Categorías
                 </a>
+                <a class="barra-lateral__enlace" href="#mas" data-pagina="mas">
+                    Más
+                </a>
             </nav>
 
             <button class="btn btn-kartera barra-lateral__alta" type="button"
@@ -36,10 +48,10 @@
             </button>
 
             <div class="barra-lateral__usuario">
-                <span class="barra-lateral__avatar" aria-hidden="true">V</span>
+                <span class="barra-lateral__avatar" data-usuario-inicial aria-hidden="true">?</span>
                 <span>
-                    <strong>Vicente</strong>
-                    <small>Cuenta de demostración</small>
+                    <strong data-usuario-email></strong>
+                    <small>Cuenta personal</small>
                 </span>
             </div>
         </aside>
@@ -48,7 +60,7 @@
             <a href="#inicio" data-pagina="inicio" aria-label="Ir al inicio">
                 <img src="img/logo.svg" alt="Kartera">
             </a>
-            <span class="cabecera-movil__avatar" aria-hidden="true">V</span>
+            <span class="cabecera-movil__avatar" data-usuario-inicial aria-hidden="true">?</span>
         </header>
 
         <div class="contenido-principal">

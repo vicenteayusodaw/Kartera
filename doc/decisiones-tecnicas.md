@@ -10,7 +10,7 @@
 | D06 | JSON Server 0.17.4, auth 2.1.0 | Confirmada e instalada |
 | D07 | front/back/doc, módulos por responsabilidad | Propuesta de adaptación |
 | D08 | 5 registros, orden fecha ascendente | Propuesta según referencia |
-| D09 | Guardar token provisional en sessionStorage | Confirmada para fase 4; limpieza y login visual quedan para fase 8 |
+| D09 | Gestionar el JWT en sessionStorage bajo `karteraToken` | Confirmada; login/registro guardan la sesión y logout elimina token e identidad |
 | D10 | Permisos JWT de movimientos/categorías y registro de cuenta | Confirmada: 660 para movimientos/categorías y 600 para users |
 | D11 | OpenCode o IA de VS Code | Pendiente del profesor |
 | D12 | Servir front con Live Server y API en 3000 | Confirmada en pruebas locales |
@@ -29,3 +29,5 @@ La inspección de JSON Server Auth 2.1.0 confirmó que no lee una clave JWT de e
 | D16 | Mobile First prioritario, barra inferior móvil y sidebar de escritorio | Confirmada por alumno |
 | D17 | Aislar movimientos y categorías por propietario en el servidor | Confirmada; `server.js` asigna/valida `userId`, filtra colecciones y comprueba las relaciones |
 | D18 | Preparar JSON Server Auth 2.1.0 para Render | Aprobada y desplegada; `patch-package` obtiene `JWT_SECRET`, override a `jsonwebtoken` 9.0.3; API comprobada en vivo |
+| D19 | Iniciar sesión automáticamente tras un registro satisfactorio | Confirmada por el alumno para la fase 8 |
+| D20 | Mostrar el email del perfil como identidad de usuario | Confirmada; no se añade un campo de nombre al modelo |

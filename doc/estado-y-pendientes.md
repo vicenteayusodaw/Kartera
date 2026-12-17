@@ -2,7 +2,7 @@
 
 Realizado: definición de idea, revisión del ZIP docente, documentación inicial, interfaz Mobile First de fase 2, configuración de GitHub Pages, preparación de `dev` desde `main`, API REST de fase 3 y servicios Fetch preparados.
 
-La rama `main` contiene la versión publicada en GitHub Pages. La rama local `dev` está en `1e0ce612`, alineada con `origin/dev`; los cambios de fase 5 revisados y probados siguen locales y no se han publicado. La API de Render está activa en `https://kartera-api.onrender.com`. No se ha hecho commit, push ni merge.
+`main`, `dev`, `origin/main` y `origin/dev` comparten el commit publicado `da1e622` de fase 5. GitHub Pages publica desde `main`; la ejecución de Actions #3 terminó correctamente y el CRUD de categorías se comprobó en la web publicada con datos ficticios temporales eliminados al terminar. Render está activo en `https://kartera-api.onrender.com`. La implementación de fase 8 está verificada localmente en `dev`, sin commit ni push; no se ha modificado la configuración protegida.
 
 ## Fase 3 completada
 
@@ -15,9 +15,8 @@ La rama `main` contiene la versión publicada en GitHub Pages. La rama local `de
 - `http.mjs`, `environment.js` y los servicios de movimientos, categorías y auth están preparados.
 
 ## Pendiente
-
-- Conectar los filtros avanzados, el dashboard dinámico y la interfaz de login.
-- Completar la fase 8 de sesión y logout.
+- Conectar los filtros avanzados y el dashboard dinámico.
+- Revisar y aprobar los cambios de fase 8; su publicación requiere autorización.
 - Preparar plantilla adicional y guía de defensa cuando estén disponibles.
 
 ## Fase 4 completada
@@ -28,7 +27,7 @@ La rama `main` contiene la versión publicada en GitHub Pages. La rama local `de
 - La validación muestra errores por campo y evita peticiones inválidas.
 - Los errores HTTP/red se muestran sin éxito falso.
 - Después de cada operación se recarga la lista desde la API.
-- El token provisional se lee de `sessionStorage`; no hay credenciales ni tokens en el código.
+- Durante la fase 4 el token se obtenía manualmente; la fase 8 en curso sustituye ese flujo por autenticación visual.
 - Se comprobaron persistencia, cancelación de borrado, 401, 404, error de red y responsive.
 
 ## Fase 5 completada
@@ -51,6 +50,16 @@ La rama `main` contiene la versión publicada en GitHub Pages. La rama local `de
 - Pages respondió HTTP 200 y Render respondió desde el origen Pages con CORS permitido y HTTP 401 sin token, como corresponde al recurso protegido.
 - En Render se probaron CRUD de categorías y aislamiento entre dos cuentas ficticias temporales; se eliminaron las cuentas y categorías de prueba.
 - Render Free no garantiza persistencia de `db.json`; no se deben introducir datos reales.
-- Los cambios de fase 5 no se han publicado porque no se ha autorizado commit ni push.
+- La fase 5 ya está publicada en Pages desde `main`; la interfaz de fase 8 aún no está publicada.
 - Se sustituyó la clave JWT fija de JSON Server Auth con un parche reproducible que lee `JWT_SECRET`; `jsonwebtoken` 9.0.3 se fija mediante override sin cambiar JSON Server 0.17.4 ni JSON Server Auth 2.1.0.
 - `npm ci --include=dev`, pruebas JWT/CRUD/CORS y `npm audit` (cero vulnerabilidades) se comprobaron en local. El arranque de producción exige una clave segura; el arranque local conserva `npm run api`.
+
+## Fase 8 adelantada — autenticación visual
+
+- Registro y login reutilizan los servicios Fetch existentes. El registro satisfactorio inicia sesión automáticamente.
+- `karteraToken`, identificador y email se guardan en `sessionStorage`; no se guardan contraseñas. Al iniciar, la API valida el perfil antes de mostrar vistas privadas.
+- Logout elimina los datos locales de sesión. La navegación privada se bloquea en cliente; el servidor sigue siendo la autoridad de permisos.
+- Un 401 en una petición autenticada elimina la sesión y devuelve a login. Los errores de credenciales se muestran en el formulario.
+- El nombre del usuario se presenta mediante su email, el único dato de identidad disponible en el modelo existente. No se modifica el modelo.
+- Pruebas locales de registro, login, validación, persistencia, logout, ruta privada, tokens inválidos/caducados e aislamiento entre dos usuarios superadas. Pruebas de API y CORS con Render también superadas; los datos ficticios temporales se eliminaron.
+- La nueva interfaz no está publicada en Pages: no se ha autorizado commit ni push. Las fases 6 y 7 no se han iniciado.

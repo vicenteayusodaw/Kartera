@@ -29,6 +29,7 @@ kartera/
 │   │   ├── sesion.mjs
 │   │   ├── paginas/
 │   │   │   ├── categorias.mjs
+│   │   │   ├── autenticacion.mjs
 │   │   │   └── movimientos.mjs
 │   │   └── servicios/
 │   │       ├── auth.mjs
@@ -39,7 +40,9 @@ kartera/
 │       ├── movimientos.html
 │       ├── listados.html
 │       ├── mas.html
-│       └── categorias.html
+│       ├── categorias.html
+│       ├── login.html
+│       └── registro.html
 └── doc/
 ```
-La fase 2 creó `front/` con interfaz estática. La fase 3 añadió `back/`, el modelo de datos, permisos JWT y los módulos Fetch separados. La fase 4 añadió el módulo de página de movimientos y la lectura provisional del token. La fase 5 añadió el módulo de categorías y la sincronización del selector. La preparación de despliegue añadió el aislamiento de datos, CORS y la entrada del servidor.
+La fase 2 creó `front/` con interfaz estática. La fase 3 añadió `back/`, el modelo de datos, permisos JWT y los módulos Fetch separados. La fase 4 añadió el módulo de página de movimientos. La fase 5 añadió el módulo de categorías y la sincronización del selector. La preparación de despliegue añadió el aislamiento de datos, CORS y la entrada del servidor. La fase 8, adelantada, añade login, registro, gestión visual de sesión y protección de navegación.

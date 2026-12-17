@@ -18,7 +18,10 @@ Cada fase requiere plan, aprobación, implementación, explicación, pruebas y a
 En fase 3 debe decidirse y comprobarse la configuración JWT antes de exponer datos; la interfaz de sesión se completa en fase 8. Si se usa API sin auth temporalmente, solo datos ficticios en local.
 
 ## Estado de fase 5
-La rama `dev` contiene la API de fase 3 y los CRUD visuales de movimientos y categorías. Las categorías se cargan desde la API, se validan, se crean, editan y eliminan cuando están libres. El selector de movimientos se sincroniza con los cambios. No se implementaron filtros avanzados, dashboard ni login visual.
+La fase 5 está publicada en `main` y `dev` mediante el commit `da1e622`. El workflow de Pages terminó correctamente y se verificó el CRUD publicado de categorías con una cuenta ficticia temporal, que se eliminó al terminar. Las categorías se cargan desde la API, se validan, se crean, editan y eliminan cuando están libres. El selector de movimientos se sincroniza con los cambios.
 
 ## Estado de preparación de despliegue
-Se mantiene el workflow de Pages. Render está activo; HTTPS y CORS desde Pages se comprobaron en vivo. El servicio usa `PORT`, CORS y `JWT_SECRET`; los cambios de fase 5 en `dev` siguen locales y no se han publicado. Render Free no garantiza persistencia de `db.json`.
+Se mantiene el workflow de Pages. Render está activo; HTTPS, CORS desde Pages y el CRUD publicado se comprobaron en vivo. El servicio usa `PORT`, CORS y `JWT_SECRET`. Render Free no garantiza persistencia de `db.json`; solo se usan datos ficticios.
+
+## Adelanto de fase 8
+Por aprobación del alumno, la interfaz de autenticación de la fase 8 se adelantó antes de las fases 6 y 7. La implementación está verificada localmente en `dev`: registro, login, logout, gestión de `karteraToken`, validación de sesión y protección visual de vistas privadas. Los filtros y el dashboard dinámico siguen pendientes. La fase 8 aún no está publicada: no se ha hecho commit ni push de estos cambios.

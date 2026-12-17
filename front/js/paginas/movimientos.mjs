@@ -186,7 +186,7 @@ function cargarMovimientos(token) {
 
     if (!token) {
         mostrarEstadoMovimientos(
-            "Falta el token provisional. Obténlo desde la consola del navegador.",
+            "Tu sesión no está disponible. Inicia sesión para gestionar movimientos.",
             "error"
         );
         return Promise.resolve();
@@ -236,7 +236,7 @@ function cargarCategoriasFormulario(token) {
     if (!token) {
         $categoria.prop("disabled", true);
         mostrarEstadoFormulario(
-            "Falta el token provisional. Obténlo desde la consola del navegador.",
+            "Tu sesión no está disponible. Inicia sesión para gestionar movimientos.",
             "danger"
         );
         return Promise.resolve();
@@ -419,7 +419,7 @@ function guardarMovimiento(token) {
 
     if (!token) {
         mostrarEstadoFormulario(
-            "Falta el token provisional. Obténlo desde la consola del navegador.",
+            "Tu sesión no está disponible. Inicia sesión para gestionar movimientos.",
             "danger"
         );
         return;
@@ -525,7 +525,7 @@ function eliminarMovimientoConfirmado(id, token) {
 
     if (!token) {
         mostrarEstadoMovimientos(
-            "Falta el token provisional. Obténlo desde la consola del navegador.",
+            "Tu sesión no está disponible. Inicia sesión para gestionar movimientos.",
             "error"
         );
         return;

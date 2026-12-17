@@ -40,6 +40,74 @@ img {
     min-height: 100vh;
 }
 
+.auth-shell {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+}
+
+.auth-shell__logo {
+    display: block;
+    margin-bottom: 1.5rem;
+}
+
+.auth-shell__logo img {
+    width: 9rem;
+    height: auto;
+}
+
+.auth-workspace {
+    width: 100%;
+    max-width: 30rem;
+}
+
+.auth-cargando {
+    color: var(--kartera-secundario);
+    text-align: center;
+}
+
+.auth-card {
+    width: 100%;
+    padding: 1.35rem;
+    background: var(--kartera-tarjeta);
+    border: 1px solid var(--kartera-borde);
+    border-radius: var(--kartera-radio);
+}
+
+.auth-card__cabecera {
+    margin-bottom: 1.5rem;
+}
+
+.auth-card__titulo {
+    margin: 0;
+    font-size: clamp(1.7rem, 7vw, 2rem);
+    font-weight: 750;
+    letter-spacing: -.04em;
+}
+
+.auth-card__texto {
+    margin: .4rem 0 0;
+    color: var(--kartera-secundario);
+}
+
+.auth-card__boton {
+    width: 100%;
+}
+
+.auth-card__pie {
+    margin: 1.25rem 0 0;
+    color: var(--kartera-secundario);
+    text-align: center;
+}
+
+.auth-card__pie a {
+    color: var(--kartera-verde);
+    font-weight: 700;
+}
+
 .cabecera-movil {
     position: sticky;
     top: 0;
@@ -611,6 +679,10 @@ img {
 }
 
 @media (min-width: 768px) {
+    .auth-card {
+        padding: 2rem;
+    }
+
     .contenido-principal {
         padding-right: 2rem;
         padding-left: 2rem;
