@@ -136,7 +136,7 @@ La revalidación visual se ejecutó en navegador con viewport CSS de 320, 390 y 
 
 ## Comprobaciones de fase 8 adelantada (17/12/2026)
 
-La nueva interfaz se probó en local contra la API local. Render se comprobó directamente y mediante peticiones Fetch desde el origen publicado de Pages; la interfaz de fase 8 no está publicada porque no se ha autorizado su push.
+La primera ronda verificó la interfaz en local y las rutas de API/CORS contra Render y desde el origen de Pages. En ese momento la interfaz aún no estaba publicada; las pruebas posteriores de esta matriz registran la validación del frontend ya desplegado.
 
 | ID | Prueba | Resultado observado | Estado |
 |---|---|---|---|
@@ -153,4 +153,15 @@ La nueva interfaz se probó en local contra la API local. Render se comprobó di
 | P94 | Publicación fase 5 | Workflow Pages #3 del commit `da1e622` terminó correctamente; CRUD probado desde Pages con usuario temporal y limpieza confirmada | Superada en vivo |
 | P95 | Error de conexión en autenticación | Fetch de login interrumpido muestra `No se pudo conectar con la API.` sin guardar sesión | Superada en navegador local |
 
-Las respuestas 400 de credenciales/registro duplicado y 401 de tokens inválidos/caducados son rechazos esperados de la API; la interfaz muestra mensajes comprensibles. No se probó el nuevo frontend en Pages porque aún no se ha publicado.
+Las respuestas 400 de credenciales/registro duplicado y 401 de tokens inválidos/caducados son rechazos esperados de la API; la interfaz muestra mensajes comprensibles. Las pruebas publicadas posteriores completan la matriz de fase 8:
+
+## Pruebas de fase 8 publicada (17/12/2026)
+
+| ID | Prueba | Resultado observado | Estado |
+|---|---|---|---|
+| P96 | Flujo de autenticación en Pages | Registro ficticio con inicio automático, logout, login, recarga con sesión persistente, ruta privada sin sesión y credenciales incorrectas con mensaje comprensible | Superada desde Pages |
+| P97 | CRUD publicado | Alta/edición de categoría, rechazo de nombre duplicado, categoría disponible en el selector, alta/edición/borrado de movimiento, bloqueo de categoría en uso y borrado al quedar libre | Superada desde Pages |
+| P98 | Aislamiento publicado | A creó una categoría y un movimiento y pudo verlos; B no vio ninguno. Solo datos ficticios temporales | Superada desde Pages |
+| P99 | Responsive publicado | Anchuras CSS 320, 390, 768 y 1440 px sin desbordamiento horizontal; barra inferior en móvil y lateral en escritorio | Superada |
+| P100 | Limpieza de pruebas | Categoría y movimiento eliminados desde la interfaz; cuentas temporales A/B eliminadas con HTTP 200 y se cerraron ambas sesiones locales | Superada |
+| P101 | Despliegue | Actions #4 para `43e1c32` terminó correctamente; Pages respondió HTTP 200 y Render `/categorias` sin token respondió HTTP 401 esperado | Superada |

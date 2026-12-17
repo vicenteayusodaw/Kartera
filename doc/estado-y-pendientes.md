@@ -2,7 +2,7 @@
 
 Realizado: definición de idea, revisión del ZIP docente, documentación inicial, interfaz Mobile First de fase 2, configuración de GitHub Pages, preparación de `dev` desde `main`, API REST de fase 3 y servicios Fetch preparados.
 
-`main`, `dev`, `origin/main` y `origin/dev` comparten el commit publicado `da1e622` de fase 5. GitHub Pages publica desde `main`; la ejecución de Actions #3 terminó correctamente y el CRUD de categorías se comprobó en la web publicada con datos ficticios temporales eliminados al terminar. Render está activo en `https://kartera-api.onrender.com`. La implementación de fase 8 está verificada localmente en `dev`, sin commit ni push; no se ha modificado la configuración protegida.
+`main`, `dev`, `origin/main` y `origin/dev` están alineadas e incluyen `43e1c32`, que publica la fase 8 junto con la fase 5. GitHub Pages ejecutó correctamente Actions #4; la autenticación, los CRUD y el aislamiento se comprobaron desde la web publicada. Render está activo en `https://kartera-api.onrender.com`. Se mantuvieron intactos la configuración JWT, las dependencias y `pages.yml`; `db.json` conserva los datos ficticios originales.
 
 ## Fase 3 completada
 
@@ -16,7 +16,7 @@ Realizado: definición de idea, revisión del ZIP docente, documentación inicia
 
 ## Pendiente
 - Conectar los filtros avanzados y el dashboard dinámico.
-- Revisar y aprobar los cambios de fase 8; su publicación requiere autorización.
+- Continuar las fases 6 y 7 cuando el alumno lo apruebe.
 - Preparar plantilla adicional y guía de defensa cuando estén disponibles.
 
 ## Fase 4 completada
@@ -27,7 +27,7 @@ Realizado: definición de idea, revisión del ZIP docente, documentación inicia
 - La validación muestra errores por campo y evita peticiones inválidas.
 - Los errores HTTP/red se muestran sin éxito falso.
 - Después de cada operación se recarga la lista desde la API.
-- Durante la fase 4 el token se obtenía manualmente; la fase 8 en curso sustituye ese flujo por autenticación visual.
+- Durante la fase 4 el token se obtenía manualmente; la fase 8 publicada sustituyó ese flujo por autenticación visual.
 - Se comprobaron persistencia, cancelación de borrado, 401, 404, error de red y responsive.
 
 ## Fase 5 completada
@@ -50,7 +50,7 @@ Realizado: definición de idea, revisión del ZIP docente, documentación inicia
 - Pages respondió HTTP 200 y Render respondió desde el origen Pages con CORS permitido y HTTP 401 sin token, como corresponde al recurso protegido.
 - En Render se probaron CRUD de categorías y aislamiento entre dos cuentas ficticias temporales; se eliminaron las cuentas y categorías de prueba.
 - Render Free no garantiza persistencia de `db.json`; no se deben introducir datos reales.
-- La fase 5 ya está publicada en Pages desde `main`; la interfaz de fase 8 aún no está publicada.
+- La fase 5 está publicada en Pages; la fase 8 también está publicada mediante `43e1c32`.
 - Se sustituyó la clave JWT fija de JSON Server Auth con un parche reproducible que lee `JWT_SECRET`; `jsonwebtoken` 9.0.3 se fija mediante override sin cambiar JSON Server 0.17.4 ni JSON Server Auth 2.1.0.
 - `npm ci --include=dev`, pruebas JWT/CRUD/CORS y `npm audit` (cero vulnerabilidades) se comprobaron en local. El arranque de producción exige una clave segura; el arranque local conserva `npm run api`.
 
@@ -62,4 +62,4 @@ Realizado: definición de idea, revisión del ZIP docente, documentación inicia
 - Un 401 en una petición autenticada elimina la sesión y devuelve a login. Los errores de credenciales se muestran en el formulario.
 - El nombre del usuario se presenta mediante su email, el único dato de identidad disponible en el modelo existente. No se modifica el modelo.
 - Pruebas locales de registro, login, validación, persistencia, logout, ruta privada, tokens inválidos/caducados e aislamiento entre dos usuarios superadas. Pruebas de API y CORS con Render también superadas; los datos ficticios temporales se eliminaron.
-- La nueva interfaz no está publicada en Pages: no se ha autorizado commit ni push. Las fases 6 y 7 no se han iniciado.
+- La interfaz publicada se probó con dos cuentas ficticias: A vio sus categorías y movimientos; B no vio los datos de A. La creación, edición, borrado, errores esperados y vistas responsive se comprobaron desde Pages. Las cuentas y registros temporales se eliminaron. Las fases 6 y 7 no se han iniciado.

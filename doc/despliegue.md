@@ -4,9 +4,9 @@
 
 GitHub Pages está publicado en `https://vicenteayusodaw.github.io/Kartera/` y respondió HTTP 200. La API de Render está activa en `https://kartera-api.onrender.com`. Desde el origen real de Pages, una petición Fetch a `/categorias` sin token llegó a la API y recibió HTTP 401; esto confirma que HTTPS y CORS permiten la comunicación y que el endpoint protegido exige autenticación. El preflight de Pages respondió HTTP 204 con el origen exacto permitido.
 
-El commit `da1e622` de fase 5 está publicado en Pages. El workflow «Desplegar Kartera», ejecución #3 para ese commit, terminó con éxito. Desde la interfaz publicada se comprobaron alta, edición, rechazo de duplicados, sincronización del selector, movimiento asociado, bloqueo de borrado en uso sin confirmación y eliminación al quedar libre. Se borraron la cuenta y los registros ficticios temporales. También se comprobaron en Render el CRUD de categorías y el aislamiento entre dos cuentas temporales; se eliminaron las cuentas y los registros de prueba. No se modificó el workflow de Pages.
+El commit `da1e622` de fase 5 está publicado en Pages; la ejecución #3 del workflow «Desplegar Kartera» terminó con éxito. La fase 8 se publicó en `43e1c32`; la ejecución #4 también terminó correctamente. Desde Pages se probaron registro con inicio automático, login, logout, persistencia, rutas privadas, errores de credenciales, CRUD de categorías y movimientos, bloqueo de borrado de categorías en uso, sincronización del selector y aislamiento entre dos usuarios ficticios. Se eliminaron los movimientos, categorías y cuentas temporales. No se modificó el workflow de Pages.
 
-La fase 8 se está implementando en `dev` y todavía no está publicada. Las pruebas de esta interfaz se ejecutan localmente; las pruebas contra Render y el origen de Pages comprueban las rutas de autenticación, perfil, CORS y aislamiento, no la publicación del nuevo frontend. No se hará commit ni push sin autorización.
+La interfaz publicada se comprobó en Pages en anchuras CSS de 320, 390, 768 y 1440 px, sin desbordamiento horizontal; la navegación inferior móvil y el menú lateral de escritorio se mostraron en sus rangos correspondientes. Render respondió desde Pages; `/categorias` sin token devolvió el HTTP 401 esperado. La prueba de credenciales incorrectas devolvió HTTP 400 y mostró un mensaje comprensible. No se modificaron JWT, dependencias ni `pages.yml`.
 
 La solución mantiene `json-server` 0.17.4 y `json-server-auth` 2.1.0, fija su dependencia indirecta `jsonwebtoken` en 9.0.3 y aplica mediante `patch-package` un cambio reproducible para leer `JWT_SECRET`. Las pruebas locales cubren firma/verificación JWT, tokens manipulados/caducados, aislamiento de datos, CRUD y arranques de producción; `npm audit` informó cero vulnerabilidades.
 
@@ -60,7 +60,7 @@ El servidor comprueba que la clave tenga 64 caracteres hexadecimales (32 bytes).
 
 La URL activa comprobada es `https://kartera-api.onrender.com` y coincide con el endpoint configurado en [front/js/environment.js](../front/js/environment.js). La URL de Pages es `https://vicenteayusodaw.github.io/Kartera/`; `CORS_ORIGIN` debe contener solo el origen `https://vicenteayusodaw.github.io`, sin `/Kartera/`.
 
-En la comprobación en vivo, el sitio Pages respondió 200, el Fetch del navegador desde Pages recibió el 401 esperado sin token y el preflight CORS devolvió 204 con el origen permitido. El CRUD autenticado desde Pages respondió POST 201, PUT 200 y DELETE 200. La fase 5 sí está publicada; estos resultados no implican que los cambios locales y aún no publicados de fase 8 estén desplegados.
+En la comprobación en vivo, el sitio Pages respondió 200, el Fetch del navegador desde Pages recibió el 401 esperado sin token y el preflight CORS devolvió 204 con el origen permitido. El CRUD autenticado desde Pages respondió con los códigos esperados; las pruebas de alta, edición y borrado de fase 8 se realizaron en la interfaz publicada y sus datos temporales se limpiaron al terminar.
 
 ## Seguridad y alcance
 
