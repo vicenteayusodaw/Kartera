@@ -1,5 +1,5 @@
 # Control de versiones
-El trabajo actual se realiza en `dev`. Se conserva Pages desde `main`; la API está preparada para Render con una clave JWT privada, pero el servicio no se ha creado. No hacer commits ni push sin autorización.
+El trabajo actual se realiza en `dev`. GitHub Pages publica desde `main` y la API de Render está activa en `https://kartera-api.onrender.com`. Los cambios locales de fase 5 no se han publicado. No hacer commits ni push sin autorización.
 
 ## Estado actual
 El repositorio está inicializado con `main` y `dev`. Origin apunta a `https://github.com/vicenteayusodaw/Kartera.git`. `main` contiene la fase 2 y el workflow de GitHub Pages; `dev` se actualizó desde `main` para iniciar la fase 3.

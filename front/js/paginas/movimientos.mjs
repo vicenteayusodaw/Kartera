@@ -578,4 +578,10 @@ export function configurarMovimientos(token) {
                 configurarVistaMovimientos(token);
             }
         });
+
+    $(document)
+        .off("kartera:categorias-cambiadas.movimientos")
+        .on("kartera:categorias-cambiadas.movimientos", function() {
+            cargarCategoriasFormulario(token);
+        });
 }

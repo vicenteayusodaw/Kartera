@@ -1,4 +1,5 @@
 import { appCargar, configurarNavegacion } from "./app.js";
+import { configurarCategorias } from "./paginas/categorias.mjs";
 import { configurarMovimientos } from "./paginas/movimientos.mjs";
 import { obtenerTokenSesion } from "./sesion.mjs";
 
@@ -7,6 +8,8 @@ import { obtenerTokenSesion } from "./sesion.mjs";
 //-------------------------------------------
 $(function() {
     configurarNavegacion();
-    configurarMovimientos(obtenerTokenSesion());
+    const token = obtenerTokenSesion();
+    configurarMovimientos(token);
+    configurarCategorias(token);
     appCargar("inicio");
 });

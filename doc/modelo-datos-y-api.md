@@ -15,11 +15,11 @@
 | Campo | Tipo | Regla |
 |---|---|---|
 | id | entero | generado por servidor |
-| nombre | texto | obligatorio, único tras trim y comparación sin distinguir mayúsculas |
+| nombre | texto | obligatorio; el formulario lo compara tras trim y sin distinguir mayúsculas |
 | descripcion | texto | opcional (propuesta) |
 | userId | entero | propietario; asignado en servidor desde el JWT |
 
-Relación 1:N: una categoría tiene cero o más movimientos; cada movimiento tiene una categoría. Impedir borrado desde cliente si existen movimientos asociados. JSON Server no garantiza integridad referencial como una BBDD relacional; no presentar esa comprobación como restricción de servidor.
+Relación 1:N: una categoría tiene cero o más movimientos; cada movimiento tiene una categoría. El cliente impide borrar una categoría si existen movimientos asociados. JSON Server no garantiza integridad referencial como una BBDD relacional; esta comprobación no es una restricción del servidor. De forma similar, la detección de nombres duplicados se realiza en el formulario y no es una restricción única de la API.
 
 ## users (colección técnica necesaria para JWT)
 Una cuenta ficticia. `id`, `email`, `password` (hash generado por json-server-auth). No es una tercera entidad de negocio ni requiere CRUD en interfaz. La cuenta de demostración se creó mediante `POST /register`; `db.json` conserva el hash, no la contraseña en texto plano.
@@ -55,5 +55,21 @@ JWT: enviar `Authorization: Bearer <token>` en recursos protegidos. La instalaci
 - El modal reutiliza el selector de categorías cargado desde `/categorias`.
 - POST crea movimientos, PUT reemplaza todos los campos editables y DELETE elimina el registro.
 - Tras crear, editar o borrar se recarga la colección desde la API.
-- El token se obtiene manualmente y se guarda en `sessionStorage` bajo `karteraToken`.
-- No se añadió `userId` ni se modificó el modelo de datos.
+- El token provisional se obtiene manualmente y se guarda en `sessionStorage`; no hay credenciales ni tokens escritos en el código.
+
+## Preparación de aislamiento y despliegue
+
+- Los registros ficticios existentes pertenecen al usuario de demostración con `id: 1`.
+- Los registros nuevos reciben `userId` en servidor; el valor enviado por el cliente no se acepta como propietario.
+- Las colecciones filtran por usuario autenticado; lecturas individuales, ediciones y borrados comprueban propiedad.
+- Se rechazan movimientos asociados a categorías de otra cuenta y se bloquean `_embed`, `_expand` y `/db`.
+- La API desplegada en `https://kartera-api.onrender.com` usa `JWT_SECRET` mediante un parche reproducible y fija `jsonwebtoken` 9.0.3 con override, manteniendo JSON Server 0.17.4 y JSON Server Auth 2.1.0. El arranque de producción exige una clave de 64 caracteres hexadecimales. El endpoint, CORS desde Pages y el aislamiento entre cuentas se comprobaron el 17/12/2026; véase [doc/despliegue.md](despliegue.md) para estado y límites.
+
+## Estado de CRUD de fase 5
+
+- La página de categorías obtiene la colección con `GET /categorias`.
+- POST crea categorías y PUT reemplaza nombre y descripción.
+- DELETE solo se ejecuta después de comprobar `GET /movimientos?categoriaId=<id>`.
+- Si existen movimientos asociados, el borrado se bloquea y se muestra un mensaje explicativo.
+- Después de crear, editar o borrar se recarga la lista y se sincroniza el selector de movimientos.
+- La comprobación de uso es de cliente; JSON Server no garantiza integridad referencial.

@@ -1,5 +1,5 @@
 # Plan de pruebas
-La interfaz, API local y CRUD tienen comprobaciones observadas en navegador y servidor local. La preparación JWT se ha probado localmente; la publicación y HTTPS real de Render siguen pendientes de autorización y de crear el servicio.
+La fase 5 se volvió a comprobar en navegador local y contra la API activa de Render el 17/12/2026. Las pruebas de Render usaron cuentas y registros ficticios temporales, eliminados al terminar. Las secciones históricas conservan los resultados anotados en sus fechas.
 
 | ID | Prueba | Precondiciones | Pasos | Esperado | Obtenido | Estado |
 |---|---|---|---|---|---|---|
@@ -71,6 +71,36 @@ La interfaz, API local y CRUD tienen comprobaciones observadas en navegador y se
 | P21 | Permisos | Token inválido responde 401 y muestra `jwt malformed` | Superada |
 | P24 | Responsive | 390 px mantiene lista móvil y navegación inferior; 1440 px mantiene tabla y sidebar sin desbordamiento | Superada |
 
+## Comprobaciones de fase 5
+
+| ID | Prueba | Resultado observado | Estado |
+|---|---|---|---|
+| P43 | Alta categoría | POST 201; la categoría aparece en móvil y tabla | Superada |
+| P44 | Validación categoría | Nombre vacío y duplicado muestran errores; no hay POST | Superada |
+| P45 | Edición categoría | PUT 200; el nombre actualizado aparece en la lista | Superada |
+| P46 | Persistencia categoría | Tras recargar, la categoría creada sigue visible | Superada |
+| P47 | Borrado categoría libre | Cancelar conserva; aceptar ejecuta DELETE y recarga | Superada |
+| P48 | Categoría en uso | Alimentación queda intacta y muestra mensaje explicativo; no hay DELETE | Superada |
+| P49 | Selector sincronizado | La categoría creada aparece en el selector de movimientos | Superada |
+| P50 | Errores categoría | 401, 404 y API detenida muestran errores sin éxito falso | Superada |
+| P51 | Responsive categorías | 390 px muestra tarjetas; 1440 px muestra tabla sin desbordamiento | Superada |
+
+### Revalidación de fase 5 (17/12/2026)
+
+| ID | Prueba | Resultado observado | Estado |
+|---|---|---|---|
+| P72 | Backend local | `npm test`: 2 pruebas, 2 pasadas, 0 fallidas; incluye propiedad, lectura/escritura ajena y propietario asignado por servidor | Superada |
+| P73 | Alta, edición y duplicado | Alta POST 201; PUT actualiza nombre/descripción; `FASE 5 TEMPORAL` se rechaza frente a `Fase 5 temporal`; solo se envió un POST | Superada en navegador local |
+| P74 | Selector sincronizado | La categoría editada aparece como opción habilitada; al borrar la categoría libre desaparece del selector | Superada en navegador local |
+| P75 | Categoría en uso | Se creó un movimiento ficticio asociado; la interfaz mostró el bloqueo, mantuvo la categoría y no abrió confirmación de borrado | Superada en navegador local |
+| P76 | Confirmación y limpieza | Cancelar conserva la categoría; aceptar la elimina. Se borraron el movimiento temporal y la categoría de prueba | Superada en navegador local |
+| P77 | Errores HTTP y conexión | JWT inválido mostró `jwt malformed`; API detenida mostró `No se pudo conectar con la API.` | Superada en navegador local |
+| P78 | Responsive categorías | A 320/390 px se muestran tarjetas y navegación inferior; a 1440 px tabla y sidebar; ancho de documento igual al viewport | Superada |
+| P79 | Sitios desplegados y CORS | Pages respondió 200; desde su origen, Fetch a Render recibió el 401 esperado sin token; preflight 204 con origen Pages | Superada en vivo |
+| P80 | CRUD autenticado en Render | Desde el origen Pages: registro ficticio 201, categoría POST 201, PUT 200, DELETE 200 y borrado de cuenta temporal 200 | Superada; limpieza confirmada |
+| P81 | Aislamiento en Render | Usuario B no listó la categoría A; GET/PUT/DELETE ajenos respondieron 404; cada usuario listó solo su categoría | Superada; dos cuentas y categorías eliminadas |
+| P82 | Restauración de datos locales | Tras las pruebas: `db.json` mantiene 1 usuario, 4 categorías y 5 movimientos; no quedan registros temporales | Superada |
+| P83 | Límite de integridad en Render | DELETE directo de categoría con movimiento asociado respondió 200; el bloqueo es exclusivo de la interfaz. Al eliminar la cuenta temporal, GET de movimientos quedó vacío | Superada; cuenta temporal eliminada |
 
 ## Preparación de despliegue (16/12/2026)
 
@@ -100,6 +130,6 @@ La interfaz, API local y CRUD tienen comprobaciones observadas en navegador y se
 | P68 | Producción con clave válida | `npm start` arranca en puerto configurable; preflight devuelve 204 y origen exacto | Superada en API local; no es prueba de TLS público |
 | P69 | Comando local | `npm run api` inicia sin clave persistente; `PORT=32178` respondió 401 a una solicitud protegida sin token | Superada |
 | P70 | Auditoría | `npm audit` informa 0 vulnerabilidades (info, low, moderate, high y critical) | Superada |
-| P71 | HTTPS del servicio | Render no se ha creado; TLS, hostname y CORS en vivo desde Pages no se pueden comprobar todavía | Pendiente |
+| P71 | HTTPS del servicio | Al 16/12 Render aún no estaba creado; se revalidó el 17/12, véanse P79 y P80 | Histórico |
 
-La comprobación visual se realizó en navegador con 390 px y 1440 px. No se afirma compatibilidad con otros navegadores ni pruebas de accesibilidad completas.
+La revalidación visual se ejecutó en navegador con viewport CSS de 320, 390 y 1440 px. No se afirma compatibilidad con otros navegadores ni pruebas de accesibilidad completas.

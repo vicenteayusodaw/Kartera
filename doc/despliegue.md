@@ -1,26 +1,28 @@
-# Preparación de despliegue: GitHub Pages y Render
+# Despliegue de GitHub Pages y Render
 
-## Estado
+## Estado comprobado (17/12/2026)
 
-La rama `dev` contiene los cambios de preparación y las comprobaciones locales de JWT, permisos, CORS y dependencias. El servicio de Render no se ha creado ni desplegado y no se modificó el workflow de GitHub Pages.
+GitHub Pages está publicado en `https://vicenteayusodaw.github.io/Kartera/` y respondió HTTP 200. La API de Render está activa en `https://kartera-api.onrender.com`. Desde el origen real de Pages, una petición Fetch a `/categorias` sin token llegó a la API y recibió HTTP 401; esto confirma que HTTPS y CORS permiten la comunicación y que el endpoint protegido exige autenticación. El preflight de Pages respondió HTTP 204 con el origen exacto permitido.
 
-La solución mantiene `json-server` 0.17.4 y `json-server-auth` 2.1.0, fija su dependencia indirecta `jsonwebtoken` en 9.0.3 y aplica mediante `patch-package` un cambio reproducible para leer `JWT_SECRET`. La instalación limpia aplicó el parche; las pruebas cubren firma/verificación JWT, la antigua clave, tokens manipulados/caducados, aislamiento de datos, CRUD, CORS y arranques de producción. `npm audit` informó cero vulnerabilidades.
+Se comprobaron en Render operaciones CRUD de categorías mediante Fetch desde Pages y aislamiento entre dos cuentas ficticias temporales. Las cuentas y categorías temporales se eliminaron al finalizar. Los cambios locales de fase 5 no se han publicado; la comprobación de su interfaz se hizo contra la API local. No se modificó el workflow de Pages.
 
-El despliegue sigue siendo educativo. No introduzcas datos financieros reales: Render Free usa almacenamiento efímero y los datos JSON pueden perderse al suspender, reiniciar o volver a desplegar. JSON Server no sustituye una base de datos de producción.
+La solución mantiene `json-server` 0.17.4 y `json-server-auth` 2.1.0, fija su dependencia indirecta `jsonwebtoken` en 9.0.3 y aplica mediante `patch-package` un cambio reproducible para leer `JWT_SECRET`. Las pruebas locales cubren firma/verificación JWT, tokens manipulados/caducados, aislamiento de datos, CRUD y arranques de producción; `npm audit` informó cero vulnerabilidades.
+
+**Persistencia:** Render Free usa almacenamiento efímero. Los cambios escritos en `db.json` no son almacenamiento duradero y pueden perderse al reiniciar, suspender o volver a desplegar el servicio. No hay una base de datos persistente configurada. Usa únicamente cuentas y movimientos ficticios; no introduzcas datos financieros reales.
 
 ## Arquitectura
 
 - GitHub Actions conserva la publicación de `front/` en GitHub Pages desde `main`.
 - La API JSON Server se configura como Web Service Node en Render, con raíz `back/`.
-- El frontend local usa `http://localhost:3000`; el frontend publicado debe usar la URL HTTPS asignada por Render.
+- El frontend local usa `http://localhost:3000`; el frontend publicado usa `https://kartera-api.onrender.com`.
 - CORS permite el origen de Pages indicado en `CORS_ORIGIN`, sin comodines ni credenciales. El token se envía en `Authorization: Bearer`.
 - El servidor obtiene `userId` del token, limita por propietario los movimientos y categorías, valida las categorías relacionadas y bloquea `/db` y expansiones entre recursos.
 - `npm run api` conserva el arranque local; si no hay `JWT_SECRET`, crea uno temporal en memoria. `npm start` es el comando de producción y falla si `JWT_SECRET` falta o no tiene 64 caracteres hexadecimales.
 - `postinstall` ejecuta `patch-package`; por eso el comando de instalación en Render incluye dependencias de desarrollo.
 
-## Valores exactos de Render
+## Configuración de referencia de Render
 
-Al crear el servicio, usa:
+Estos son los valores documentados para el servicio. El panel de Render es la fuente de verdad si la configuración ha cambiado:
 
 | Campo | Valor |
 |---|---|
@@ -54,9 +56,9 @@ Copia el resultado directamente al campo `JWT_SECRET` de Render. No lo compartas
 
 El servidor comprueba que la clave tenga 64 caracteres hexadecimales (32 bytes). Esa comprobación valida formato y longitud, no puede demostrar la entropía de un valor elegido manualmente; por eso genera siempre el valor con el comando criptográfico anterior y no uses una cadena inventada.
 
-Render asignará el hostname público al crear el servicio. Si el nombre `kartera-api` está disponible, la URL será `https://kartera-api.onrender.com`; de lo contrario, usa la URL real asignada. Después de crear el servicio y con autorización, reemplaza el endpoint previsto en [front/js/environment.js](../front/js/environment.js) por esa URL HTTPS. La URL pública de Pages es `https://vicenteayusodaw.github.io/Kartera/`; para `CORS_ORIGIN` se usa solo el origen `https://vicenteayusodaw.github.io`, sin `/Kartera/`.
+La URL activa comprobada es `https://kartera-api.onrender.com` y coincide con el endpoint configurado en [front/js/environment.js](../front/js/environment.js). La URL de Pages es `https://vicenteayusodaw.github.io/Kartera/`; `CORS_ORIGIN` debe contener solo el origen `https://vicenteayusodaw.github.io`, sin `/Kartera/`.
 
-No es posible conocer de antemano ni garantizar el hostname de Render. Tampoco se ha probado TLS o CORS desde un servicio Render real. Las pruebas locales solo validan que la API responde con el origen HTTPS configurado; tras autorizar y crear el servicio, hay que comprobar en navegador que el certificado HTTPS es válido y que el preflight y las solicitudes desde Pages funcionan.
+En la comprobación en vivo, el sitio Pages respondió 200, el Fetch del navegador desde Pages recibió el 401 esperado sin token y el preflight CORS devolvió 204 con el origen permitido. El CRUD autenticado desde Pages respondió POST 201, PUT 200 y DELETE 200. Estas pruebas verifican la comunicación HTTPS/CORS actual, pero no implican que los cambios locales de fase 5 estén publicados en Pages.
 
 ## Seguridad y alcance
 
@@ -64,7 +66,7 @@ No es posible conocer de antemano ni garantizar el hostname de Render. Tampoco s
 - `jsonwebtoken` 9.0.3 está fuera del rango declarado por JSON Server Auth 2.1.0 (`^8.5.1`), por lo que se conserva como override explícito. La compatibilidad comprobada es la necesaria para registro, login, firma y verificación en este proyecto; no se actualizó el paquete original.
 - Se probó que una firma con la clave fija anterior, un token manipulado y un token caducado reciben 401.
 - CORS no reemplaza autenticación ni control de permisos. La API sigue abierta a registro y solo debe usarse con datos ficticios.
-- No se añadió una base de datos, limitación de peticiones ni almacenamiento persistente. El plan Free puede suspender el servicio y perder los cambios en `db.json`.
+- No se añadió una base de datos ni un disco persistente. El sistema de archivos de Render Free es efímero: los cambios de CRUD en `db.json` pueden desaparecer al suspender, reiniciar o volver a desplegar. No usar este servicio para datos reales.
 
 ## Referencias
 

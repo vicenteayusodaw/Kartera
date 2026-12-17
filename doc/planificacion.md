@@ -13,9 +13,12 @@ Cada fase requiere plan, aprobación, implementación, explicación, pruebas y a
 | 8 Sesión | JWT, permisos de API, login/logout y expiración comprobados |
 | 9 Pruebas | matriz ejecutada, errores corregidos, responsive y documentación final |
 | 10 Defensa | presentación, demostración, preguntas y modificación de práctica |
-| 11 Despliegue | Pages + Render documentados; JWT corregido y probado, creación del servicio y validación HTTPS pendiente de autorización |
+| 11 Despliegue | Pages + Render activos y documentados; HTTPS/CORS comprobados en vivo |
 
 En fase 3 debe decidirse y comprobarse la configuración JWT antes de exponer datos; la interfaz de sesión se completa en fase 8. Si se usa API sin auth temporalmente, solo datos ficticios en local.
 
-## Estado de fase 4
-La rama `dev` contiene la API de fase 3 y el CRUD visual de movimientos. Se cargan movimientos y categorías reales, se valida el formulario y se realizan POST, PUT y DELETE. El token provisional se guarda manualmente en `sessionStorage`. No se implementaron CRUD de categorías, filtros avanzados, dashboard ni login visual.
+## Estado de fase 5
+La rama `dev` contiene la API de fase 3 y los CRUD visuales de movimientos y categorías. Las categorías se cargan desde la API, se validan, se crean, editan y eliminan cuando están libres. El selector de movimientos se sincroniza con los cambios. No se implementaron filtros avanzados, dashboard ni login visual.
+
+## Estado de preparación de despliegue
+Se mantiene el workflow de Pages. Render está activo; HTTPS y CORS desde Pages se comprobaron en vivo. El servicio usa `PORT`, CORS y `JWT_SECRET`; los cambios de fase 5 en `dev` siguen locales y no se han publicado. Render Free no garantiza persistencia de `db.json`.

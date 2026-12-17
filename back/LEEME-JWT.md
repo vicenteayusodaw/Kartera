@@ -55,4 +55,4 @@ El cierre de sesión de la interfaz se implementará en una fase posterior. Elim
 
 Movimientos y categorías se aíslan en el servidor por el `userId` derivado del token; no se confía en el identificador enviado por el cliente. Se verifican también las relaciones de categoría y se bloquean `/db` y las expansiones entre recursos.
 
-Esta API educativa usa JSON Server y almacenamiento local en archivo: no es una base de datos de producción, no ofrece persistencia fiable en el plan gratuito y no debe recibir información financiera real. Usa únicamente cuentas y transacciones ficticias. Revisa [../doc/despliegue.md](../doc/despliegue.md) antes de crear el servicio.
+Esta API educativa usa JSON Server y almacenamiento local en archivo: Render Free no ofrece persistencia fiable para `db.json`, y los datos pueden perderse al reiniciar, suspender o volver a desplegar el servicio. No debe recibir información financiera real; usa únicamente cuentas y transacciones ficticias. Consulta el estado y las limitaciones del servicio activo en [../doc/despliegue.md](../doc/despliegue.md).

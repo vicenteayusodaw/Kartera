@@ -12,13 +12,16 @@ Aplicación cliente con API REST de demostración, sin backend propio.
 - `front/js/lib/http.mjs` gestiona métodos, JSON, token Bearer y errores HTTP/red.
 - `front/js/servicios/` separa auth, movimientos y categorías.
 - `front/js/paginas/movimientos.mjs` controla DOM, validación y operaciones de movimientos.
+- `front/js/paginas/categorias.mjs` controla DOM, validación y operaciones de categorías.
 - `front/js/sesion.mjs` lee únicamente el token provisional de `sessionStorage`.
 - La sesión será JWT. La interfaz controla navegación; el servidor debe exigir token para los recursos. El cierre local no revoca un JWT ya emitido.
 - En fase 4, el token se obtiene manualmente desde la consola y se guarda en `sessionStorage` bajo `karteraToken`. No hay credenciales ni tokens escritos en el código.
+- Después de crear, editar o borrar una categoría se dispara `kartera:categorias-cambiadas`; el módulo de movimientos recarga el selector para mantenerlo sincronizado.
+- Antes de borrar una categoría se consulta `/movimientos?categoriaId=<id>`. Si existen movimientos, el borrado se bloquea en la interfaz.
 - Los importes se almacenan positivos; sumar céntimos enteros y dividir entre 100 para presentar resultados evita errores de coma flotante. Usar formato EUR con dos decimales.
-
-## Evolución de la interfaz
-La estructura Mobile First se conserva al incorporar API y CRUD. Los mismos fragmentos y eventos se reutilizan en móvil y escritorio; solo cambia la presentación.
 - `back/server.js` compone CORS restringido, JSON Server, reescritura de rutas y JSON Server Auth. Añade el `userId` del token validado, limita consultas y operaciones a sus propios recursos, y bloquea rutas que expondrían la base completa.
 - `front/js/environment.js` elige el backend local en localhost y la URL HTTPS de Render fuera de localhost.
 - JSON Server Auth lee la clave de `JWT_SECRET` mediante un parche versionado; `jsonwebtoken` 9.0.3 se fija con override. En producción, el servidor solo arranca con una clave configurada que cumpla el formato requerido.
+
+## Evolución de la interfaz
+La estructura Mobile First se conserva al incorporar API y CRUD. Los mismos fragmentos y eventos se reutilizan en móvil y escritorio; solo cambia la presentación.

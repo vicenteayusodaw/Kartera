@@ -5,43 +5,16 @@
             <h2 class="cabecera-pagina__titulo">Categorías</h2>
             <p class="cabecera-pagina__subtitulo">Clasifica tus movimientos con etiquetas claras.</p>
         </div>
+        <button class="btn btn-kartera" type="button"
+                data-bs-toggle="modal" data-bs-target="#modalCategoria">
+            + Añadir
+        </button>
     </header>
 
-    <div class="row g-3 d-lg-none">
-        <div class="col-12">
-            <article class="tarjeta">
-                <div class="d-flex align-items-center justify-content-between">
-                    <div>
-                        <strong>Alimentación</strong>
-                        <span class="d-block texto-secundario">Compras y supermercados</span>
-                    </div>
-                    <span class="tarjeta-saldo__badge">6 movimientos</span>
-                </div>
-            </article>
-        </div>
-        <div class="col-12">
-            <article class="tarjeta">
-                <div class="d-flex align-items-center justify-content-between">
-                    <div>
-                        <strong>Transporte</strong>
-                        <span class="d-block texto-secundario">Billetes y desplazamientos</span>
-                    </div>
-                    <span class="tarjeta-saldo__badge">3 movimientos</span>
-                </div>
-            </article>
-        </div>
-        <div class="col-12">
-            <article class="tarjeta">
-                <div class="d-flex align-items-center justify-content-between">
-                    <div>
-                        <strong>Ocio</strong>
-                        <span class="d-block texto-secundario">Planes y entretenimiento</span>
-                    </div>
-                    <span class="tarjeta-saldo__badge">2 movimientos</span>
-                </div>
-            </article>
-        </div>
-    </div>
+    <div id="estadoCategorias" class="estado-vacio d-none"
+         role="status" aria-live="polite" aria-busy="false"></div>
+
+    <div id="listaCategoriasMovil" class="row g-3 d-lg-none"></div>
 
     <article class="tarjeta d-none d-lg-block">
         <div class="table-responsive">
@@ -50,15 +23,10 @@
                     <tr>
                         <th>Nombre</th>
                         <th>Descripción</th>
-                        <th class="text-end">Movimientos</th>
+                        <th class="text-end">Acciones</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr><td>Alimentación</td><td>Compras y supermercados</td><td class="text-end">6</td></tr>
-                    <tr><td>Transporte</td><td>Billetes y desplazamientos</td><td class="text-end">3</td></tr>
-                    <tr><td>Ocio</td><td>Planes y entretenimiento</td><td class="text-end">2</td></tr>
-                    <tr><td>Ingresos</td><td>Nómina y otros ingresos</td><td class="text-end">1</td></tr>
-                </tbody>
+                <tbody id="tablaCategoriasCuerpo"></tbody>
             </table>
         </div>
     </article>

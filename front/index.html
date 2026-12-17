@@ -164,6 +164,55 @@
         </div>
     </div>
 
+    <div class="modal fade" id="modalCategoria" tabindex="-1"
+         aria-labelledby="tituloModalCategoria" aria-hidden="true">
+        <div class="modal-dialog modal-fullscreen-sm-down modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <span id="subtituloModalCategoria" class="texto-secundario">
+                            Nueva categoría
+                        </span>
+                        <h2 id="tituloModalCategoria" class="modal-title">
+                            Añadir categoría
+                        </h2>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Cerrar"></button>
+                </div>
+                <form id="formCategoria" class="modal-body" novalidate>
+                    <input id="idCategoria" name="idCategoria" type="hidden">
+                    <div class="mb-3">
+                        <label for="nombreCategoria" class="form-label">Nombre</label>
+                        <input id="nombreCategoria" name="nombre" class="form-control"
+                               type="text" placeholder="Ej. Educación" required
+                               aria-describedby="errorNombreCategoria">
+                        <div id="errorNombreCategoria" class="invalid-feedback"></div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="descripcionCategoria" class="form-label">
+                            Descripción
+                        </label>
+                        <input id="descripcionCategoria" name="descripcion"
+                               class="form-control" type="text"
+                               placeholder="Ej. Cursos y libros">
+                    </div>
+                    <div id="mensajeCategoria" class="alert mt-3 d-none" role="alert"></div>
+                </form>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary"
+                            data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
+                    <button id="guardarCategoria" type="submit" form="formCategoria"
+                            class="btn btn-kartera">
+                        Guardar categoría
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script type="module" src="js/karteraApp.mjs"></script>

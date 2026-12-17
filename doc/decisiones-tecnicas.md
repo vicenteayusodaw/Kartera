@@ -18,14 +18,14 @@
 ## Configuración JWT aplicada
 La referencia docente se revisó sin modificar sus archivos protegidos. Kartera añade su propio `back/routes.json`: `660` para movimientos/categorías y `600` para users. Se comprobó acceso sin token (401), con token válido (200) y con token inválido (401). El permiso `660` autoriza a usuarios autenticados a leer/escribir ambos recursos, pero no aporta aislamiento por usuario.
 
-La inspección de JSON Server Auth 2.1.0 confirmó que no lee una clave JWT de entorno y que su dependencia declara `jsonwebtoken` 8.5.1. Para conservar las versiones docentes del servidor y autenticación, se aprobó un parche versionado con `patch-package` que exige `JWT_SECRET`, junto con un override de `jsonwebtoken` a 9.0.3. La instalación limpia y las pruebas de integración pasaron; `npm audit` no reporta vulnerabilidades. El despliegue real sigue pendiente de autorización y de verificar el hostname HTTPS asignado.
+La inspección de JSON Server Auth 2.1.0 confirmó que no lee una clave JWT de entorno y que su dependencia declara `jsonwebtoken` 8.5.1. Para conservar las versiones docentes del servidor y autenticación, se aprobó un parche versionado con `patch-package` que exige `JWT_SECRET`, junto con un override de `jsonwebtoken` a 9.0.3. La instalación limpia y las pruebas de integración pasaron; `npm audit` no reporta vulnerabilidades. El 17/12/2026 se comprobó el endpoint activo de Render, HTTPS y CORS desde Pages.
 
 ## Decisiones posteriores
 | ID | Decisión | Estado |
 |---|---|---|
-| D13 | Ejecución local, Pages y preparación Render | Confirmada; preparación segura completada, servicio aún no creado |
+| D13 | Ejecución local, Pages y Render | Confirmada; Pages y API Render activas, comprobadas el 17/12/2026 |
 | D14 | Ramas main/dev | Confirmada; dev actualizada desde main |
 | D15 | Diseño fintech moderno, paleta oscura y lima | Propuesta visual pendiente de validar |
 | D16 | Mobile First prioritario, barra inferior móvil y sidebar de escritorio | Confirmada por alumno |
 | D17 | Aislar movimientos y categorías por propietario en el servidor | Confirmada; `server.js` asigna/valida `userId`, filtra colecciones y comprueba las relaciones |
-| D18 | Preparar JSON Server Auth 2.1.0 para Render | Aprobada: `patch-package` obtiene la clave de `JWT_SECRET`, override a `jsonwebtoken` 9.0.3, pruebas superadas; el servicio no se ha creado |
+| D18 | Preparar JSON Server Auth 2.1.0 para Render | Aprobada y desplegada; `patch-package` obtiene `JWT_SECRET`, override a `jsonwebtoken` 9.0.3; API comprobada en vivo |

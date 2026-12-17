@@ -1,4 +1,4 @@
-# Estructura de fase 3
+# Estructura actual del proyecto
 
 ```text
 kartera/
@@ -28,6 +28,7 @@ kartera/
 │   │   ├── lib/http.mjs
 │   │   ├── sesion.mjs
 │   │   ├── paginas/
+│   │   │   ├── categorias.mjs
 │   │   │   └── movimientos.mjs
 │   │   └── servicios/
 │   │       ├── auth.mjs
@@ -41,4 +42,4 @@ kartera/
 │       └── categorias.html
 └── doc/
 ```
-La fase 2 creó `front/` con interfaz estática. La fase 3 añadió `back/`, el modelo de datos, permisos JWT y los módulos Fetch separados. La fase 4 añadió el módulo de página de movimientos y la lectura provisional del token.
+La fase 2 creó `front/` con interfaz estática. La fase 3 añadió `back/`, el modelo de datos, permisos JWT y los módulos Fetch separados. La fase 4 añadió el módulo de página de movimientos y la lectura provisional del token. La fase 5 añadió el módulo de categorías y la sincronización del selector. La preparación de despliegue añadió el aislamiento de datos, CORS y la entrada del servidor.
