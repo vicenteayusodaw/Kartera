@@ -2,7 +2,7 @@
 
 Realizado: definición de idea, revisión del ZIP docente, documentación inicial, interfaz Mobile First de fase 2, configuración de GitHub Pages, preparación de `dev` desde `main`, API REST de fase 3 y servicios Fetch preparados.
 
-`main`, `dev`, `origin/main` y `origin/dev` están alineadas e incluyen `29e4ff3`, que publica la fase 6 junto con las fases anteriores. GitHub Pages ejecutó correctamente Actions #6; Listados y el aislamiento se comprobaron desde la web publicada. Render está activo en `https://kartera-api.onrender.com`. Se mantuvieron intactos la configuración JWT, las dependencias, el modelo y `pages.yml`; `db.json` conserva los datos ficticios originales.
+`main`, `dev`, `origin/main` y `origin/dev` están alineadas e incluyen `29e4ff3` y el arreglo de caché `79d2913`. GitHub Pages ejecutó correctamente Actions #6 y #8; Listados, la carga coherente de módulos y el aislamiento se comprobaron desde la web publicada. Render está activo en `https://kartera-api.onrender.com`. Se mantuvieron intactos la configuración JWT, las dependencias, el modelo y `pages.yml`; `db.json` conserva los datos ficticios originales.
 
 ## Fase 3 completada
 
