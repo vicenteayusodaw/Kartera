@@ -181,3 +181,15 @@ Las pruebas de interfaz se hicieron en localhost contra un servidor API temporal
 | P108 | Aislamiento y cambio de cuenta | A ve categorías y movimientos propios; B recibe opciones de categoría solo propias y cero movimientos. Al cambiar de sesión se limpian los filtros previos | Superada en navegador local |
 | P109 | Responsive Listados | Viewports CSS 320, 390, 768, 1024 y 1440 px sin overflow horizontal; tarjetas y navegación inferior en móvil/tablet, tabla y sidebar en escritorio | Superada |
 | P110 | Regresión y configuración | `back/db.json` conserva 1 usuario, 4 categorías y 5 movimientos; no se cambió servidor, JWT, modelo, dependencias ni `pages.yml` | Superada |
+
+## Verificación publicada de fase 6 (19/12/2026)
+
+Se probó la versión `29e4ff3` desde GitHub Pages contra Render usando únicamente dos cuentas ficticias temporales. Los datos se eliminaron al finalizar; no se alteró el `db.json` local.
+
+| ID | Prueba | Resultado observado | Estado |
+|---|---|---|---|
+| P111 | Despliegues | GitHub Actions #6 para `29e4ff3` concluyó `success`; Pages respondió HTTP 200; Render `/` respondió 200 y `/categorias`/`/movimientos` sin token respondieron 401 | Superada |
+| P112 | Listado completo y totales | A creó 8 movimientos: 2 ingresos por 300,30 € y 6 gastos por 210,21 €. Con búsqueda y fechas inclusivas, el resumen mostró 8, 300,30 €, 210,21 € y balance 90,09 €; página 1 mostró 5 filas y página 2, 3. Los mismos totales permanecieron en ambas páginas | Superada desde Pages |
+| P113 | Búsqueda, filtros combinados, rango y orden | Concepto `F6 Pub gasto`, tipo gasto, categoría de gastos y fechas 01–06/12 devolvieron 6 movimientos, en orden ascendente; el primero fue el día 01 y el último el 06, confirmando extremos inclusivos. Páginas de 5 y 1 fila; total de gastos 210,21 € y neto -210,21 € en ambas | Superada desde Pages |
+| P114 | Aislamiento publicado | A consultó 2 categorías y 8 movimientos propios. B solo recibió su categoría y cero movimientos; B solicitó además `userId=2` y siguió recibiendo cero movimientos | Superada desde Pages/Render |
+| P115 | Limpieza de pruebas publicadas | Se eliminaron los 8 movimientos y 2 categorías de A, la categoría de B y ambas cuentas. Todas las respuestas DELETE fueron HTTP 200; se cerró la sesión y se borraron las claves de sesión locales de prueba | Superada |

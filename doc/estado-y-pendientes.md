@@ -1,8 +1,8 @@
-# Estado a 17/12/2026
+# Estado a 19/12/2026
 
 Realizado: definición de idea, revisión del ZIP docente, documentación inicial, interfaz Mobile First de fase 2, configuración de GitHub Pages, preparación de `dev` desde `main`, API REST de fase 3 y servicios Fetch preparados.
 
-`main`, `dev`, `origin/main` y `origin/dev` están alineadas e incluyen `43e1c32`, que publica la fase 8 junto con la fase 5. GitHub Pages ejecutó correctamente Actions #4; la autenticación, los CRUD y el aislamiento se comprobaron desde la web publicada. Render está activo en `https://kartera-api.onrender.com`. Se mantuvieron intactos la configuración JWT, las dependencias y `pages.yml`; `db.json` conserva los datos ficticios originales.
+`main`, `dev`, `origin/main` y `origin/dev` están alineadas e incluyen `29e4ff3`, que publica la fase 6 junto con las fases anteriores. GitHub Pages ejecutó correctamente Actions #6; Listados y el aislamiento se comprobaron desde la web publicada. Render está activo en `https://kartera-api.onrender.com`. Se mantuvieron intactos la configuración JWT, las dependencias, el modelo y `pages.yml`; `db.json` conserva los datos ficticios originales.
 
 ## Fase 3 completada
 
@@ -63,10 +63,10 @@ Realizado: definición de idea, revisión del ZIP docente, documentación inicia
 - Pruebas locales de registro, login, validación, persistencia, logout, ruta privada, tokens inválidos/caducados e aislamiento entre dos usuarios superadas. Pruebas de API y CORS con Render también superadas; los datos ficticios temporales se eliminaron.
 - La interfaz publicada se probó con dos cuentas ficticias: A vio sus categorías y movimientos; B no vio los datos de A. La creación, edición, borrado, errores esperados y vistas responsive se comprobaron desde Pages. Las cuentas y registros temporales se eliminaron. En ese cierre de fase 8, las fases 6 y 7 todavía no se habían iniciado.
 
-## Fase 6 — Listados y filtros (en dev)
+## Fase 6 — Listados y filtros (publicada)
 
 - El listado carga categorías y movimientos con la sesión autenticada, y combina búsqueda, tipo, categoría y fechas mediante parámetros de JSON Server.
 - Orden y paginación se ejecutan en el servidor con cinco resultados por página; el recuento completo viene de `X-Total-Count`.
 - El resumen se calcula con todas las coincidencias; el balance por categoría se muestra como ingresos menos gastos, según decisión aprobada.
 - El backend actual no necesitó cambios funcionales. Se ampliaron las pruebas de integración para ordenar, combinar filtros, paginar y comprobar aislamiento ante `userId` falsificado.
-- Pruebas locales de API, UI, aislamiento, errores y responsive superadas. Cambios pendientes de commit y publicación; la fase 7 no se ha iniciado.
+- Pruebas locales y publicadas de API, UI, aislamiento, errores y responsive superadas. La fase 6 está publicada; la fase 7 no se ha iniciado.
