@@ -18,4 +18,4 @@ Fuente: enunciado original facilitado por el alumno y conservado en [enunciado-p
 | CRUD categorías, filtros, dashboard y gráficas | Alcance acordado adicional al enunciado | Implementado en fases anteriores |
 | JWT, responsive, documentación y pruebas | Alcance acordado del proyecto | Ver matriz de [pruebas.md](pruebas.md) |
 
-Las fases 1–8 están publicadas. La fase 9 se está comprobando en `dev`; los cambios de esta auditoría no están comprometidos ni publicados. El cierre de requisitos y las pruebas locales recientes están registrados como P132–P141 en [pruebas.md](pruebas.md). Pages y Render se comprobaron solo con solicitudes de lectura; siguen sirviendo la versión ya publicada. La fase 10 (defensa) no se ha iniciado.
+Las fases 1–9 están publicadas. La fase 9 se publicó mediante `60b422a` en `dev` y `main`; GitHub Actions #12 terminó correctamente. Los requisitos y las pruebas locales/publicadas están registrados como P132–P149 en [pruebas.md](pruebas.md). Se eliminaron los datos ficticios temporales de Pages/Render. La fase 10 (defensa) no se ha iniciado.

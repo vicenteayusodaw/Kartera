@@ -4,7 +4,7 @@ Realizado: definición de idea, revisión del ZIP docente, documentación inicia
 
 La fase 7 se publicó desde `dev` a `main` por avance rápido mediante el commit `3b6a249`; GitHub Actions #10 terminó correctamente. El dashboard se comprobó desde GitHub Pages contra Render, incluida la actualización inmediata de indicadores, los periodos de gráficas, el aislamiento y la caché versionada. Render sigue activo en `https://kartera-api.onrender.com`.
 
-La fase 9 está en curso en `dev`, sin commit ni publicación. Se guardó el enunciado original, se cubrieron los requisitos pendientes de movimientos/listados, se reforzaron las validaciones de dominio en el servidor y se completó una ronda local con datos efímeros. El detalle está en P132–P141 de [pruebas.md](pruebas.md). Pages y Render se comprobaron solo con solicitudes de lectura; siguen sirviendo la versión ya publicada. Se mantienen intactos JWT, dependencias, el modelo de datos, `pages.yml` y `back/db.json`. No se ha comenzado la fase 10.
+La fase 9 se publicó el 19/12/2026 en `dev` y `main` mediante `60b422a`; GitHub Actions #12 terminó correctamente. Pages y Render se probaron con datos ficticios, incluidos los dos listados, orden/paginación, validaciones de servidor, aislamiento, dashboard y autenticación. Se eliminaron las cuentas y registros temporales. La matriz P132–P149 está en [pruebas.md](pruebas.md). JWT, dependencias, modelo, `pages.yml` y `back/db.json` permanecen intactos. No se ha comenzado la fase 10.
 
 ## Fase 3 completada
 
@@ -17,7 +17,6 @@ La fase 9 está en curso en `dev`, sin commit ni publicación. Se guardó el enu
 - `http.mjs`, `environment.js` y los servicios de movimientos, categorías y auth están preparados.
 
 ## Pendiente
-- Revisar y aprobar el cierre de fase 9 antes de cualquier commit o publicación.
 - Preparar plantilla adicional y guía de defensa cuando estén disponibles.
 - La fase 10 (defensa individual) permanece pendiente y no se ha iniciado.
 
