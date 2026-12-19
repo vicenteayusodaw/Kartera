@@ -2,7 +2,7 @@
 
 Realizado: definición de idea, revisión del ZIP docente, documentación inicial, interfaz Mobile First de fase 2, configuración de GitHub Pages, preparación de `dev` desde `main`, API REST de fase 3 y servicios Fetch preparados.
 
-Las referencias `main`, `dev`, `origin/main` y `origin/dev` siguen en `d330183`, que incluye el arreglo de caché `79d2913`; la rama activa es `dev` y contiene cambios locales de fase 7 aún sin commit. GitHub Pages ejecutó correctamente Actions #6 y #8; Listados, la carga coherente de módulos y el aislamiento se comprobaron desde la web publicada. Render está activo en `https://kartera-api.onrender.com`. La implementación local de fase 7 no se ha publicado. Se mantienen intactos la configuración JWT, las dependencias, el modelo, `pages.yml` y `db.json`.
+La fase 7 se publicó desde `dev` a `main` por avance rápido mediante el commit `3b6a249`; GitHub Actions #10 terminó correctamente. El dashboard se comprobó desde GitHub Pages contra Render, incluida la actualización inmediata de indicadores, los periodos de gráficas, el aislamiento y la caché versionada. Render sigue activo en `https://kartera-api.onrender.com`. Se mantienen intactos la configuración JWT, las dependencias, el modelo, `pages.yml` y `db.json`.
 
 ## Fase 3 completada
 
@@ -71,12 +71,13 @@ Las referencias `main`, `dev`, `origin/main` y `origin/dev` siguen en `d330183`,
 - El backend actual no necesitó cambios funcionales. Se ampliaron las pruebas de integración para ordenar, combinar filtros, paginar y comprobar aislamiento ante `userId` falsificado.
 - Pruebas locales y publicadas de API, UI, aislamiento, errores y responsive superadas. La fase 6 está publicada. En el momento de ese cierre, la fase 7 aún no se había iniciado.
 
-## Fase 7 completada localmente (19/12/2026)
+## Fase 7 completada y publicada (19/12/2026)
 
 - Inicio reemplaza los datos económicos de muestra por datos de la API autenticada.
 - Saldo disponible, ingresos y gastos suman todo el histórico del usuario. La tarjeta explicita «Histórico completo» y no se reinicia al cambiar de mes.
 - La gráfica comparativa muestra los seis meses naturales más recientes; la distribución agrupa gastos del mes actual; la actividad muestra los cinco movimientos más recientes.
 - Los importes se acumulan en céntimos enteros. Las cuentas nuevas muestran 0,00 € y las pérdidas conservan el signo negativo.
 - Los eventos posteriores al CRUD actualizan el dashboard; logout y cambio de token invalidan el estado anterior.
-- Pruebas locales con base efímera y dos cuentas ficticias; no se modificó `back/db.json`. Resultados y cifras exactas en `doc/pruebas.md`.
-- El trabajo sigue solo en `dev`, sin commit, push ni merge. No se inició fase 9.
+- Pruebas locales con base efímera y pruebas publicadas en Pages con dos cuentas ficticias; se eliminaron todos los datos temporales y no se modificó `back/db.json`.
+- Actions #10 publicó el commit `3b6a249`; Render devolvió 401 sin token y 204 al preflight CORS de Pages. Resultados y cifras exactas en `doc/pruebas.md`.
+- No se inició la fase 9.

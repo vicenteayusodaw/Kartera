@@ -1,6 +1,12 @@
 # Despliegue de GitHub Pages y Render
 
-## Estado comprobado (17/12/2026)
+## Estado comprobado (19/12/2026)
+
+La fase 7 se publicó desde `main` mediante el commit `3b6a249`; GitHub Actions #10 terminó con éxito y Pages sirve el dashboard dinámico. Desde Pages se comprobaron los indicadores históricos, alta/edición/borrado de ingresos y gastos, gráficas, actividad reciente y aislamiento entre dos cuentas ficticias. Los recursos del dashboard versionados con `v=fase7-dashboard-1` respondieron HTTP 200 en una carga nueva, sin errores de caché.
+
+Render sigue activo en `https://kartera-api.onrender.com`: `/660/categorias` sin token devolvió el HTTP 401 esperado y el preflight OPTIONS desde el origen de Pages respondió HTTP 204 con el origen exacto permitido. Se eliminaron los movimientos, categorías y cuentas ficticios creados para la prueba; las respuestas DELETE fueron HTTP 200 y los logins posteriores HTTP 400. No se modificaron JWT, dependencias, modelo ni `pages.yml`.
+
+## Historial de comprobaciones (17/12/2026)
 
 GitHub Pages está publicado en `https://vicenteayusodaw.github.io/Kartera/` y respondió HTTP 200. La API de Render está activa en `https://kartera-api.onrender.com`. Desde el origen real de Pages, una petición Fetch a `/categorias` sin token llegó a la API y recibió HTTP 401; esto confirma que HTTPS y CORS permiten la comunicación y que el endpoint protegido exige autenticación. El preflight de Pages respondió HTTP 204 con el origen exacto permitido.
 
