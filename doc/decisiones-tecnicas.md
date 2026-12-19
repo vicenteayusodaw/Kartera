@@ -31,3 +31,5 @@ La inspección de JSON Server Auth 2.1.0 confirmó que no lee una clave JWT de e
 | D18 | Preparar JSON Server Auth 2.1.0 para Render | Aprobada y desplegada; `patch-package` obtiene `JWT_SECRET`, override a `jsonwebtoken` 9.0.3; API comprobada en vivo |
 | D19 | Iniciar sesión automáticamente tras un registro satisfactorio | Confirmada por el alumno para la fase 8 |
 | D20 | Mostrar el email del perfil como identidad de usuario | Confirmada; no se añade un campo de nombre al modelo |
+| D21 | Mostrar el balance neto por categoría en Listados | Confirmada por el alumno: ingresos menos gastos |
+| D22 | Presentación de fase 6 | Confirmada: un listado combinado con filtros de concepto, tipo, categoría y fechas |

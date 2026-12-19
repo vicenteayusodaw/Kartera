@@ -10,7 +10,7 @@ El profesor ha recomendado priorizar el uso desde teléfonos móviles. Mobile Fi
 ## Pantallas Mobile First
 - Inicio: saldo, ingresos, gastos, gráfica de ingresos frente a gastos, distribución por categoría y últimos movimientos.
 - Movimientos: tarjetas compactas en móvil; tabla clara en escritorio. Búsqueda, orden, acciones y paginador se añadirán en fases posteriores.
-- Listados: filtros por fechas y categorías con totales.
+- Listados: filtros combinables, resumen de importes y resultados paginados.
 - Más: acceso a Categorías y Cerrar sesión. La sesión visual se adelantó a fase 8.
 - Categorías: tarjetas en móvil y tabla en escritorio.
 - El botón central de la barra inferior abre el modal de alta. En fase 2 solo muestra la interfaz; no guarda datos.
@@ -48,7 +48,7 @@ Los bocetos muestran la estructura de la interfaz de fase 2.
 
 - Inicio: saldo principal, indicadores, gráficas y movimientos compactos.
 - Movimientos: tarjetas compactas, búsqueda y filtros.
-- Listados: tarjetas de filtros por fecha y categoría.
+- Listados: formulario de filtros combinables, resumen de resultados, tarjetas de movimientos y paginador.
 - Más: Categorías y Cerrar sesión.
 - El modal de alta ocupa toda la pantalla en teléfono.
 
@@ -69,3 +69,4 @@ Los bocetos muestran la estructura de la interfaz de fase 2.
 - Los modales se muestran centrados en pantalla grande.
 - Login y registro usan una tarjeta centrada, formularios táctiles y mensajes por campo; conservan la paleta y el ancho limitado en pantallas grandes.
 - Sin sesión validada solo se muestran las páginas públicas de autenticación. Tras entrar, se conserva la navegación actual y el logout está disponible desde Más tanto en móvil como en el menú lateral de escritorio.
+- En Listados, los filtros se apilan en móvil; los resultados son tarjetas compactas y la navegación de páginas usa botones táctiles. En escritorio los filtros se distribuyen en columnas y los resultados se muestran en tabla.

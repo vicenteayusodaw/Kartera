@@ -33,11 +33,12 @@ Base local `http://localhost:3000`; en Pages se usa el endpoint HTTPS de Render.
 | Búsqueda | `/movimientos?concepto_like=gasolina` |
 | Categoría | `/movimientos?categoriaId=1` |
 | Fechas | `/movimientos?fecha_gte=2026-12-01&fecha_lte=2026-12-31` |
+| Filtros combinados | `/movimientos?concepto_like=gasolina&tipo=gasto&categoriaId=1&fecha_gte=2026-12-01&fecha_lte=2026-12-31&_sort=fecha&_order=desc&_page=1&_limit=5` |
 | Login | `POST /login` con email y password |
 | Registro | `POST /register` con email y password |
 | Perfil autenticado | `GET /users/:id` con JWT del usuario |
 
-Codificar parámetros de búsqueda; comprobar tratamiento de expresiones regulares en `_like`. Paginación: comprobar cabecera `X-Total-Count` y acceso CORS; conservar página al borrar salvo que quede vacía y exista anterior. Filtros de fechas inclusivos; rechazar inicio posterior al fin. Listado de categorías mostrará suma de importes positivos (ingresos + gastos), no confundir con balance; definición pendiente de confirmar.
+Los filtros combinados se envían como parámetros de URL mediante `URLSearchParams`. La búsqueda escapa caracteres especiales para que `_like` encuentre el texto literal. Las fechas son inclusivas; el formulario rechaza un inicio posterior al fin. Orden y paginación se ejecutan en JSON Server con `_sort=fecha`, `_order`, `_page` y `_limit=5`. `X-Total-Count` informa todas las coincidencias antes de paginar y está expuesto por CORS. El resumen consulta todas las filas que coinciden (sin parámetros de página), porque la API no ofrece agregaciones; los resultados visibles sí se cargan paginados. Aprobado para fase 6: el total neto de la categoría es ingresos menos gastos.
 
 JWT: enviar `Authorization: Bearer <token>` en recursos protegidos. La instalación real emitió tokens con una hora de expiración. `server.js` confina cada consulta y operación al propietario; el servidor asigna el `userId` y valida que la categoría asociada sea del mismo usuario. Saldo = ingresos − gastos. Las gráficas se calculan sobre todos los movimientos, no solo una página.
 
@@ -75,3 +76,11 @@ JWT: enviar `Authorization: Bearer <token>` en recursos protegidos. La instalaci
 - Si existen movimientos asociados, el borrado se bloquea y se muestra un mensaje explicativo.
 - Después de crear, editar o borrar se recarga la lista y se sincroniza el selector de movimientos.
 - La comprobación de uso es de cliente; JSON Server no garantiza integridad referencial.
+
+## Estado de Listados de fase 6
+
+- `listados.mjs` carga movimientos y categorías usando el JWT de la sesión actual.
+- Concepto, tipo, categoría y límites de fecha se combinan en una única consulta; el backend conserva su filtro `userId` autenticado.
+- La interfaz envía orden y página al servidor; el recuento global procede de `X-Total-Count`.
+- El resumen incluye todas las coincidencias y calcula ingresos, gastos y saldo neto con céntimos enteros. Al elegir una categoría, su total mostrado es neto.
+- Restablecer vuelve a filtros vacíos, fecha ascendente y página uno. El frontend no retiene filtros al cambiar de usuario.

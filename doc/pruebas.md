@@ -165,3 +165,19 @@ Las respuestas 400 de credenciales/registro duplicado y 401 de tokens inválidos
 | P99 | Responsive publicado | Anchuras CSS 320, 390, 768 y 1440 px sin desbordamiento horizontal; barra inferior en móvil y lateral en escritorio | Superada |
 | P100 | Limpieza de pruebas | Categoría y movimiento eliminados desde la interfaz; cuentas temporales A/B eliminadas con HTTP 200 y se cerraron ambas sesiones locales | Superada |
 | P101 | Despliegue | Actions #4 para `43e1c32` terminó correctamente; Pages respondió HTTP 200 y Render `/categorias` sin token respondió HTTP 401 esperado | Superada |
+
+## Comprobaciones de fase 6 (17/12/2026)
+
+Las pruebas de interfaz se hicieron en localhost contra un servidor API temporal con una base efímera. Se usaron dos cuentas y categorías/movimientos ficticios; no se modificó `back/db.json`. El servidor temporal se detuvo y su base se eliminó al terminar.
+
+| ID | Prueba | Resultado observado | Estado |
+|---|---|---|---|
+| P102 | Integración de consulta | `npm test` comprueba búsqueda literal con caracteres especiales, tipo, categoría, rango de fechas, orden descendente, páginas de dos filas, `X-Total-Count` y `userId` falso; 2/2 pruebas pasaron | Superada |
+| P103 | Carga y paginación de UI | Categorías del usuario aparecen en el selector; ocho movimientos ficticios se presentan en páginas de 5 y 3; anterior/siguiente y etiqueta de página correctos | Superada en navegador local |
+| P104 | Orden y filtros combinados | Orden descendente coloca la fecha más reciente primero. Concepto con paréntesis + tipo + categoría + fechas inclusivas devolvió las tres coincidencias esperadas | Superada en navegador local |
+| P105 | Totales | Ocho resultados muestran ingresos 300,30 €, gastos 240,24 € y balance neto 60,06 €. Filtro por categoría de gastos muestra balance -240,24 € | Superada en navegador local |
+| P106 | Validación, vacío y reset | Rango invertido se rechaza; búsqueda sin coincidencias muestra mensaje; Restablecer vuelve a ocho resultados, orden ascendente y página 1 | Superada en navegador local |
+| P107 | Errores HTTP y conexión | Error de conexión muestra `No se pudo conectar con la API.`; HTTP 503 muestra el mensaje de API y no conserva cifras de éxito | Superada con respuestas simuladas en navegador |
+| P108 | Aislamiento y cambio de cuenta | A ve categorías y movimientos propios; B recibe opciones de categoría solo propias y cero movimientos. Al cambiar de sesión se limpian los filtros previos | Superada en navegador local |
+| P109 | Responsive Listados | Viewports CSS 320, 390, 768, 1024 y 1440 px sin overflow horizontal; tarjetas y navegación inferior en móvil/tablet, tabla y sidebar en escritorio | Superada |
+| P110 | Regresión y configuración | `back/db.json` conserva 1 usuario, 4 categorías y 5 movimientos; no se cambió servidor, JWT, modelo, dependencias ni `pages.yml` | Superada |

@@ -15,8 +15,7 @@ Realizado: definición de idea, revisión del ZIP docente, documentación inicia
 - `http.mjs`, `environment.js` y los servicios de movimientos, categorías y auth están preparados.
 
 ## Pendiente
-- Conectar los filtros avanzados y el dashboard dinámico.
-- Continuar las fases 6 y 7 cuando el alumno lo apruebe.
+- Implementar el dashboard dinámico de la fase 7 cuando el alumno lo apruebe.
 - Preparar plantilla adicional y guía de defensa cuando estén disponibles.
 
 ## Fase 4 completada
@@ -62,4 +61,12 @@ Realizado: definición de idea, revisión del ZIP docente, documentación inicia
 - Un 401 en una petición autenticada elimina la sesión y devuelve a login. Los errores de credenciales se muestran en el formulario.
 - El nombre del usuario se presenta mediante su email, el único dato de identidad disponible en el modelo existente. No se modifica el modelo.
 - Pruebas locales de registro, login, validación, persistencia, logout, ruta privada, tokens inválidos/caducados e aislamiento entre dos usuarios superadas. Pruebas de API y CORS con Render también superadas; los datos ficticios temporales se eliminaron.
-- La interfaz publicada se probó con dos cuentas ficticias: A vio sus categorías y movimientos; B no vio los datos de A. La creación, edición, borrado, errores esperados y vistas responsive se comprobaron desde Pages. Las cuentas y registros temporales se eliminaron. Las fases 6 y 7 no se han iniciado.
+- La interfaz publicada se probó con dos cuentas ficticias: A vio sus categorías y movimientos; B no vio los datos de A. La creación, edición, borrado, errores esperados y vistas responsive se comprobaron desde Pages. Las cuentas y registros temporales se eliminaron. En ese cierre de fase 8, las fases 6 y 7 todavía no se habían iniciado.
+
+## Fase 6 — Listados y filtros (en dev)
+
+- El listado carga categorías y movimientos con la sesión autenticada, y combina búsqueda, tipo, categoría y fechas mediante parámetros de JSON Server.
+- Orden y paginación se ejecutan en el servidor con cinco resultados por página; el recuento completo viene de `X-Total-Count`.
+- El resumen se calcula con todas las coincidencias; el balance por categoría se muestra como ingresos menos gastos, según decisión aprobada.
+- El backend actual no necesitó cambios funcionales. Se ampliaron las pruebas de integración para ordenar, combinar filtros, paginar y comprobar aislamiento ante `userId` falsificado.
+- Pruebas locales de API, UI, aislamiento, errores y responsive superadas. Cambios pendientes de commit y publicación; la fase 7 no se ha iniciado.

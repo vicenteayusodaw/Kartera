@@ -8,6 +8,7 @@ import {
     mostrarUsuarioAutenticado
 } from "./paginas/autenticacion.mjs";
 import { configurarCategorias } from "./paginas/categorias.mjs";
+import { configurarListados } from "./paginas/listados.mjs";
 import { configurarMovimientos } from "./paginas/movimientos.mjs";
 import { obtenerUsuario } from "./servicios/auth.mjs";
 import {
@@ -25,6 +26,7 @@ function iniciarAplicacionPrivada(token, usuario) {
     mostrarUsuarioAutenticado(usuario);
     configurarMovimientos(token);
     configurarCategorias(token);
+    configurarListados(token);
     appCargar("inicio");
 }
 

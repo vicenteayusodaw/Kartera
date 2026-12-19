@@ -311,6 +311,104 @@ test("protege los datos por usuario y valida el origen CORS", async function(t) 
     );
     assert.deepEqual(await listaMovimientosAjena.json(), []);
 
+    const consultaConPropietarioFalso = await solicitar(
+        `/movimientos?userId=${usuario1.user.id}&_page=1&_limit=5`,
+        "GET",
+        usuario2.accessToken
+    );
+    assert.equal(consultaConPropietarioFalso.status, 200);
+    assert.deepEqual(
+        (await consultaConPropietarioFalso.json()).map(function(movimiento) {
+            return movimiento.id;
+        }),
+        [datosMovimiento.id]
+    );
+    assert.equal(consultaConPropietarioFalso.headers.get("x-total-count"), "1");
+
+    const movimientosFiltradosEsperados = [
+        {
+            concepto: "Almuerzo (ficticio) 1",
+            importe: 10,
+            tipo: "gasto",
+            fecha: "2026-12-03",
+            categoriaId: categoriaUsuario1.id
+        },
+        {
+            concepto: "Almuerzo (ficticio) 2",
+            importe: 20,
+            tipo: "gasto",
+            fecha: "2026-12-05",
+            categoriaId: categoriaUsuario1.id
+        },
+        {
+            concepto: "Almuerzo (ficticio) 3",
+            importe: 30,
+            tipo: "gasto",
+            fecha: "2026-12-08",
+            categoriaId: categoriaUsuario1.id
+        }
+    ];
+
+    for (const movimiento of movimientosFiltradosEsperados) {
+        const altaMovimientoListado = await solicitar(
+            "/movimientos",
+            "POST",
+            usuario1.accessToken,
+            movimiento
+        );
+        assert.equal(altaMovimientoListado.status, 201);
+    }
+
+    const parametrosListado = new URLSearchParams({
+        concepto_like: "Almuerzo \\(ficticio\\)",
+        tipo: "gasto",
+        categoriaId: String(categoriaUsuario1.id),
+        fecha_gte: "2026-12-01",
+        fecha_lte: "2026-12-31",
+        _sort: "fecha",
+        _order: "desc",
+        _page: "1",
+        _limit: "2"
+    });
+    const paginaListado = await solicitar(
+        `/movimientos?${parametrosListado}`,
+        "GET",
+        usuario1.accessToken
+    );
+    assert.equal(paginaListado.status, 200);
+    assert.equal(paginaListado.headers.get("x-total-count"), "3");
+    assert.deepEqual(
+        (await paginaListado.json()).map(function(movimiento) {
+            return movimiento.fecha;
+        }),
+        ["2026-12-08", "2026-12-05"]
+    );
+
+    const parametrosSegundaPagina = new URLSearchParams({
+        concepto_like: "Almuerzo \\(ficticio\\)",
+        tipo: "gasto",
+        categoriaId: String(categoriaUsuario1.id),
+        fecha_gte: "2026-12-01",
+        fecha_lte: "2026-12-31",
+        _sort: "fecha",
+        _order: "desc",
+        _page: "2",
+        _limit: "2"
+    });
+    const segundaPaginaListado = await solicitar(
+        `/movimientos?${parametrosSegundaPagina}`,
+        "GET",
+        usuario1.accessToken
+    );
+    assert.equal(segundaPaginaListado.status, 200);
+    assert.equal(segundaPaginaListado.headers.get("x-total-count"), "3");
+    assert.deepEqual(
+        (await segundaPaginaListado.json()).map(function(movimiento) {
+            return movimiento.fecha;
+        }),
+        ["2026-12-03"]
+    );
+
     const lecturaPropia = await solicitar(
         `/movimientos/${datosMovimiento.id}`,
         "GET",

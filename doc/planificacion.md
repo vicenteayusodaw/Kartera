@@ -20,8 +20,11 @@ En fase 3 debe decidirse y comprobarse la configuración JWT antes de exponer da
 ## Estado de fase 5
 La fase 5 está publicada en `main` y `dev` mediante el commit `da1e622`. El workflow de Pages terminó correctamente y se verificó el CRUD publicado de categorías con una cuenta ficticia temporal, que se eliminó al terminar. Las categorías se cargan desde la API, se validan, se crean, editan y eliminan cuando están libres. El selector de movimientos se sincroniza con los cambios.
 
+## Fase 6 — Listados y filtros
+En `dev`, el apartado Listados consulta movimientos y categorías autenticados. Búsqueda por concepto, tipo, categoría y fechas se combinan en parámetros de JSON Server; el servidor ordena y pagina con cinco resultados por página. El resumen calcula ingresos, gastos y balance neto sobre todas las coincidencias, y usa `X-Total-Count` para el total paginado. Se comprobó el aislamiento entre usuarios en el backend y en la interfaz local. Cambios aún sin commit ni push.
+
 ## Estado de preparación de despliegue
 Se mantiene el workflow de Pages. Render está activo; HTTPS, CORS desde Pages y el CRUD publicado se comprobaron en vivo. El servicio usa `PORT`, CORS y `JWT_SECRET`. Render Free no garantiza persistencia de `db.json`; solo se usan datos ficticios.
 
 ## Adelanto de fase 8
-Por aprobación del alumno, la interfaz de autenticación de la fase 8 se adelantó antes de las fases 6 y 7. El commit `43e1c32` se publicó en `dev` y se incorporó a `main` mediante avance rápido; Pages terminó correctamente la ejecución #4 de Actions. Se probaron desde la interfaz publicada registro, login, logout, persistencia, rutas privadas, CRUD, aislamiento y responsive. Las fases 6 y 7 siguen pendientes y no se han iniciado.
+Por aprobación del alumno, la interfaz de autenticación de la fase 8 se adelantó antes de las fases 6 y 7. El commit `43e1c32` se publicó en `dev` y se incorporó a `main` mediante avance rápido; Pages terminó correctamente la ejecución #4 de Actions. Se probaron desde la interfaz publicada registro, login, logout, persistencia, rutas privadas, CRUD, aislamiento y responsive. La fase 6 se implementa localmente en `dev`; la fase 7 (dashboard dinámico) sigue pendiente y no se ha iniciado.

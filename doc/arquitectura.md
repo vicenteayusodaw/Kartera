@@ -12,6 +12,9 @@ Aplicación cliente con API REST de demostración, sin backend propio.
 - `front/js/lib/http.mjs` gestiona métodos, JSON, token Bearer y errores HTTP/red.
 - Los errores HTTP conservan el estado; un 401 en una petición con token notifica a la aplicación para cerrar la sesión local.
 - `front/js/servicios/` separa auth, movimientos y categorías.
+- `front/js/paginas/listados.mjs` valida y combina filtros, renderiza el resumen y las filas responsive, y gestiona la paginación.
+- `front/js/servicios/movimientos.mjs` construye consultas filtradas; el listado paginado obtiene además el total de coincidencias.
+- `front/js/lib/http.mjs` conserva `get()` sin cambios y ofrece `getConMetadatos()` para leer `X-Total-Count`.
 - `front/js/servicios/auth.mjs` ofrece registro, login y lectura autenticada del perfil.
 - `front/js/paginas/movimientos.mjs` controla DOM, validación y operaciones de movimientos.
 - `front/js/paginas/categorias.mjs` controla DOM, validación y operaciones de categorías.
@@ -22,6 +25,8 @@ Aplicación cliente con API REST de demostración, sin backend propio.
 - `app.js` carga login/registro como páginas públicas y bloquea la carga visual de páginas privadas sin sesión validada. Esta guarda no reemplaza la autorización del servidor.
 - Después de crear, editar o borrar una categoría se dispara `kartera:categorias-cambiadas`; el módulo de movimientos recarga el selector para mantenerlo sincronizado.
 - Antes de borrar una categoría se consulta `/movimientos?categoriaId=<id>`. Si existen movimientos, el borrado se bloquea en la interfaz.
+- Listados envía concepto, tipo, categoría, fechas, orden y paginación como parámetros de URL. El servidor añade/sobrescribe `userId` desde el JWT antes de ejecutar los filtros.
+- El resumen de Listados consulta todas las filas que coinciden para calcular ingresos, gastos y balance; la tabla de resultados usa `_page`/`_limit`. Así se mantiene el total correcto sin agregar rutas nuevas al backend.
 - Los importes se almacenan positivos; sumar céntimos enteros y dividir entre 100 para presentar resultados evita errores de coma flotante. Usar formato EUR con dos decimales.
 - `back/server.js` compone CORS restringido, JSON Server, reescritura de rutas y JSON Server Auth. Añade el `userId` del token validado, limita consultas y operaciones a sus propios recursos, y bloquea rutas que expondrían la base completa.
 - `front/js/environment.js` elige el backend local en localhost y la URL HTTPS de Render fuera de localhost.

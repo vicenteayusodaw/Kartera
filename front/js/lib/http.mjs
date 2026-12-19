@@ -31,7 +31,7 @@ function leerRespuesta(respuesta) {
 //-------------------------------------------
 // Ejecutar una petición Fetch
 //-------------------------------------------
-function solicitar(metodo, url, datos, token) {
+function solicitar(metodo, url, datos, token, incluirMetadatos) {
     const opciones = {
         method: metodo,
         headers: crearCabeceras(datos, token)
@@ -63,7 +63,17 @@ function solicitar(metodo, url, datos, token) {
                     });
             }
 
-            return leerRespuesta(respuesta);
+            return Promise.resolve(leerRespuesta(respuesta))
+                .then(function(datosRespuesta) {
+                    if (!incluirMetadatos) {
+                        return datosRespuesta;
+                    }
+
+                    return {
+                        datos: datosRespuesta,
+                        total: respuesta.headers.get("X-Total-Count")
+                    };
+                });
         })
         .catch(function(error) {
             if (error instanceof TypeError) {
@@ -78,26 +88,33 @@ function solicitar(metodo, url, datos, token) {
 // Consultar datos
 //-------------------------------------------
 export function get(url, token) {
-    return solicitar("GET", url, undefined, token);
+    return solicitar("GET", url, undefined, token, false);
+}
+
+//-------------------------------------------
+// Consultar datos y conservar el total informado por el servidor
+//-------------------------------------------
+export function getConMetadatos(url, token) {
+    return solicitar("GET", url, undefined, token, true);
 }
 
 //-------------------------------------------
 // Crear datos
 //-------------------------------------------
 export function post(url, datos, token) {
-    return solicitar("POST", url, datos, token);
+    return solicitar("POST", url, datos, token, false);
 }
 
 //-------------------------------------------
 // Reemplazar datos
 //-------------------------------------------
 export function put(url, datos, token) {
-    return solicitar("PUT", url, datos, token);
+    return solicitar("PUT", url, datos, token, false);
 }
 
 //-------------------------------------------
 // Borrar datos
 //-------------------------------------------
 export function del(url, token) {
-    return solicitar("DELETE", url, undefined, token);
+    return solicitar("DELETE", url, undefined, token, false);
 }

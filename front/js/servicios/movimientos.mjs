@@ -1,5 +1,5 @@
 import { URL_BACKEND } from "../environment.js";
-import { del, get, post, put } from "../lib/http.mjs";
+import { del, get, getConMetadatos, post, put } from "../lib/http.mjs";
 
 const RECURSO = "movimientos";
 
@@ -18,6 +18,28 @@ function crearUrl(parametros) {
 //-------------------------------------------
 export function obtenerMovimientos(parametros = {}, token) {
     return get(crearUrl(parametros), token);
+}
+
+//-------------------------------------------
+// Obtener movimientos paginados y el total de coincidencias
+//-------------------------------------------
+export function obtenerMovimientosPaginados(parametros, token) {
+    return getConMetadatos(crearUrl(parametros), token)
+        .then(function(respuesta) {
+            const total = Number(respuesta.total);
+
+            if (!Array.isArray(respuesta.datos)
+                || respuesta.total === null
+                || !Number.isSafeInteger(total)
+                || total < 0) {
+                throw new Error("La API no informó correctamente el total de movimientos.");
+            }
+
+            return {
+                movimientos: respuesta.datos,
+                total
+            };
+        });
 }
 
 //-------------------------------------------
