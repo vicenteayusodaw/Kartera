@@ -27,4 +27,7 @@ Publicada en `dev` y `main` mediante `29e4ff3` (`feat(listados): implementar fil
 Se mantiene el workflow de Pages. Render está activo; HTTPS, CORS desde Pages y el CRUD publicado se comprobaron en vivo. El servicio usa `PORT`, CORS y `JWT_SECRET`. Render Free no garantiza persistencia de `db.json`; solo se usan datos ficticios.
 
 ## Adelanto de fase 8
-Por aprobación del alumno, la interfaz de autenticación de la fase 8 se adelantó antes de las fases 6 y 7. El commit `43e1c32` se publicó en `dev` y se incorporó a `main` mediante avance rápido; Pages terminó correctamente la ejecución #4 de Actions. Se probaron desde la interfaz publicada registro, login, logout, persistencia, rutas privadas, CRUD, aislamiento y responsive. La fase 6 también está publicada. La fase 7 (dashboard dinámico) sigue pendiente y no se ha iniciado.
+Por aprobación del alumno, la interfaz de autenticación de la fase 8 se adelantó antes de las fases 6 y 7. El commit `43e1c32` se publicó en `dev` y se incorporó a `main` mediante avance rápido; Pages terminó correctamente la ejecución #4 de Actions. Se probaron desde la interfaz publicada registro, login, logout, persistencia, rutas privadas, CRUD, aislamiento y responsive. La fase 6 también está publicada.
+
+## Fase 7 — Dashboard dinámico
+Implementada y comprobada en local en `dev` el 19/12/2026, sin commit ni publicación. Saldo, ingresos y gastos cubren el histórico completo; el gráfico comparativo cubre seis meses naturales, la distribución de gastos por categorías el mes actual y la lista los cinco movimientos más recientes. No se cambió backend, modelo, JWT, dependencias ni workflow. Los resultados detallados están en `doc/pruebas.md`. La fase 9 sigue pendiente y no se ha iniciado.

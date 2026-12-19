@@ -27,7 +27,7 @@ La fase 5 se volvió a comprobar en navegador local y contra la API activa de Re
 | P22 | Expiración | Token expirado | Consultar recurso | Denegación y retorno a login | No ejecutada | Pendiente |
 | P23 | Logout | Sesión iniciada | Cerrar y volver atrás | Token eliminado; interfaz vuelve a inicio público | No ejecutada | Pendiente |
 | P24 | Responsive | Interfaz disponible | Probar 375/768/1440 px | Menú y contenido utilizables | No ejecutada | Pendiente |
-| P25 | Dashboard | Datos conocidos | Añadir, editar y borrar; probar sin datos | Totales y barras correctos sin división por cero | No ejecutada | Pendiente |
+| P25 | Dashboard | Datos ficticios conocidos | Añadir, editar y borrar; probar sin datos | Totales históricos y barras correctos, sin división por cero | Pruebas locales documentadas en P117–P124 | Superada localmente |
 
 ## Comprobaciones de fase 2
 
@@ -194,3 +194,20 @@ Se probó la versión `29e4ff3` desde GitHub Pages contra Render usando únicame
 | P114 | Aislamiento publicado | A consultó 2 categorías y 8 movimientos propios. B solo recibió su categoría y cero movimientos; B solicitó además `userId=2` y siguió recibiendo cero movimientos | Superada desde Pages/Render |
 | P115 | Limpieza de pruebas publicadas | Se eliminaron los 8 movimientos y 2 categorías de A, la categoría de B y ambas cuentas. Todas las respuestas DELETE fueron HTTP 200; se cerró la sesión y se borraron las claves de sesión locales de prueba | Superada |
 | P116 | Caché y módulos versionados | Sin desactivar la caché del navegador, una pestaña nueva cargó el entry, Listados, el servicio de movimientos y `http.mjs` con `v=29e4ff3`; el registro ficticio abrió Listados, cargó categorías/movimientos (HTTP 200) y mostró estado vacío. Se eliminó la cuenta sin registros (HTTP 200) y se cerró sesión | Superada desde Pages |
+
+## Comprobaciones de fase 7 (19/12/2026)
+
+Pruebas realizadas en el navegador local contra una API local con una base efímera. Se usaron dos cuentas y categorías/movimientos ficticios; no se alteró `back/db.json`. La fecha se simuló en navegador para comprobar el cambio de mes.
+
+| ID | Prueba | Resultado observado | Estado |
+|---|---|---|---|
+| P117 | Cuenta nueva y estados vacíos | La cuenta B mostró saldo, ingresos y gastos históricos de 0,00 €, seis meses con importes cero y mensajes de ausencia de movimientos/gastos; no se generaron valores `NaN` | Superada localmente |
+| P118 | Totales de todo el histórico | Con datos de 2024, junio, julio, noviembre y diciembre de 2026, ingresos = 1.507,28 €, gastos = 32,02 € y saldo = 1.475,26 €. El ingreso de 2024 y el gasto de junio cuentan aunque sean anteriores a la gráfica de seis meses | Superada localmente |
+| P119 | Periodos de las gráficas y último movimiento | En diciembre, la gráfica incluyó julio–diciembre y excluyó junio y 2024; mostró los importes mensuales esperados. La distribución solo sumó el gasto de diciembre. La lista se ordenó por fecha y limitó a cinco; incluyó junio y excluyó el movimiento antiguo de 2024 | Superada localmente |
+| P120 | Cambio de mes | Con el reloj del navegador en 01/01/2027, los totales históricos siguieron en 1.507,28 €, 32,02 € y 1.475,26 €. La gráfica cambió a agosto–enero y la distribución de enero quedó vacía | Superada localmente |
+| P121 | Alta, edición y borrado | Alta de 50,25 € actualizó Inicio inmediatamente (saldo 1.425,01 €, gastos 82,27 €); edición a 51,26 € mostró saldo 1.424,00 € y gastos 83,28 €; borrado restauró saldo 1.475,26 € y gastos 32,02 € sin recargar manualmente el navegador | Superada localmente |
+| P122 | Céntimos y saldo negativo | La suma de importes con céntimos produjo 1.507,28 € y 32,02 €. Un gasto adicional de 2.000,00 € mostró saldo negativo de -524,74 €; una prueba de 0,10 € se presentó exactamente como 0,10 € | Superada localmente |
+| P123 | Categorías y cambio de cuenta | Renombrar la categoría actualizó su nombre en la gráfica y en los movimientos. Logout eliminó `karteraToken`; la cuenta B no vio datos de A y conservó ceros. Volver a A recuperó sus propios datos | Superada localmente |
+| P124 | Errores HTTP, conexión y responsive | HTTP 503 mostró el mensaje de API y guiones en vez de cifras antiguas; fallo de red mostró «No se pudo conectar con la API». En anchos CSS 320, 390, 768, 1024 y 1440 px no hubo overflow; navegación inferior en móvil/tablet y menú lateral/tabla en escritorio | Superada localmente |
+| P125 | Regresión, caché y limpieza | `npm test` en `back/`: 2/2; `node --check` de los módulos cambiados y `git diff --check` correctos. Tras recargar, el entry, CSS, cargador, fragmentos y módulos usan la versión `fase7-dashboard-1`. La API usó una base temporal, eliminada al terminar; `db.json` original permaneció intacto | Superada localmente |
+| P126 | Respuesta retrasada al cambiar de cuenta | Se retuvo la respuesta de movimientos de A; al iniciar sesión en B, el dashboard mostró 222,22 € y el movimiento de B. Tras liberar la respuesta antigua, se mantuvieron el saldo, la actividad reciente y la identidad de B; no apareció ningún dato de A. Se cerró sesión y se eliminó la base efímera de ambas cuentas | Superada localmente |

@@ -2,7 +2,7 @@
 
 Realizado: definición de idea, revisión del ZIP docente, documentación inicial, interfaz Mobile First de fase 2, configuración de GitHub Pages, preparación de `dev` desde `main`, API REST de fase 3 y servicios Fetch preparados.
 
-`main`, `dev`, `origin/main` y `origin/dev` están alineadas e incluyen `29e4ff3` y el arreglo de caché `79d2913`. GitHub Pages ejecutó correctamente Actions #6 y #8; Listados, la carga coherente de módulos y el aislamiento se comprobaron desde la web publicada. Render está activo en `https://kartera-api.onrender.com`. Se mantuvieron intactos la configuración JWT, las dependencias, el modelo y `pages.yml`; `db.json` conserva los datos ficticios originales.
+Las referencias `main`, `dev`, `origin/main` y `origin/dev` siguen en `d330183`, que incluye el arreglo de caché `79d2913`; la rama activa es `dev` y contiene cambios locales de fase 7 aún sin commit. GitHub Pages ejecutó correctamente Actions #6 y #8; Listados, la carga coherente de módulos y el aislamiento se comprobaron desde la web publicada. Render está activo en `https://kartera-api.onrender.com`. La implementación local de fase 7 no se ha publicado. Se mantienen intactos la configuración JWT, las dependencias, el modelo, `pages.yml` y `db.json`.
 
 ## Fase 3 completada
 
@@ -15,7 +15,7 @@ Realizado: definición de idea, revisión del ZIP docente, documentación inicia
 - `http.mjs`, `environment.js` y los servicios de movimientos, categorías y auth están preparados.
 
 ## Pendiente
-- Implementar el dashboard dinámico de la fase 7 cuando el alumno lo apruebe.
+- Iniciar la fase 9 solo cuando el alumno lo apruebe.
 - Preparar plantilla adicional y guía de defensa cuando estén disponibles.
 
 ## Fase 4 completada
@@ -69,4 +69,14 @@ Realizado: definición de idea, revisión del ZIP docente, documentación inicia
 - Orden y paginación se ejecutan en el servidor con cinco resultados por página; el recuento completo viene de `X-Total-Count`.
 - El resumen se calcula con todas las coincidencias; el balance por categoría se muestra como ingresos menos gastos, según decisión aprobada.
 - El backend actual no necesitó cambios funcionales. Se ampliaron las pruebas de integración para ordenar, combinar filtros, paginar y comprobar aislamiento ante `userId` falsificado.
-- Pruebas locales y publicadas de API, UI, aislamiento, errores y responsive superadas. La fase 6 está publicada; la fase 7 no se ha iniciado.
+- Pruebas locales y publicadas de API, UI, aislamiento, errores y responsive superadas. La fase 6 está publicada. En el momento de ese cierre, la fase 7 aún no se había iniciado.
+
+## Fase 7 completada localmente (19/12/2026)
+
+- Inicio reemplaza los datos económicos de muestra por datos de la API autenticada.
+- Saldo disponible, ingresos y gastos suman todo el histórico del usuario. La tarjeta explicita «Histórico completo» y no se reinicia al cambiar de mes.
+- La gráfica comparativa muestra los seis meses naturales más recientes; la distribución agrupa gastos del mes actual; la actividad muestra los cinco movimientos más recientes.
+- Los importes se acumulan en céntimos enteros. Las cuentas nuevas muestran 0,00 € y las pérdidas conservan el signo negativo.
+- Los eventos posteriores al CRUD actualizan el dashboard; logout y cambio de token invalidan el estado anterior.
+- Pruebas locales con base efímera y dos cuentas ficticias; no se modificó `back/db.json`. Resultados y cifras exactas en `doc/pruebas.md`.
+- El trabajo sigue solo en `dev`, sin commit, push ni merge. No se inició fase 9.

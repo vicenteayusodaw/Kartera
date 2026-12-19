@@ -2,14 +2,18 @@ import {
     appCargar,
     configurarNavegacion,
     establecerSesionActiva
-} from "./app.js";
+} from "./app.js?v=fase7-dashboard-1";
 import {
     configurarAutenticacion,
     mostrarUsuarioAutenticado
 } from "./paginas/autenticacion.mjs";
 import { configurarCategorias } from "./paginas/categorias.mjs";
+import {
+    configurarInicio,
+    limpiarDashboard
+} from "./paginas/inicio.mjs?v=fase7-dashboard-1";
 import { configurarListados } from "./paginas/listados.mjs?v=29e4ff3";
-import { configurarMovimientos } from "./paginas/movimientos.mjs";
+import { configurarMovimientos } from "./paginas/movimientos.mjs?v=fase7-dashboard-1";
 import { obtenerUsuario } from "./servicios/auth.mjs";
 import {
     actualizarUsuarioSesion,
@@ -24,6 +28,7 @@ import {
 function iniciarAplicacionPrivada(token, usuario) {
     establecerSesionActiva(true);
     mostrarUsuarioAutenticado(usuario);
+    configurarInicio(token);
     configurarMovimientos(token);
     configurarCategorias(token);
     configurarListados(token);
@@ -54,6 +59,7 @@ $(function() {
     configurarAutenticacion({
         alIniciarSesion: iniciarAplicacionPrivada,
         alCerrarSesion: function() {
+            limpiarDashboard();
             establecerSesionActiva(false);
             appCargar("login");
         }
@@ -67,6 +73,7 @@ $(function() {
             }
 
             limpiarSesion();
+            limpiarDashboard();
             establecerSesionActiva(false);
             mostrarLoginConAviso(
                 "La sesión ha caducado o no es válida. Inicia sesión de nuevo."
@@ -77,6 +84,7 @@ $(function() {
     const usuarioSesion = obtenerUsuarioSesion();
 
     if (!token || !usuarioSesion) {
+        limpiarDashboard();
         limpiarSesion();
         establecerSesionActiva(false);
         appCargar("login");

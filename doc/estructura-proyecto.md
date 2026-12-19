@@ -30,6 +30,7 @@ kartera/
 │   │   ├── paginas/
 │   │   │   ├── categorias.mjs
 │   │   │   ├── autenticacion.mjs
+│   │   │   ├── inicio.mjs
 │   │   │   ├── listados.mjs
 │   │   │   └── movimientos.mjs
 │   │   └── servicios/
@@ -46,4 +47,4 @@ kartera/
 │       └── registro.html
 └── doc/
 ```
-La fase 2 creó `front/` con interfaz estática. La fase 3 añadió `back/`, el modelo de datos, permisos JWT y los módulos Fetch separados. La fase 4 añadió el módulo de página de movimientos. La fase 5 añadió el módulo de categorías y la sincronización del selector. La preparación de despliegue añadió el aislamiento de datos, CORS y la entrada del servidor. La fase 8, adelantada, añadió login, registro, gestión visual de sesión y protección de navegación. La fase 6 conecta Listados a los servicios existentes mediante filtros, orden y paginación por URL.
+La fase 2 creó `front/` con interfaz estática. La fase 3 añadió `back/`, el modelo de datos, permisos JWT y los módulos Fetch separados. La fase 4 añadió el módulo de página de movimientos. La fase 5 añadió el módulo de categorías y la sincronización del selector. La preparación de despliegue añadió el aislamiento de datos, CORS y la entrada del servidor. La fase 8, adelantada, añadió login, registro, gestión visual de sesión y protección de navegación. La fase 6 conecta Listados a los servicios existentes mediante filtros, orden y paginación por URL. La fase 7 añade `inicio.mjs` para el dashboard real.

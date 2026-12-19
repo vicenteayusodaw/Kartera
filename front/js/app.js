@@ -60,7 +60,7 @@ export function appCargar(nombre) {
     }
 
     $workspace.attr("aria-busy", "true").addClass("estado-cargando");
-    $workspace.load(`paginas/${pagina}.html`, function(_respuesta, estado) {
+    $workspace.load(`paginas/${pagina}.html?v=fase7-dashboard-1`, function(_respuesta, estado) {
         $workspace.removeAttr("aria-busy").removeClass("estado-cargando");
 
         if (estado === "error") {

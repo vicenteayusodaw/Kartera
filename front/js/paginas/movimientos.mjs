@@ -435,6 +435,7 @@ function guardarMovimiento(token) {
 
     peticion
         .then(function() {
+            $(document).trigger("kartera:movimientos-cambiados");
             return actualizarListaSiVisible(token);
         })
         .then(function() {
@@ -533,6 +534,7 @@ function eliminarMovimientoConfirmado(id, token) {
 
     eliminarMovimiento(id, token)
         .then(function() {
+            $(document).trigger("kartera:movimientos-cambiados");
             return cargarMovimientos(token);
         })
         .catch(function(error) {
