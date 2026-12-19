@@ -8,7 +8,7 @@ import {
     mostrarUsuarioAutenticado
 } from "./paginas/autenticacion.mjs";
 import { configurarCategorias } from "./paginas/categorias.mjs";
-import { configurarListados } from "./paginas/listados.mjs";
+import { configurarListados } from "./paginas/listados.mjs?v=29e4ff3";
 import { configurarMovimientos } from "./paginas/movimientos.mjs";
 import { obtenerUsuario } from "./servicios/auth.mjs";
 import {

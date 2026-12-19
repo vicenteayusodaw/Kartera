@@ -1,5 +1,11 @@
 import { URL_BACKEND } from "../environment.js";
-import { del, get, getConMetadatos, post, put } from "../lib/http.mjs";
+import {
+    del,
+    get,
+    getConMetadatos,
+    post,
+    put
+} from "../lib/http.mjs?v=29e4ff3";
 
 const RECURSO = "movimientos";
 

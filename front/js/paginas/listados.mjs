@@ -3,7 +3,7 @@ import { obtenerCategorias } from "../servicios/categorias.mjs";
 import {
     obtenerMovimientos,
     obtenerMovimientosPaginados
-} from "../servicios/movimientos.mjs";
+} from "../servicios/movimientos.mjs?v=29e4ff3";
 
 let tokenSesion = null;
 let categoriasCache = [];

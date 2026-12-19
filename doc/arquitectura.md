@@ -15,6 +15,7 @@ Aplicación cliente con API REST de demostración, sin backend propio.
 - `front/js/paginas/listados.mjs` valida y combina filtros, renderiza el resumen y las filas responsive, y gestiona la paginación.
 - `front/js/servicios/movimientos.mjs` construye consultas filtradas; el listado paginado obtiene además el total de coincidencias.
 - `front/js/lib/http.mjs` conserva `get()` sin cambios y ofrece `getConMetadatos()` para leer `X-Total-Count`.
+- La entrada y los módulos modificados de Listados usan una versión de URL para evitar que la caché de Pages mezcle exports de versiones distintas.
 - `front/js/servicios/auth.mjs` ofrece registro, login y lectura autenticada del perfil.
 - `front/js/paginas/movimientos.mjs` controla DOM, validación y operaciones de movimientos.
 - `front/js/paginas/categorias.mjs` controla DOM, validación y operaciones de categorías.
