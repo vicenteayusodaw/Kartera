@@ -1,5 +1,9 @@
-import { obtenerCategorias } from "../servicios/categorias.mjs";
-import { obtenerMovimientos } from "../servicios/movimientos.mjs?v=29e4ff3";
+import {
+    obtenerCategorias
+} from "../servicios/categorias.mjs?v=fase9-auditoria";
+import {
+    obtenerMovimientos
+} from "../servicios/movimientos.mjs?v=fase9-auditoria";
 
 let tokenActivo = null;
 let numeroSolicitud = 0;

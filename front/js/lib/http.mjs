@@ -56,7 +56,10 @@ function solicitar(metodo, url, datos, token, incluirMetadatos) {
                         errorHttp.status = respuesta.status;
 
                         if (respuesta.status === 401 && token) {
-                            $(document).trigger("kartera:sesion-expirada");
+                            $(document).trigger(
+                                "kartera:sesion-expirada",
+                                [token]
+                            );
                         }
 
                         throw errorHttp;

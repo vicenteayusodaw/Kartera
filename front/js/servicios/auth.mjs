@@ -1,5 +1,5 @@
 import { URL_BACKEND } from "../environment.js";
-import { get, post } from "../lib/http.mjs";
+import { get, post } from "../lib/http.mjs?v=fase9-auditoria";
 
 //-------------------------------------------
 // Registrar una cuenta

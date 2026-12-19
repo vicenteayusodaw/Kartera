@@ -3,10 +3,14 @@ import {
     crearCategoria,
     eliminarCategoria,
     obtenerCategorias
-} from "../servicios/categorias.mjs";
-import { obtenerMovimientos } from "../servicios/movimientos.mjs";
+} from "../servicios/categorias.mjs?v=fase9-auditoria";
+import {
+    obtenerMovimientos
+} from "../servicios/movimientos.mjs?v=fase9-auditoria";
 
 let categoriasCache = [];
+let tokenSesion = null;
+let numeroSolicitudCategorias = 0;
 
 //-------------------------------------------
 // Crear un botón de acción seguro
@@ -114,7 +118,7 @@ function renderizarCategorias(categorias) {
 function cargarCategorias(token) {
     const $estado = $("#estadoCategorias");
 
-    if (!$estado.length) {
+    if (!$estado.length || token !== tokenSesion) {
         return Promise.resolve();
     }
 
@@ -126,6 +130,8 @@ function cargarCategorias(token) {
         return Promise.resolve();
     }
 
+    const solicitud = ++numeroSolicitudCategorias;
+
     $estado
         .removeClass("d-none estado-vacio alert alert-danger")
         .addClass("estado-vacio")
@@ -136,10 +142,22 @@ function cargarCategorias(token) {
 
     return obtenerCategorias({}, token)
         .then(function(categorias) {
+            if (token !== tokenSesion
+                || solicitud !== numeroSolicitudCategorias
+                || !$estado[0].isConnected) {
+                return;
+            }
+
             categoriasCache = categorias;
             renderizarCategorias(categorias);
         })
         .catch(function(error) {
+            if (token !== tokenSesion
+                || solicitud !== numeroSolicitudCategorias
+                || !$estado[0].isConnected) {
+                return;
+            }
+
             mostrarEstadoCategorias(
                 error.message || "No se pudieron cargar las categorías.",
                 "error"
@@ -255,7 +273,7 @@ function guardarCategoria(token) {
         return;
     }
 
-    if (!token) {
+    if (!token || token !== tokenSesion) {
         mostrarEstadoFormulario(
             "Tu sesión no está disponible. Inicia sesión para gestionar categorías.",
             "danger"
@@ -273,9 +291,17 @@ function guardarCategoria(token) {
 
     peticion
         .then(function() {
+            if (token !== tokenSesion) {
+                return;
+            }
+
             return actualizarListaSiVisible(token);
         })
         .then(function() {
+            if (token !== tokenSesion) {
+                return;
+            }
+
             $(document).trigger("kartera:categorias-cambiadas");
             const modal = window.bootstrap.Modal.getInstance(
                 document.getElementById("modalCategoria")
@@ -286,12 +312,20 @@ function guardarCategoria(token) {
             }
         })
         .catch(function(error) {
+            if (token !== tokenSesion) {
+                return;
+            }
+
             mostrarEstadoFormulario(
                 error.message || "No se pudo guardar la categoría.",
                 "danger"
             );
         })
         .finally(function() {
+            if (token !== tokenSesion) {
+                return;
+            }
+
             $boton.prop("disabled", false).text(
                 id ? "Guardar cambios" : "Guardar categoría"
             );
@@ -368,6 +402,10 @@ function eliminarCategoriaConfirmado(id, token) {
 
     obtenerMovimientos({ categoriaId: id }, token)
         .then(function(movimientos) {
+            if (token !== tokenSesion) {
+                return;
+            }
+
             if (movimientos.length > 0) {
                 mostrarEstadoCategorias(
                     "Esta categoría tiene movimientos asociados y no se puede eliminar.",
@@ -384,13 +422,25 @@ function eliminarCategoriaConfirmado(id, token) {
 
             return eliminarCategoria(id, token)
                 .then(function() {
+                    if (token !== tokenSesion) {
+                        return;
+                    }
+
                     return cargarCategorias(token);
                 })
                 .then(function() {
+                    if (token !== tokenSesion) {
+                        return;
+                    }
+
                     $(document).trigger("kartera:categorias-cambiadas");
                 });
         })
         .catch(function(error) {
+            if (token !== tokenSesion) {
+                return;
+            }
+
             mostrarEstadoCategorias(
                 error.message || "No se pudo comprobar la categoría.",
                 "error"
@@ -428,6 +478,12 @@ function configurarVistaCategorias(token) {
 // Iniciar el módulo de categorías
 //-------------------------------------------
 export function configurarCategorias(token) {
+    if (tokenSesion !== token) {
+        numeroSolicitudCategorias += 1;
+        categoriasCache = [];
+        tokenSesion = token;
+    }
+
     configurarFormularioCategoria(token);
     configurarModalCategoria();
 
@@ -438,4 +494,26 @@ export function configurarCategorias(token) {
                 configurarVistaCategorias(token);
             }
         });
+}
+
+//-------------------------------------------
+// Limpiar los datos al cerrar sesión
+//-------------------------------------------
+export function limpiarCategorias() {
+    numeroSolicitudCategorias += 1;
+    categoriasCache = [];
+    tokenSesion = null;
+    $(document).off(".categorias");
+    $("#formCategoria").off(".categorias");
+    $("#modalCategoria").off(".categorias");
+
+    if ($("#formCategoria").length) {
+        $("#formCategoria")[0].reset();
+        $("#idCategoria").val("");
+        $("#mensajeCategoria").addClass("d-none").text("");
+    }
+
+    $("#guardarCategoria")
+        .prop("disabled", false)
+        .text("Guardar categoría");
 }

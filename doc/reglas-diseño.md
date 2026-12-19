@@ -9,7 +9,7 @@ El profesor ha recomendado priorizar el uso desde teléfonos móviles. Mobile Fi
 
 ## Pantallas Mobile First
 - Inicio: saldo, ingresos, gastos, gráfica de ingresos frente a gastos, distribución por categoría y últimos movimientos.
-- Movimientos: tarjetas compactas en móvil; tabla clara en escritorio. Búsqueda, orden, acciones y paginador se añadirán en fases posteriores.
+- Movimientos: tarjetas compactas en móvil; tabla clara en escritorio. Incluye orden ascendente/descendente, acciones CRUD y paginación; la búsqueda dentro de esta pantalla no forma parte del requisito aprobado.
 - Listados: filtros combinables, resumen de importes y resultados paginados.
 - Más: acceso a Categorías y Cerrar sesión. La sesión visual se adelantó a fase 8.
 - Categorías: tarjetas en móvil y tabla en escritorio.

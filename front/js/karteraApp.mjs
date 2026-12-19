@@ -2,19 +2,33 @@ import {
     appCargar,
     configurarNavegacion,
     establecerSesionActiva
-} from "./app.js?v=fase7-dashboard-1";
+} from "./app.js?v=fase9-auditoria";
 import {
     configurarAutenticacion,
+    limpiarUsuarioAutenticado,
     mostrarUsuarioAutenticado
-} from "./paginas/autenticacion.mjs";
-import { configurarCategorias } from "./paginas/categorias.mjs";
+} from "./paginas/autenticacion.mjs?v=fase9-auditoria";
+import {
+    configurarCategorias,
+    limpiarCategorias
+} from "./paginas/categorias.mjs?v=fase9-auditoria";
 import {
     configurarInicio,
     limpiarDashboard
-} from "./paginas/inicio.mjs?v=fase7-dashboard-1";
-import { configurarListados } from "./paginas/listados.mjs?v=29e4ff3";
-import { configurarMovimientos } from "./paginas/movimientos.mjs?v=fase7-dashboard-1";
-import { obtenerUsuario } from "./servicios/auth.mjs";
+} from "./paginas/inicio.mjs?v=fase9-auditoria";
+import {
+    configurarListados,
+    limpiarListados
+} from "./paginas/listados.mjs?v=fase9-auditoria";
+import {
+    configurarListadosCategorias,
+    limpiarListadosCategorias
+} from "./paginas/listadosCategorias.mjs?v=fase9-auditoria";
+import {
+    configurarMovimientos,
+    limpiarMovimientos
+} from "./paginas/movimientos.mjs?v=fase9-auditoria";
+import { obtenerUsuario } from "./servicios/auth.mjs?v=fase9-auditoria";
 import {
     actualizarUsuarioSesion,
     limpiarSesion,
@@ -32,7 +46,20 @@ function iniciarAplicacionPrivada(token, usuario) {
     configurarMovimientos(token);
     configurarCategorias(token);
     configurarListados(token);
+    configurarListadosCategorias(token);
     appCargar("inicio");
+}
+
+//-------------------------------------------
+// Vaciar los datos privados de la sesión anterior
+//-------------------------------------------
+function limpiarDatosPrivados() {
+    limpiarDashboard();
+    limpiarMovimientos();
+    limpiarCategorias();
+    limpiarListados();
+    limpiarListadosCategorias();
+    limpiarUsuarioAutenticado();
 }
 
 //-------------------------------------------
@@ -59,7 +86,7 @@ $(function() {
     configurarAutenticacion({
         alIniciarSesion: iniciarAplicacionPrivada,
         alCerrarSesion: function() {
-            limpiarDashboard();
+            limpiarDatosPrivados();
             establecerSesionActiva(false);
             appCargar("login");
         }
@@ -67,13 +94,13 @@ $(function() {
 
     $(document)
         .off("kartera:sesion-expirada.karteraApp")
-        .on("kartera:sesion-expirada.karteraApp", function() {
-            if (!obtenerTokenSesion()) {
+        .on("kartera:sesion-expirada.karteraApp", function(_evento, tokenExpirado) {
+            if (!tokenExpirado || obtenerTokenSesion() !== tokenExpirado) {
                 return;
             }
 
             limpiarSesion();
-            limpiarDashboard();
+            limpiarDatosPrivados();
             establecerSesionActiva(false);
             mostrarLoginConAviso(
                 "La sesión ha caducado o no es válida. Inicia sesión de nuevo."
@@ -93,16 +120,25 @@ $(function() {
 
     obtenerUsuario(usuarioSesion.id, token)
         .then(function(usuario) {
+            if (obtenerTokenSesion() !== token) {
+                return;
+            }
+
             const identidad = actualizarUsuarioSesion(usuario);
             iniciarAplicacionPrivada(token, identidad);
         })
         .catch(function(error) {
+            if (obtenerTokenSesion() !== token) {
+                return;
+            }
+
             if (error.status === 401) {
                 return;
             }
 
             if (error.status === 403 || error.status === 404) {
                 limpiarSesion();
+                limpiarDatosPrivados();
                 establecerSesionActiva(false);
                 mostrarLoginConAviso(
                     "La sesión guardada ya no es válida. Inicia sesión de nuevo."

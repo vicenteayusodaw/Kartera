@@ -1,9 +1,16 @@
 import { TAMANO_PAGINA } from "../environment.js";
-import { obtenerCategorias } from "../servicios/categorias.mjs";
+import {
+    crearFilaMovimientoListado,
+    crearTarjetaMovimientoListado
+} from "../componentes/movimientoListado.mjs";
+import {
+    cargarSelectorCategorias,
+    limpiarSelectorCategorias
+} from "../componentes/selectorCategorias.mjs";
 import {
     obtenerMovimientos,
     obtenerMovimientosPaginados
-} from "../servicios/movimientos.mjs?v=29e4ff3";
+} from "../servicios/movimientos.mjs?v=fase9-auditoria";
 
 let tokenSesion = null;
 let categoriasCache = [];
@@ -11,31 +18,6 @@ let filtrosAplicados = {};
 let paginaActual = 1;
 let totalResultados = 0;
 let numeroSolicitud = 0;
-
-//-------------------------------------------
-// Formatear importes como euros
-//-------------------------------------------
-function formatearMoneda(importe) {
-    return new Intl.NumberFormat("es-ES", {
-        style: "currency",
-        currency: "EUR",
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-    }).format(importe);
-}
-
-//-------------------------------------------
-// Formatear fechas ISO para la lista
-//-------------------------------------------
-function formatearFecha(fecha) {
-    const partes = fecha.split("-");
-
-    if (partes.length !== 3) {
-        return fecha;
-    }
-
-    return `${partes[2]}/${partes[1]}/${partes[0]}`;
-}
 
 //-------------------------------------------
 // Escapar caracteres especiales para buscar texto literal en _like
@@ -101,60 +83,15 @@ function obtenerNombreCategoria(categoriaId) {
 }
 
 //-------------------------------------------
-// Crear una tarjeta móvil de movimiento
+// Formatear importes como euros
 //-------------------------------------------
-function crearTarjetaMovimiento(movimiento) {
-    const tipo = movimiento.tipo === "ingreso" ? "Ingreso" : "Gasto";
-    const importe = movimiento.tipo === "ingreso"
-        ? movimiento.importe
-        : -movimiento.importe;
-    const $icono = $("<span>")
-        .addClass("movimiento__icono")
-        .text(movimiento.concepto.charAt(0).toUpperCase());
-    const $datos = $("<span>").append(
-        $("<span>").addClass("movimiento__nombre").text(movimiento.concepto),
-        $("<span>")
-            .addClass("movimiento__meta")
-            .text(`${tipo} · ${obtenerNombreCategoria(movimiento.categoriaId)} · ${formatearFecha(movimiento.fecha)}`)
-    );
-    const $importe = $("<strong>")
-        .addClass("movimiento__importe")
-        .text(formatearMoneda(importe));
-
-    if (movimiento.tipo === "ingreso") {
-        $importe.addClass("movimiento__importe--ingreso");
-    } else {
-        $icono.addClass("movimiento__icono--gasto");
-    }
-
-    return $("<div>")
-        .addClass("movimiento")
-        .append($icono, $datos, $importe);
-}
-
-//-------------------------------------------
-// Crear una fila de escritorio de movimiento
-//-------------------------------------------
-function crearFilaMovimiento(movimiento) {
-    const tipo = movimiento.tipo === "ingreso" ? "Ingreso" : "Gasto";
-    const importe = movimiento.tipo === "ingreso"
-        ? movimiento.importe
-        : -movimiento.importe;
-    const $importe = $("<td>")
-        .addClass("text-end")
-        .text(formatearMoneda(importe));
-
-    if (movimiento.tipo === "ingreso") {
-        $importe.addClass("text-success");
-    }
-
-    return $("<tr>").append(
-        $("<td>").text(movimiento.concepto),
-        $("<td>").text(tipo),
-        $("<td>").text(obtenerNombreCategoria(movimiento.categoriaId)),
-        $("<td>").text(formatearFecha(movimiento.fecha)),
-        $importe
-    );
+function formatearMoneda(importe) {
+    return new Intl.NumberFormat("es-ES", {
+        style: "currency",
+        currency: "EUR",
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    }).format(importe);
 }
 
 //-------------------------------------------
@@ -213,8 +150,11 @@ function renderizarMovimientos(movimientos) {
     const $tabla = $("#tablaMovimientosListado").empty();
 
     movimientos.forEach(function(movimiento) {
-        $listaMovil.append(crearTarjetaMovimiento(movimiento));
-        $tabla.append(crearFilaMovimiento(movimiento));
+        const categoria = obtenerNombreCategoria(movimiento.categoriaId);
+        $listaMovil.append(
+            crearTarjetaMovimientoListado(movimiento, categoria)
+        );
+        $tabla.append(crearFilaMovimientoListado(movimiento, categoria));
     });
 
     actualizarPaginacion();
@@ -300,19 +240,24 @@ function cargarMovimientosListado() {
 // Cargar solo las categorías de la sesión actual
 //-------------------------------------------
 function cargarCategoriasListado() {
-    return obtenerCategorias({}, tokenSesion)
-        .then(function(categorias) {
-            categoriasCache = categorias;
-            const $categoria = $("#categoriaListado");
-            $categoria.empty().append(
-                $("<option>", { value: "" }).text("Todas las categorías")
-            );
+    const token = tokenSesion;
+    const formulario = $("#formFiltrosListado")[0];
 
-            categorias.forEach(function(categoria) {
-                $categoria.append(
-                    $("<option>", { value: categoria.id }).text(categoria.nombre)
-                );
-            });
+    if (!formulario || !token) {
+        return Promise.resolve();
+    }
+
+    return cargarSelectorCategorias(
+        "#categoriaListado",
+        token,
+        "Todas las categorías"
+    )
+        .then(function(categorias) {
+            if (token !== tokenSesion || !formulario.isConnected) {
+                return;
+            }
+
+            categoriasCache = categorias;
         });
 }
 
@@ -399,6 +344,13 @@ function configurarPaginacion() {
 // Inicializar la vista de listados tras cargar su fragmento
 //-------------------------------------------
 function iniciarVistaListados() {
+    const formulario = $("#formFiltrosListado")[0];
+    const token = tokenSesion;
+
+    if (!formulario || !token) {
+        return;
+    }
+
     $("#formFiltrosListado")
         .off("submit.listados")
         .on("submit.listados", aplicarFiltros);
@@ -409,7 +361,7 @@ function iniciarVistaListados() {
     Promise.resolve()
         .then(cargarCategoriasListado)
         .then(function() {
-            if (!$("#formFiltrosListado").length) {
+            if (token !== tokenSesion || !formulario.isConnected) {
                 return;
             }
 
@@ -422,6 +374,10 @@ function iniciarVistaListados() {
             return cargarMovimientosListado();
         })
         .catch(function(error) {
+            if (token !== tokenSesion || !formulario.isConnected) {
+                return;
+            }
+
             mostrarEstado(
                 error.message || "No se pudieron cargar las categorías.",
                 "error"
@@ -452,4 +408,22 @@ export function configurarListados(token) {
                 iniciarVistaListados();
             }
         });
+}
+
+//-------------------------------------------
+// Limpiar los datos al cerrar sesión
+//-------------------------------------------
+export function limpiarListados() {
+    numeroSolicitud += 1;
+    tokenSesion = null;
+    categoriasCache = [];
+    filtrosAplicados = {};
+    paginaActual = 1;
+    totalResultados = 0;
+    $(document).off(".listados");
+    $("#formFiltrosListado").off(".listados");
+    limpiarSelectorCategorias(
+        "#categoriaListado",
+        "Todas las categorías"
+    );
 }

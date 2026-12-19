@@ -1,0 +1,101 @@
+<section class="pagina pagina-listados">
+    <header class="cabecera-pagina">
+        <div>
+            <span class="cabecera-pagina__eyebrow">Análisis</span>
+            <h2 class="cabecera-pagina__titulo">Listados por categoría</h2>
+            <p class="cabecera-pagina__subtitulo">
+                Clasifica tus movimientos dentro de cada categoría.
+            </p>
+        </div>
+    </header>
+
+    <nav class="d-flex flex-wrap gap-2 mb-3" aria-label="Listados por criterio">
+        <a class="btn btn-outline-secondary" href="#listados"
+           data-pagina="listados">Por fecha</a>
+        <a class="btn btn-kartera" href="#listados-categorias"
+           data-pagina="listados-categorias" aria-current="page">
+            Por categoría
+        </a>
+    </nav>
+
+    <section class="tarjeta mb-3" aria-labelledby="tituloFiltroCategoria">
+        <h3 id="tituloFiltroCategoria" class="tarjeta__titulo">
+            Filtrar por categoría
+        </h3>
+        <div class="row g-3">
+            <div class="col-12 col-md-6">
+                <label for="categoriaPorListado" class="form-label">Categoría</label>
+                <select id="categoriaPorListado" class="form-select"
+                        aria-busy="true">
+                    <option value="">Todas las categorías</option>
+                </select>
+            </div>
+            <div class="col-12 col-md-6">
+                <label for="ordenPorCategoria" class="form-label">
+                    Orden por fecha
+                </label>
+                <select id="ordenPorCategoria" class="form-select">
+                    <option value="asc">Más antiguos primero</option>
+                    <option value="desc">Más recientes primero</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <section class="tarjeta mb-3" aria-labelledby="tituloResumenCategoria">
+        <h3 id="tituloResumenCategoria" class="tarjeta__titulo">
+            Resumen de movimientos
+        </h3>
+        <div class="row g-3">
+            <div class="col-6 col-lg-3">
+                <span class="texto-secundario">Movimientos</span>
+                <strong id="cantidadPorCategoria" class="d-block fs-4">0</strong>
+            </div>
+            <div class="col-6 col-lg-3">
+                <span class="texto-secundario">Ingresos</span>
+                <strong id="ingresosPorCategoria" class="d-block fs-4">0,00 €</strong>
+            </div>
+            <div class="col-6 col-lg-3">
+                <span class="texto-secundario">Gastos</span>
+                <strong id="gastosPorCategoria" class="d-block fs-4">0,00 €</strong>
+            </div>
+            <div class="col-6 col-lg-3">
+                <span class="texto-secundario">Balance neto</span>
+                <strong id="balancePorCategoria" class="d-block fs-4">0,00 €</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="tituloResultadosCategoria">
+        <h3 id="tituloResultadosCategoria" class="tarjeta__titulo">
+            Movimientos
+        </h3>
+        <div id="estadoListadoCategoria" class="estado-vacio" role="status"
+             aria-live="polite" aria-busy="false"></div>
+        <div id="listaMovimientosPorCategoria" class="d-lg-none"></div>
+        <div class="table-responsive d-none d-lg-block">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col">Concepto</th>
+                        <th scope="col">Tipo</th>
+                        <th scope="col">Categoría</th>
+                        <th scope="col">Fecha</th>
+                        <th scope="col" class="text-end">Importe</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaMovimientosPorCategoria"></tbody>
+            </table>
+        </div>
+        <nav id="paginacionListadoCategoria"
+             class="d-none align-items-center justify-content-between gap-2 mt-3"
+             aria-label="Paginación del listado por categoría">
+            <button id="anteriorListadoCategoria"
+                    class="btn btn-outline-secondary" type="button">Anterior</button>
+            <span id="paginaListadoCategoria" class="texto-secundario text-center"
+                  aria-live="polite"></span>
+            <button id="siguienteListadoCategoria"
+                    class="btn btn-outline-secondary" type="button">Siguiente</button>
+        </nav>
+    </section>
+</section>

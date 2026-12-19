@@ -474,3 +474,179 @@ test("protege los datos por usuario y valida el origen CORS", async function(t) 
     );
     assert.equal(origenNoPermitido.status, 403);
 });
+
+//-------------------------------------------
+// Comprobar validaciones e integridad de categorías
+//-------------------------------------------
+test("rechaza duplicados y evita borrar movimientos al eliminar categorías", async function(t) {
+    const directorioTemporal = fs.mkdtempSync(
+        path.join(os.tmpdir(), "kartera-integridad-")
+    );
+    const archivoDatos = path.join(directorioTemporal, "db.json");
+    fs.writeFileSync(archivoDatos, JSON.stringify({
+        users: [],
+        categorias: [],
+        movimientos: []
+    }));
+
+    const app = crearServidor({ archivoDatos });
+    const servidor = app.listen(0, "127.0.0.1");
+
+    await new Promise(function(resolve) {
+        servidor.once("listening", resolve);
+    });
+
+    t.after(async function() {
+        servidor.closeAllConnections();
+        await new Promise(function(resolve) {
+            servidor.close(resolve);
+        });
+        fs.rmSync(directorioTemporal, { recursive: true, force: true });
+    });
+
+    const base = `http://127.0.0.1:${servidor.address().port}`;
+
+    async function solicitar(ruta, metodo, token, cuerpo) {
+        const headers = { Accept: "application/json" };
+
+        if (token) {
+            headers.Authorization = `Bearer ${token}`;
+        }
+
+        if (cuerpo !== undefined) {
+            headers["Content-Type"] = "application/json";
+        }
+
+        const respuesta = await fetch(`${base}${ruta}`, {
+            method: metodo,
+            headers,
+            body: cuerpo === undefined ? undefined : JSON.stringify(cuerpo)
+        });
+
+        return {
+            status: respuesta.status,
+            datos: await respuesta.json().catch(function() {
+                return null;
+            })
+        };
+    }
+
+    const altaUsuarioA = await solicitar("/register", "POST", undefined, {
+        email: "integridad-a@example.test",
+        password: "clave-ficticia"
+    });
+    const altaUsuarioB = await solicitar("/register", "POST", undefined, {
+        email: "integridad-b@example.test",
+        password: "clave-ficticia"
+    });
+    const tokenA = altaUsuarioA.datos.accessToken;
+    const tokenB = altaUsuarioB.datos.accessToken;
+
+    const altaCategoria = await solicitar("/categorias", "POST", tokenA, {
+        nombre: "Alimentación",
+        descripcion: ""
+    });
+    assert.equal(altaCategoria.status, 201);
+
+    const categoriaDuplicada = await solicitar("/categorias", "POST", tokenA, {
+        nombre: "  ALIMENTACIÓN ",
+        descripcion: ""
+    });
+    assert.equal(categoriaDuplicada.status, 409);
+
+    const categoriaMismoNombreOtroUsuario = await solicitar(
+        "/categorias",
+        "POST",
+        tokenB,
+        { nombre: "Alimentación", descripcion: "" }
+    );
+    assert.equal(categoriaMismoNombreOtroUsuario.status, 201);
+
+    const segundaCategoriaA = await solicitar("/categorias", "POST", tokenA, {
+        nombre: "Ocio",
+        descripcion: ""
+    });
+    assert.equal(segundaCategoriaA.status, 201);
+
+    const edicionDuplicada = await solicitar(
+        `/categorias/${segundaCategoriaA.datos.id}`,
+        "PUT",
+        tokenA,
+        { nombre: " ALIMENTACIÓN ", descripcion: "" }
+    );
+    assert.equal(edicionDuplicada.status, 409);
+
+    const categoriaSinNombre = await solicitar("/categorias", "POST", tokenA, {
+        nombre: "   ",
+        descripcion: ""
+    });
+    assert.equal(categoriaSinNombre.status, 400);
+
+    const altaMovimiento = await solicitar("/movimientos", "POST", tokenA, {
+        concepto: "Compra ficticia",
+        importe: 12.35,
+        tipo: "gasto",
+        fecha: "2026-12-01",
+        categoriaId: altaCategoria.datos.id
+    });
+    assert.equal(altaMovimiento.status, 201);
+
+    const importeInvalido = await solicitar("/movimientos", "POST", tokenA, {
+        concepto: "Importe inválido",
+        importe: 12.345,
+        tipo: "gasto",
+        fecha: "2026-12-01",
+        categoriaId: altaCategoria.datos.id
+    });
+    assert.equal(importeInvalido.status, 400);
+
+    const fechaInvalida = await solicitar("/movimientos", "POST", tokenA, {
+        concepto: "Fecha inválida",
+        importe: 1,
+        tipo: "gasto",
+        fecha: "2026-02-30",
+        categoriaId: altaCategoria.datos.id
+    });
+    assert.equal(fechaInvalida.status, 400);
+
+    const categoriaAjena = await solicitar("/movimientos", "POST", tokenA, {
+        concepto: "Categoría ajena",
+        importe: 1,
+        tipo: "gasto",
+        fecha: "2026-12-01",
+        categoriaId: categoriaMismoNombreOtroUsuario.datos.id
+    });
+    assert.equal(categoriaAjena.status, 400);
+
+    const movimientoConCategoriaAjena = await solicitar(
+        `/movimientos/${altaMovimiento.datos.id}`,
+        "PUT",
+        tokenA,
+        {
+            concepto: "Edición ficticia",
+            importe: 12.35,
+            tipo: "gasto",
+            fecha: "2026-12-01",
+            categoriaId: categoriaMismoNombreOtroUsuario.datos.id
+        }
+    );
+    assert.equal(movimientoConCategoriaAjena.status, 400);
+
+    const borradoCategoriaEnUso = await solicitar(
+        `/categorias/${altaCategoria.datos.id}`,
+        "DELETE",
+        tokenA
+    );
+    assert.equal(borradoCategoriaEnUso.status, 409);
+
+    const movimientoConservado = await solicitar(
+        `/movimientos/${altaMovimiento.datos.id}`,
+        "GET",
+        tokenA
+    );
+    assert.equal(movimientoConservado.status, 200);
+    assert.equal(
+        movimientoConservado.datos.categoriaId,
+        altaCategoria.datos.id
+    );
+});

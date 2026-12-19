@@ -5,7 +5,7 @@ import {
     getConMetadatos,
     post,
     put
-} from "../lib/http.mjs?v=29e4ff3";
+} from "../lib/http.mjs?v=fase9-auditoria";
 
 const RECURSO = "movimientos";
 

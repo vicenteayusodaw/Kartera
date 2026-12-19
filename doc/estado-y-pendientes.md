@@ -2,7 +2,9 @@
 
 Realizado: definición de idea, revisión del ZIP docente, documentación inicial, interfaz Mobile First de fase 2, configuración de GitHub Pages, preparación de `dev` desde `main`, API REST de fase 3 y servicios Fetch preparados.
 
-La fase 7 se publicó desde `dev` a `main` por avance rápido mediante el commit `3b6a249`; GitHub Actions #10 terminó correctamente. El dashboard se comprobó desde GitHub Pages contra Render, incluida la actualización inmediata de indicadores, los periodos de gráficas, el aislamiento y la caché versionada. Render sigue activo en `https://kartera-api.onrender.com`. Se mantienen intactos la configuración JWT, las dependencias, el modelo, `pages.yml` y `db.json`.
+La fase 7 se publicó desde `dev` a `main` por avance rápido mediante el commit `3b6a249`; GitHub Actions #10 terminó correctamente. El dashboard se comprobó desde GitHub Pages contra Render, incluida la actualización inmediata de indicadores, los periodos de gráficas, el aislamiento y la caché versionada. Render sigue activo en `https://kartera-api.onrender.com`.
+
+La fase 9 está en curso en `dev`, sin commit ni publicación. Se guardó el enunciado original, se cubrieron los requisitos pendientes de movimientos/listados, se reforzaron las validaciones de dominio en el servidor y se completó una ronda local con datos efímeros. El detalle está en P132–P141 de [pruebas.md](pruebas.md). Pages y Render se comprobaron solo con solicitudes de lectura; siguen sirviendo la versión ya publicada. Se mantienen intactos JWT, dependencias, el modelo de datos, `pages.yml` y `back/db.json`. No se ha comenzado la fase 10.
 
 ## Fase 3 completada
 
@@ -15,8 +17,9 @@ La fase 7 se publicó desde `dev` a `main` por avance rápido mediante el commit
 - `http.mjs`, `environment.js` y los servicios de movimientos, categorías y auth están preparados.
 
 ## Pendiente
-- Iniciar la fase 9 solo cuando el alumno lo apruebe.
+- Revisar y aprobar el cierre de fase 9 antes de cualquier commit o publicación.
 - Preparar plantilla adicional y guía de defensa cuando estén disponibles.
+- La fase 10 (defensa individual) permanece pendiente y no se ha iniciado.
 
 ## Fase 4 completada
 
@@ -38,8 +41,8 @@ La fase 7 se publicó desde `dev` a `main` por avance rápido mediante el commit
 - Después de cada operación se recarga la lista desde la API.
 - Una categoría creada o editada aparece en el selector de movimientos mediante un evento interno.
 - En las comprobaciones del 17/12 se verificaron alta, edición, duplicado sin distinción de mayúsculas, cancelación, bloqueo en uso, errores 401/red y selector actualizado.
-- El bloqueo de eliminación de categorías en uso se realiza en el cliente al consultar sus movimientos; no es una restricción de integridad del servidor.
-- La validación de nombres duplicados se realiza en el formulario. JSON Server no aplica una restricción única en la API.
+- La interfaz consulta los movimientos y bloquea el borrado en uso; el servidor repite la comprobación y devuelve HTTP 409 para evitar borrados en cascada por API.
+- El servidor rechaza nombres duplicados por usuario (HTTP 409) en alta y edición; JSON Server no ofrece un índice único nativo.
 
 ## Preparación de despliegue
 

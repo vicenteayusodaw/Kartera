@@ -1,4 +1,7 @@
-import { iniciarSesion, registrarUsuario } from "../servicios/auth.mjs";
+import {
+    iniciarSesion,
+    registrarUsuario
+} from "../servicios/auth.mjs?v=fase9-auditoria";
 import {
     guardarSesion,
     limpiarSesion,
@@ -6,6 +9,7 @@ import {
 } from "../sesion.mjs";
 
 let usuarioAutenticado = null;
+let numeroSolicitudCredenciales = 0;
 
 //-------------------------------------------
 // Mostrar un error de validación junto a su campo
@@ -75,19 +79,32 @@ function obtenerMensajeError(error, esRegistro) {
 // Enviar las credenciales y establecer la sesión
 //-------------------------------------------
 function enviarCredenciales(peticion, $boton, textoOriginal, esRegistro, callbacks) {
+    const solicitud = ++numeroSolicitudCredenciales;
     $("#mensajeAutenticacion").addClass("d-none").text("");
     $boton.prop("disabled", true).text("Conectando...");
 
     peticion
         .then(function(respuesta) {
+            if (solicitud !== numeroSolicitudCredenciales) {
+                return;
+            }
+
             limpiarSesion();
             const usuario = guardarSesion(respuesta);
             callbacks.alIniciarSesion(obtenerTokenSesion(), usuario);
         })
         .catch(function(error) {
+            if (solicitud !== numeroSolicitudCredenciales) {
+                return;
+            }
+
             mostrarMensaje(obtenerMensajeError(error, esRegistro), "danger");
         })
         .finally(function() {
+            if (solicitud !== numeroSolicitudCredenciales) {
+                return;
+            }
+
             $boton.prop("disabled", false).text(textoOriginal);
         });
 }
@@ -164,6 +181,10 @@ export function configurarAutenticacion(callbacks) {
     $(document)
         .off("kartera:pagina-cargada.identidadAutenticacion")
         .on("kartera:pagina-cargada.identidadAutenticacion", function(_evento, pagina) {
+            if (pagina === "login" || pagina === "registro") {
+                numeroSolicitudCredenciales += 1;
+            }
+
             if (pagina === "inicio" || pagina === "mas") {
                 actualizarIdentidadVisible();
             }
@@ -178,6 +199,7 @@ export function configurarAutenticacion(callbacks) {
         })
         .off("click.autenticacion", "[data-cerrar-sesion]")
         .on("click.autenticacion", "[data-cerrar-sesion]", function() {
+            numeroSolicitudCredenciales += 1;
             limpiarSesion();
             callbacks.alCerrarSesion();
         });
@@ -189,6 +211,15 @@ export function configurarAutenticacion(callbacks) {
 export function mostrarUsuarioAutenticado(usuario) {
     usuarioAutenticado = usuario;
     actualizarIdentidadVisible();
+}
+
+//-------------------------------------------
+// Limpiar la identidad visible al cerrar sesión
+//-------------------------------------------
+export function limpiarUsuarioAutenticado() {
+    usuarioAutenticado = null;
+    $("[data-usuario-email], [data-saludo-usuario]").text("");
+    $("[data-usuario-inicial]").text("?");
 }
 
 //-------------------------------------------

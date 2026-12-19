@@ -1,6 +1,7 @@
 # Índice de documentación
 
 - [Contexto y alcance](contexto-proyecto.md)
+- [Enunciado original del profesor](enunciado-profesor.md)
 - [Requisitos y evaluación](requisitos.md)
 - [Arquitectura](arquitectura.md)
 - [Estructura](estructura-proyecto.md)
@@ -17,7 +18,7 @@
 - [Defensa](defensa.md)
 - [Uso de IA](uso-ia.md)
 
-Documentación provisional basada en el enunciado transcrito en el chat y los archivos originales de Quejicapp. La plantilla específica y la guía de defensa adicionales no están disponibles; se contrastarán cuando se reciban.
+El enunciado original facilitado por el alumno se conserva en [enunciado-profesor.md](enunciado-profesor.md). La plantilla específica y cualquier guía adicional de defensa no están disponibles; se contrastarán cuando se reciban.
 
 - [Control de versiones](git.md)
 - [Preparación de despliegue Pages y Render](despliegue.md)

@@ -11,7 +11,7 @@ Cada fase requiere plan, aprobación, implementación, explicación, pruebas y a
 | 6 Listados | fechas y categorías, totales correctos |
 | 7 Dashboard | indicadores, gráficas CSS y últimos movimientos dinámicos |
 | 8 Sesión | JWT, permisos de API, login/logout y expiración comprobados |
-| 9 Pruebas | matriz ejecutada, errores corregidos, responsive y documentación final |
+| 9 Pruebas | auditoría del enunciado, correcciones, dos listados, orden/paginación CRUD, matriz final y documentación; implementación local en `dev`, pendiente de cierre |
 | 10 Defensa | presentación, demostración, preguntas y modificación de práctica |
 | 11 Despliegue | Pages + Render activos y documentados; HTTPS/CORS comprobados en vivo |
 
@@ -30,4 +30,14 @@ Se mantiene el workflow de Pages. Render está activo; HTTPS, CORS desde Pages y
 Por aprobación del alumno, la interfaz de autenticación de la fase 8 se adelantó antes de las fases 6 y 7. El commit `43e1c32` se publicó en `dev` y se incorporó a `main` mediante avance rápido; Pages terminó correctamente la ejecución #4 de Actions. Se probaron desde la interfaz publicada registro, login, logout, persistencia, rutas privadas, CRUD, aislamiento y responsive. La fase 6 también está publicada.
 
 ## Fase 7 — Dashboard dinámico
-Implementada y publicada el 19/12/2026 en el commit `3b6a249`; se incorporó a `main` por avance rápido y GitHub Actions #10 terminó correctamente. Saldo, ingresos y gastos cubren el histórico completo; el gráfico comparativo cubre seis meses naturales, la distribución de gastos por categorías el mes actual y la lista los cinco movimientos más recientes. Pages y Render se comprobaron en vivo con cuentas ficticias y se eliminaron sus datos. No se cambió backend, modelo, JWT, dependencias ni workflow. Los resultados detallados están en `doc/pruebas.md`. La fase 9 sigue pendiente y no se ha iniciado.
+Implementada y publicada el 19/12/2026 en el commit `3b6a249`; se incorporó a `main` por avance rápido y GitHub Actions #10 terminó correctamente. Saldo, ingresos y gastos cubren el histórico completo; el gráfico comparativo cubre seis meses naturales, la distribución de gastos por categorías el mes actual y la lista los cinco movimientos más recientes. Pages y Render se comprobaron en vivo con cuentas ficticias y se eliminaron sus datos. No se cambió backend, modelo, JWT, dependencias ni workflow. Los resultados detallados están en `doc/pruebas.md`. La fase 9 está en curso en `dev`; aún no se ha comprometido ni publicado. La fase 10 (defensa) no se ha iniciado.
+
+## Fase 9 — Pruebas finales, revisión y correcciones (en curso en dev)
+
+Se conservó en [enunciado-profesor.md](enunciado-profesor.md) el enunciado original entregado por el alumno. La auditoría encontró que la pantalla CRUD de movimientos carecía de selector asc/desc y paginación, no mantenía página al borrar, faltaba una segunda vista independiente y el selector de categorías no era un módulo insertable compartido.
+
+En los cambios locales se añadió orden/paginación a Movimientos, se mantiene la página tras borrar mientras siga existiendo y se retrocede si queda fuera de rango; se separaron el selector de categorías y el renderizador común de listados; se añadió la vista por categoría. El servidor ahora devuelve 409 para nombres de categoría duplicados (alta/edición) y para borrar categorías en uso, además de validar los campos del movimiento. El bloqueo del cliente se conserva para informar antes de enviar DELETE.
+
+Validaciones locales actuales: `npm test` 3/3, sintaxis de 16 archivos JavaScript frontend y pruebas de navegador con API y base de datos temporales; responsive verificado a 320/375/390/768/1024/1440 px. Pages y Render solo se consultaron en modo lectura; la versión nueva no se ha publicado. Ver P132–P141 en [pruebas.md](pruebas.md). Falta aprobación explícita para publicar; no hacer commit, push ni merge.
+
+Las alternativas gratuitas de persistencia se compararon en [despliegue.md](despliegue.md). No se cambió la base de datos ni la arquitectura; cualquier migración requiere aprobación del alumno y compatibilidad con el enunciado.

@@ -2,6 +2,7 @@ const paginasPrivadas = new Set([
     "inicio",
     "movimientos",
     "listados",
+    "listados-categorias",
     "mas",
     "categorias"
 ]);
@@ -12,6 +13,7 @@ const titulosPaginas = {
     inicio: "Inicio",
     movimientos: "Movimientos",
     listados: "Listados",
+    "listados-categorias": "Listados por categoría",
     mas: "Más",
     categorias: "Categorías",
     login: "Iniciar sesión",
@@ -60,7 +62,7 @@ export function appCargar(nombre) {
     }
 
     $workspace.attr("aria-busy", "true").addClass("estado-cargando");
-    $workspace.load(`paginas/${pagina}.html?v=fase7-dashboard-1`, function(_respuesta, estado) {
+    $workspace.load(`paginas/${pagina}.html?v=fase9-auditoria`, function(_respuesta, estado) {
         $workspace.removeAttr("aria-busy").removeClass("estado-cargando");
 
         if (estado === "error") {
@@ -98,11 +100,16 @@ export function configurarNavegacion() {
 // Marcar la sección activa
 //-------------------------------------------
 function actualizarNavegacion(pagina) {
-    const $enlaces = $("[data-pagina]");
+    const paginaNavegacion = pagina === "listados-categorias"
+        ? "listados"
+        : pagina;
+    const $enlaces = $(
+        ".barra-lateral__nav [data-pagina], .nav-inferior [data-pagina]"
+    );
 
     $enlaces.removeClass("activo").removeAttr("aria-current");
     $enlaces
-        .filter(`[data-pagina="${pagina}"]`)
+        .filter(`[data-pagina="${paginaNavegacion}"]`)
         .addClass("activo")
         .attr("aria-current", "page");
 }

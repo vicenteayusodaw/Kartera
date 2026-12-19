@@ -7,6 +7,7 @@ const ORIGENES_LOCALES = [
     "http://localhost:5500"
 ];
 const RECURSOS_PROTEGIDOS = new Set(["movimientos", "categorias"]);
+const TIPOS_MOVIMIENTO = new Set(["ingreso", "gasto"]);
 const FORMATO_SECRETO_JWT = /^[a-f0-9]{64}$/i;
 
 //-------------------------------------------
@@ -113,9 +114,13 @@ function protegerDatosUsuario(req, res, next) {
     }
 
     if (req.method === "POST") {
+        if (recurso === "categorias"
+            && !validarCategoria(req, res, null, idUsuario)) {
+            return;
+        }
+
         if (recurso === "movimientos"
-            && !categoriaPropia(req, req.body.categoriaId, idUsuario)) {
-            res.status(400).jsonp("Selecciona una categoría de tu cuenta.");
+            && !validarMovimiento(req, res, null, idUsuario)) {
             return;
         }
 
@@ -133,14 +138,26 @@ function protegerDatosUsuario(req, res, next) {
         }
 
         if (req.method === "PUT" || req.method === "PATCH") {
-            if (recurso === "movimientos"
-                && req.body.categoriaId !== undefined
-                && !categoriaPropia(req, req.body.categoriaId, idUsuario)) {
-                res.status(400).jsonp("Selecciona una categoría de tu cuenta.");
+            const validar = recurso === "categorias"
+                ? validarCategoria(req, res, registro, idUsuario)
+                : recurso === "movimientos"
+                    ? validarMovimiento(req, res, registro, idUsuario)
+                    : true;
+
+            if (!validar) {
                 return;
             }
 
             req.body.userId = idUsuario;
+        }
+
+        if (req.method === "DELETE"
+            && recurso === "categorias"
+            && tieneMovimientosAsociados(req, id, idUsuario)) {
+            res.status(409).jsonp(
+                "No se puede eliminar una categoría con movimientos asociados."
+            );
+            return;
         }
 
         next();
@@ -160,6 +177,126 @@ function categoriaPropia(req, categoriaId, idUsuario) {
 
     return Boolean(categoria)
         && String(categoria.userId) === String(idUsuario);
+}
+
+//-------------------------------------------
+// Validar una categoría y su nombre único por usuario
+//-------------------------------------------
+function validarCategoria(req, res, categoriaActual, idUsuario) {
+    const datos = req.method === "PATCH"
+        ? Object.assign({}, categoriaActual, req.body)
+        : req.body;
+
+    if (typeof datos.nombre !== "string" || !datos.nombre.trim()) {
+        res.status(400).jsonp("El nombre de la categoría es obligatorio.");
+        return false;
+    }
+
+    if (datos.descripcion !== undefined
+        && typeof datos.descripcion !== "string") {
+        res.status(400).jsonp("La descripción debe ser texto.");
+        return false;
+    }
+
+    const nombre = datos.nombre.trim().toLocaleLowerCase("es");
+    const duplicada = req.app.db.get("categorias").value().some(function(categoria) {
+        return String(categoria.userId) === String(idUsuario)
+            && String(categoria.id) !== String(categoriaActual && categoriaActual.id)
+            && typeof categoria.nombre === "string"
+            && categoria.nombre.trim().toLocaleLowerCase("es") === nombre;
+    });
+
+    if (duplicada) {
+        res.status(409).jsonp("Ya existe una categoría con ese nombre.");
+        return false;
+    }
+
+    if (req.body.nombre !== undefined) {
+        req.body.nombre = req.body.nombre.trim();
+    }
+
+    return true;
+}
+
+//-------------------------------------------
+// Validar los campos obligatorios del movimiento
+//-------------------------------------------
+function validarMovimiento(req, res, movimientoActual, idUsuario) {
+    const datos = req.method === "PATCH"
+        ? Object.assign({}, movimientoActual, req.body)
+        : req.body;
+    const concepto = typeof datos.concepto === "string"
+        ? datos.concepto.trim()
+        : "";
+    const importe = datos.importe;
+    const importeEnCentimos = Math.round(importe * 100);
+    const importeValido = typeof importe === "number"
+        && Number.isFinite(importe)
+        && importe > 0
+        && Number.isSafeInteger(importeEnCentimos)
+        && Math.abs(importe - importeEnCentimos / 100) < 0.000001;
+    const categoriaId = Number(datos.categoriaId);
+
+    if (!concepto) {
+        res.status(400).jsonp("El concepto del movimiento es obligatorio.");
+        return false;
+    }
+
+    if (!importeValido) {
+        res.status(400).jsonp("El importe debe ser positivo y tener hasta dos decimales.");
+        return false;
+    }
+
+    if (!TIPOS_MOVIMIENTO.has(datos.tipo)) {
+        res.status(400).jsonp("Selecciona un tipo de movimiento válido.");
+        return false;
+    }
+
+    if (!fechaCalendarioValida(datos.fecha)) {
+        res.status(400).jsonp("Introduce una fecha válida.");
+        return false;
+    }
+
+    if (!Number.isSafeInteger(categoriaId)
+        || categoriaId < 1
+        || !categoriaPropia(req, categoriaId, idUsuario)) {
+        res.status(400).jsonp("Selecciona una categoría de tu cuenta.");
+        return false;
+    }
+
+    if (req.body.concepto !== undefined) {
+        req.body.concepto = concepto;
+    }
+
+    if (req.body.categoriaId !== undefined) {
+        req.body.categoriaId = categoriaId;
+    }
+
+    return true;
+}
+
+//-------------------------------------------
+// Comprobar una fecha ISO de calendario
+//-------------------------------------------
+function fechaCalendarioValida(fecha) {
+    if (typeof fecha !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(fecha)) {
+        return false;
+    }
+
+    const fechaObjeto = new Date(`${fecha}T00:00:00.000Z`);
+
+    return Number.isFinite(fechaObjeto.getTime())
+        && fechaObjeto.toISOString().slice(0, 10) === fecha;
+}
+
+//-------------------------------------------
+// Evitar que el borrado de una categoría elimine movimientos relacionados
+//-------------------------------------------
+function tieneMovimientosAsociados(req, categoriaId, idUsuario) {
+    return req.app.db.get("movimientos").value().some(function(movimiento) {
+        return String(movimiento.userId) === String(idUsuario)
+            && String(movimiento.categoriaId) === String(categoriaId);
+    });
 }
 
 //-------------------------------------------

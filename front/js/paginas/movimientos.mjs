@@ -1,13 +1,23 @@
+import { TAMANO_PAGINA } from "../environment.js";
 import {
     actualizarMovimiento,
     crearMovimiento,
     eliminarMovimiento,
-    obtenerMovimientos
-} from "../servicios/movimientos.mjs";
-import { obtenerCategorias } from "../servicios/categorias.mjs";
+    obtenerMovimientosPaginados
+} from "../servicios/movimientos.mjs?v=fase9-auditoria";
+import {
+    cargarSelectorCategorias,
+    limpiarSelectorCategorias
+} from "../componentes/selectorCategorias.mjs";
 
 let movimientosCache = [];
 let categoriasCache = [];
+let tokenSesion = null;
+let paginaActual = 1;
+let totalMovimientos = 0;
+let ordenActual = "asc";
+let numeroSolicitudMovimientos = 0;
+let numeroSolicitudCategorias = 0;
 
 //-------------------------------------------
 // Obtener el nombre de una categoría
@@ -172,15 +182,39 @@ function renderizarMovimientos(movimientos) {
         $listaMovil.append(crearMovimientoMovil(movimiento));
         $tabla.append(crearFilaMovimiento(movimiento));
     });
+
+    actualizarPaginacion();
 }
 
 //-------------------------------------------
-// Cargar movimientos reales desde la API
+// Actualizar los controles de paginación
 //-------------------------------------------
-function cargarMovimientos(token) {
+function actualizarPaginacion() {
+    const numeroPaginas = Math.ceil(totalMovimientos / TAMANO_PAGINA);
+    const $paginacion = $("#paginacionMovimientos");
+
+    if (totalMovimientos === 0) {
+        $paginacion.addClass("d-none").removeClass("d-flex");
+        return;
+    }
+
+    $paginacion.removeClass("d-none").addClass("d-flex");
+    $("#paginaActualMovimientos")
+        .text(`Página ${paginaActual} de ${numeroPaginas}`);
+    $("#paginaAnteriorMovimientos").prop("disabled", paginaActual <= 1);
+    $("#paginaSiguienteMovimientos").prop(
+        "disabled",
+        paginaActual >= numeroPaginas
+    );
+}
+
+//-------------------------------------------
+// Cargar una página de movimientos desde la API
+//-------------------------------------------
+function cargarMovimientos(token, pagina) {
     const $estado = $("#estadoMovimientos");
 
-    if (!$estado.length) {
+    if (token !== tokenSesion || !$estado.length) {
         return Promise.resolve();
     }
 
@@ -192,6 +226,8 @@ function cargarMovimientos(token) {
         return Promise.resolve();
     }
 
+    const solicitud = ++numeroSolicitudMovimientos;
+
     $estado
         .removeClass("d-none estado-vacio alert alert-danger")
         .addClass("estado-vacio")
@@ -199,20 +235,51 @@ function cargarMovimientos(token) {
         .text("Cargando movimientos...");
     $("#listaMovimientosMovil").empty();
     $("#tablaMovimientosCuerpo").empty();
+    $("#paginacionMovimientos").addClass("d-none").removeClass("d-flex");
 
-    return obtenerMovimientos(
-        { _sort: "fecha", _order: "asc" },
-        token
-    )
-        .then(function(movimientos) {
-            movimientosCache = movimientos;
-            renderizarMovimientos(movimientos);
+    return obtenerMovimientosPaginados({
+        _sort: "fecha",
+        _order: ordenActual,
+        _page: String(pagina || paginaActual),
+        _limit: String(TAMANO_PAGINA)
+    }, token)
+        .then(function(respuesta) {
+            if (solicitud !== numeroSolicitudMovimientos
+                || token !== tokenSesion
+                || !$("#estadoMovimientos").length) {
+                return;
+            }
+
+            totalMovimientos = respuesta.total;
+            const paginasDisponibles = Math.ceil(
+                totalMovimientos / TAMANO_PAGINA
+            );
+
+            if (totalMovimientos > 0 && paginaActual > paginasDisponibles) {
+                paginaActual = paginasDisponibles;
+                return cargarMovimientos(token, paginaActual);
+            }
+
+            if (totalMovimientos === 0) {
+                paginaActual = 1;
+            }
+
+            movimientosCache = respuesta.movimientos;
+            renderizarMovimientos(respuesta.movimientos);
         })
         .catch(function(error) {
+            if (solicitud !== numeroSolicitudMovimientos
+                || token !== tokenSesion) {
+                return;
+            }
+
             mostrarEstadoMovimientos(
                 error.message || "No se pudieron cargar los movimientos.",
                 "error"
             );
+            movimientosCache = [];
+            totalMovimientos = 0;
+            actualizarPaginacion();
         });
 }
 
@@ -231,10 +298,8 @@ function mostrarEstadoFormulario(mensaje, tipo) {
 // Cargar categorías en el selector del modal
 //-------------------------------------------
 function cargarCategoriasFormulario(token) {
-    const $categoria = $("#categoria");
-
-    if (!token) {
-        $categoria.prop("disabled", true);
+    if (!token || token !== tokenSesion) {
+        limpiarSelectorCategorias("#categoria", "Selecciona");
         mostrarEstadoFormulario(
             "Tu sesión no está disponible. Inicia sesión para gestionar movimientos.",
             "danger"
@@ -242,24 +307,29 @@ function cargarCategoriasFormulario(token) {
         return Promise.resolve();
     }
 
-    $categoria.prop("disabled", true);
+    const solicitud = ++numeroSolicitudCategorias;
 
-    return obtenerCategorias({}, token)
+    return cargarSelectorCategorias(
+        "#categoria",
+        token,
+        "Selecciona"
+    )
         .then(function(categorias) {
+            if (token !== tokenSesion
+                || solicitud !== numeroSolicitudCategorias) {
+                return;
+            }
+
             categoriasCache = categorias;
-            $categoria.empty().append(
-                $("<option>", { value: "" }).text("Selecciona")
-            );
-
-            categorias.forEach(function(categoria) {
-                $categoria.append(
-                    $("<option>", { value: categoria.id }).text(categoria.nombre)
-                );
-            });
-
-            $categoria.prop("disabled", false);
+            $("#categoria").prop("disabled", categorias.length === 0);
         })
         .catch(function(error) {
+            if (token !== tokenSesion
+                || solicitud !== numeroSolicitudCategorias) {
+                return;
+            }
+
+            categoriasCache = [];
             mostrarEstadoFormulario(
                 error.message || "No se pudieron cargar las categorías.",
                 "danger"
@@ -417,7 +487,7 @@ function guardarMovimiento(token) {
         return;
     }
 
-    if (!token) {
+    if (!token || token !== tokenSesion) {
         mostrarEstadoFormulario(
             "Tu sesión no está disponible. Inicia sesión para gestionar movimientos.",
             "danger"
@@ -435,10 +505,18 @@ function guardarMovimiento(token) {
 
     peticion
         .then(function() {
+            if (token !== tokenSesion) {
+                return;
+            }
+
             $(document).trigger("kartera:movimientos-cambiados");
             return actualizarListaSiVisible(token);
         })
         .then(function() {
+            if (token !== tokenSesion) {
+                return;
+            }
+
             const modal = window.bootstrap.Modal.getInstance(
                 document.getElementById("modalMovimiento")
             );
@@ -448,12 +526,20 @@ function guardarMovimiento(token) {
             }
         })
         .catch(function(error) {
+            if (token !== tokenSesion) {
+                return;
+            }
+
             mostrarEstadoFormulario(
                 error.message || "No se pudo guardar el movimiento.",
                 "danger"
             );
         })
         .finally(function() {
+            if (token !== tokenSesion) {
+                return;
+            }
+
             $boton.prop("disabled", false).text(
                 id ? "Guardar cambios" : "Guardar movimiento"
             );
@@ -524,7 +610,7 @@ function eliminarMovimientoConfirmado(id, token) {
         return;
     }
 
-    if (!token) {
+    if (!token || token !== tokenSesion) {
         mostrarEstadoMovimientos(
             "Tu sesión no está disponible. Inicia sesión para gestionar movimientos.",
             "error"
@@ -534,10 +620,18 @@ function eliminarMovimientoConfirmado(id, token) {
 
     eliminarMovimiento(id, token)
         .then(function() {
+            if (token !== tokenSesion) {
+                return;
+            }
+
             $(document).trigger("kartera:movimientos-cambiados");
-            return cargarMovimientos(token);
+            return cargarMovimientos(token, paginaActual);
         })
         .catch(function(error) {
+            if (token !== tokenSesion) {
+                return;
+            }
+
             mostrarEstadoMovimientos(
                 error.message || "No se pudo eliminar el movimiento.",
                 "error"
@@ -549,6 +643,12 @@ function eliminarMovimientoConfirmado(id, token) {
 // Configurar acciones de la lista
 //-------------------------------------------
 function configurarVistaMovimientos(token) {
+    if (token !== tokenSesion) {
+        return;
+    }
+
+    $("#ordenMovimientos").val(ordenActual);
+
     $(document)
         .off("click.movimientos", "[data-accion-movimiento]")
         .on("click.movimientos", "[data-accion-movimiento]", function() {
@@ -562,13 +662,50 @@ function configurarVistaMovimientos(token) {
             }
         });
 
-    cargarMovimientos(token);
+    $(document)
+        .off("change.movimientos", "#ordenMovimientos")
+        .on("change.movimientos", "#ordenMovimientos", function() {
+            ordenActual = $(this).val();
+            paginaActual = 1;
+            cargarMovimientos(token, paginaActual);
+        })
+        .off("click.movimientos", "#paginaAnteriorMovimientos")
+        .on("click.movimientos", "#paginaAnteriorMovimientos", function() {
+            if (paginaActual > 1) {
+                paginaActual -= 1;
+                cargarMovimientos(token, paginaActual);
+            }
+        })
+        .off("click.movimientos", "#paginaSiguienteMovimientos")
+        .on("click.movimientos", "#paginaSiguienteMovimientos", function() {
+            const numeroPaginas = Math.ceil(
+                totalMovimientos / TAMANO_PAGINA
+            );
+
+            if (paginaActual < numeroPaginas) {
+                paginaActual += 1;
+                cargarMovimientos(token, paginaActual);
+            }
+        });
+
+    cargarMovimientos(token, paginaActual);
 }
 
 //-------------------------------------------
 // Iniciar el módulo de movimientos
 //-------------------------------------------
 export function configurarMovimientos(token) {
+    if (tokenSesion !== token) {
+        numeroSolicitudMovimientos += 1;
+        numeroSolicitudCategorias += 1;
+        movimientosCache = [];
+        categoriasCache = [];
+        paginaActual = 1;
+        totalMovimientos = 0;
+        ordenActual = "asc";
+        tokenSesion = token;
+    }
+
     configurarFormularioMovimiento(token);
     configurarModalMovimiento();
     cargarCategoriasFormulario(token);
@@ -586,4 +723,26 @@ export function configurarMovimientos(token) {
         .on("kartera:categorias-cambiadas.movimientos", function() {
             cargarCategoriasFormulario(token);
         });
+}
+
+//-------------------------------------------
+// Limpiar los datos al cerrar sesión
+//-------------------------------------------
+export function limpiarMovimientos() {
+    numeroSolicitudMovimientos += 1;
+    numeroSolicitudCategorias += 1;
+    movimientosCache = [];
+    categoriasCache = [];
+    paginaActual = 1;
+    totalMovimientos = 0;
+    ordenActual = "asc";
+    tokenSesion = null;
+    $(document).off(".movimientos");
+    limpiarSelectorCategorias("#categoria", "Selecciona");
+    $("#formMovimiento").trigger("reset");
+    $("#idMovimiento").val("");
+    $("#guardarMovimiento")
+        .prop("disabled", false)
+        .text("Guardar movimiento");
+    $("#mensajeMovimiento").addClass("d-none").text("");
 }

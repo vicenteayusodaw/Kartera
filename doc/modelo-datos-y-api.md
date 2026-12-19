@@ -15,11 +15,11 @@
 | Campo | Tipo | Regla |
 |---|---|---|
 | id | entero | generado por servidor |
-| nombre | texto | obligatorio; el formulario lo compara tras trim y sin distinguir mayúsculas |
+| nombre | texto | obligatorio; servidor y formulario comparan tras trim y sin distinguir mayúsculas |
 | descripcion | texto | opcional (propuesta) |
 | userId | entero | propietario; asignado en servidor desde el JWT |
 
-Relación 1:N: una categoría tiene cero o más movimientos; cada movimiento tiene una categoría. El cliente impide borrar una categoría si existen movimientos asociados. JSON Server no garantiza integridad referencial como una BBDD relacional; esta comprobación no es una restricción del servidor. De forma similar, la detección de nombres duplicados se realiza en el formulario y no es una restricción única de la API.
+Relación 1:N: una categoría tiene cero o más movimientos; cada movimiento tiene una categoría. El cliente comprueba los movimientos asociados antes de ofrecer el borrado y el servidor vuelve a validar la relación: DELETE de una categoría en uso responde HTTP 409, evitando la cascada de JSON Server. La API también rechaza con HTTP 409 nombres duplicados por usuario (trim y comparación sin distinguir mayúsculas), tanto en alta como en edición. Estas validaciones protegen las rutas de la aplicación, pero JSON Server no proporciona restricciones relacionales o índices únicos de una base de datos SQL.
 
 ## users (colección técnica necesaria para JWT)
 Colección de cuentas de usuario, con `id`, `email` y `password` (hash generado por json-server-auth). No es una tercera entidad de negocio ni requiere CRUD en interfaz. El registro público crea una cuenta mediante `POST /register`; `db.json` conserva el hash, no la contraseña en texto plano.
@@ -74,8 +74,10 @@ JWT: enviar `Authorization: Bearer <token>` en recursos protegidos. La instalaci
 - POST crea categorías y PUT reemplaza nombre y descripción.
 - DELETE solo se ejecuta después de comprobar `GET /movimientos?categoriaId=<id>`.
 - Si existen movimientos asociados, el borrado se bloquea y se muestra un mensaje explicativo.
+- El servidor repite la comprobación y responde HTTP 409 si un DELETE directo intenta borrar una categoría en uso.
+- El servidor rechaza nombres duplicados por usuario con HTTP 409, también cuando se edita una categoría.
 - Después de crear, editar o borrar se recarga la lista y se sincroniza el selector de movimientos.
-- La comprobación de uso es de cliente; JSON Server no garantiza integridad referencial.
+- JSON Server sigue sin ofrecer integridad referencial nativa; la validación del servidor evita la cascada en las rutas de Kartera.
 
 ## Estado de Listados de fase 6
 

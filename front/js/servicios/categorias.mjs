@@ -1,5 +1,5 @@
 import { URL_BACKEND } from "../environment.js";
-import { del, get, post, put } from "../lib/http.mjs";
+import { del, get, post, put } from "../lib/http.mjs?v=fase9-auditoria";
 
 const RECURSO = "categorias";
 
