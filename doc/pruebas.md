@@ -226,7 +226,7 @@ La versión publicada corresponde al commit `3b6a249`. Se probaron Pages y Rende
 
 ## Fase 9 — auditoría, correcciones y publicación (19/12/2026)
 
-P132–P141 registran la auditoría y las pruebas locales con base efímera. P142–P149 registran la publicación y las pruebas adicionales desde GitHub Pages contra Render, utilizando únicamente las cuentas `fase9-a-1797703917781@example.test` y `fase9-b-1797704111076@example.test` y registros ficticios temporales. Las dos cuentas, sus categorías y sus movimientos se eliminaron al finalizar. `back/db.json` del repositorio no se modificó.
+P132–P141 registran la auditoría y las pruebas locales con base efímera. P142–P149 registran la publicación y las pruebas adicionales desde GitHub Pages contra Render, utilizando dos cuentas temporales con credenciales ficticias y registros de prueba. Las cuentas, sus categorías y sus movimientos se eliminaron al finalizar. `back/db.json` del repositorio no se modificó.
 
 P83 es un resultado histórico del 17/12/2026: en ese momento la API permitía borrar directamente una categoría en uso. En fase 9 se añadió una validación de servidor para evitar la cascada; el resultado actual está en P134.
 
